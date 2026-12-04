@@ -700,7 +700,12 @@ def main(argv, client=None, sleep=time.sleep):
                 if not room_for_research():
                     print(f"tetto mensile quasi raggiunto (riserva di {REVIEW_RESERVE_USD:.2f} $ per il revisore degli alert), mi fermo")
                     break
-                abstract = abstract_of(p["id"])
+                try:
+                    abstract = abstract_of(p["id"])
+                except (OSError, ValueError, L.ET.ParseError) as e:  # one bad id (arXiv answered 400 on 1 Dec) must not stop the month
+                    print(f"{'errore':12} {p['title'][:80]}: {e}")
+                    sleep(L.GAP_SECONDS)
+                    continue
                 sleep(L.GAP_SECONDS)
                 rec = read_paper(client, p, abstract, p["claims"]) if len(abstract) >= 200 else {"key": p["key"], "title": p["title"], "year": p["year"], "url": p["url"], "source": p["source"], "claims": p["claims"],
                                                                                                "ts": datetime.now(timezone.utc).isoformat(timespec="seconds"), "status": "no_abstract", "detail": "l'editore non rende pubblico l'abstract, quindi nessuna chiamata"}

@@ -220,6 +220,18 @@ class TestCommands(Base):
         create.assert_not_called()
         self.assertEqual(R.notes()[0]["status"], "no_abstract")
 
+    def test_a_failed_download_skips_the_paper_and_goes_on(self):
+        import urllib.error
+        refs = [{"key": "k", "esito": "confermato", "claims": [], "match": {"title": "T", "year": 2000, "venue": "V", "authors": ["A"], "doi": "d", "id": "W1"}}]
+        (Path(self.tmp.name) / "literature").mkdir()
+        (Path(self.tmp.name) / "literature" / "gemini_refs.json").write_text(json.dumps(refs))
+        client, create = client_with()
+        bad = urllib.error.HTTPError("u", 400, "Bad Request", {}, None)
+        with mock.patch.object(R, "abstract_of", side_effect=bad), mock.patch.object(R, "DOCS", Path(self.tmp.name)):
+            self.assertEqual(R.main(["leggi"], client=client, sleep=lambda _: None), 0)
+        create.assert_not_called()
+        self.assertEqual(R.notes(), [])
+
     def test_catalogue_papers_rotate_across_topics(self):
         rows = [{"title": t, "year": 2020, "venue": "V", "authors": ["A"], "url": "u" + t, "source": "OpenAlex", "cited": c, "topics": [topic]}
                 for t, c, topic in (("A1", 9, "Retail e flussi"), ("A2", 8, "Retail e flussi"), ("B1", 1, "Posizioni COT"))]
