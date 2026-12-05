@@ -172,6 +172,9 @@ class Handler(BaseHTTPRequestHandler):
                 self.send(200, json.dumps(S.clean(BT.view())).encode())
             elif url.path == "/api/aisetups":
                 self.send(200, json.dumps(S.clean(AI.view(get=lambda path, **k: json.loads(snapshot())))).encode())
+            elif url.path == "/api/classifiche":
+                from . import classifiche as CLF
+                self.send(200, json.dumps(S.clean(CLF.view())).encode())
             elif url.path == "/api/forecasts":
                 self.send(200, json.dumps(S.clean(forecasts_view())).encode())
             elif url.path == "/api/wiki":

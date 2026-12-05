@@ -555,9 +555,9 @@ function drawLabels(){const box=$("#lbBox");if(!box||!LB)return;if(LB.error){box
     el("div",{class:"chips"},LB.labels.map(l=>el("button",{class:"chip",onclick:()=>sendLabel(t.id,l)},names[l]||l))),LB.failed?el("p",{class:"notice bad"},"Non salvata, riprova."):"")}
 /* everyday tabs first; the lab (tests, model proposals, plan, bots, engine) after a divider, smaller */
 const TABS=[["oggi","Oggi"],["tecnica","Analisi tecnica"],["opzioni","Opzioni"],["sentiment","Sentiment"],["chi","Chi compra"],["previsioni","Previsioni"],["alert","Alert"],
-  ["test","Test"],["aisetups","AIsetups"],["piano","Piano"],["bots","Bots"],["motore","Motore"]];
+  ["test","Test"],["aisetups","AIsetups"],["classifiche","Classifiche"],["piano","Piano"],["bots","Bots"],["motore","Motore"]];
 let NAVMORE=false;addEventListener("click",()=>{if(NAVMORE){NAVMORE=false;render()}});
-const LAB_TABS=new Set(["test","aisetups","piano","bots","motore"]);
+const LAB_TABS=new Set(["test","aisetups","classifiche","piano","bots","motore"]);
 const PARTS={slancio:"Slancio",rsi:"RSI",estensione:"Distanza dalla media",funding:"Funding",oi:"Leva (OI)",posizionamento:"Speculatori",calma:"Calma (volatilità bassa)"};
 const BANDS=[
   {word:"ipervenduto",short:"ipervenduto",range:"0–19",brief:"Venduto forte e in fretta: quasi tutto è ai minimi della sua storia.",long:"Quasi tutti i fattori sono ai minimi rispetto alla storia di questo mercato: è stato venduto forte e in fretta, e chi usava la leva è già in buona parte uscito. Lo spazio per nuove vendite forzate si riduce, ma un mercato così può continuare a scendere: non è un segnale d'acquisto."},
@@ -916,6 +916,57 @@ bots(){
   if(BOTS.data.error)return el("p",{class:"notice bad"},"Non riesco a leggere lo stato dei bot.");
   return [el("p",{class:"hero"},"I bot"),el("p",{class:"sub"},"Qui guardi cosa fanno i bot e li fermi. L'app non ha le chiavi e non manda ordini: scrive un comando che il bot legge entro 10 secondi. Per ora c'è un solo bot, l'unica strategia che ha retto nello storico."),
     BOTS.msg?el("div",{class:"notice"+(BOTS.msgBad?" bad":"")},BOTS.msg):null,...BOTS.data.bots.flatMap(botCard)].filter(Boolean)},
+classifiche(){
+  if(!CL.data){loadCl();return el("p",{class:"muted"},"Leggo le classifiche…")}
+  if(CL.data.error||CL.data.missing)return el("p",{class:"notice bad"},"Le classifiche non sono ancora pronte: il server le aggiorna ogni 4 ore.");
+  const d=CL.data,P=(v,dd=1)=>v==null?el("span",{class:"muted"},"–"):el("span",{class:v>0?"pos":v<0?"neg":"muted"},sgn(v,Math.abs(v)>=100?0:dd)+"%");
+  const usd=v=>v==null?"–":"$"+(v>=1e12?fmt(v/1e12,2)+" mila mld":v>=1e9?fmt(v/1e9,v>=1e11?0:1)+" mld":v>=1e6?fmt(v/1e6,0)+" mln":fmt(v,0));
+  const pts=v=>v==null?"–":el("span",{class:v>0?"pos":v<0?"neg":"muted"},sgn(v,2)+" punti");
+  const kv=(...rows)=>el("div",{class:"kv",style:"margin:6px 0 10px"},...rows.map(([n,v,h])=>el("div",{title:h||null},el("b",null,v),el("span",null,n))));
+  const rank=(r,i)=>i+1,secs=[["azioni","Azioni"],["cripto","Cripto"],["altri","Altri asset"],["onchain","On chain"]];
+  const head=el("div",{class:"chips",style:"margin:8px 0 12px"},secs.map(([k,t])=>el("button",{class:"chip","aria-pressed":String(k===CL.sec),onclick:()=>{CL.sec=k;render()}},t)));
+  const errs=Object.keys(d.errors||{}).length?el("p",{class:"tiny"},"Fonti con problemi all'ultimo aggiornamento: "+Object.entries(d.errors).map(([k,v])=>k+" ("+v+")").join("; ")):null;
+  const when=el("p",{class:"sub"},"Chi è salito di più da inizio anno, e lo stato delle cripto on chain. Aggiornato il "+new Date(d.at).toLocaleString("it-IT",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})+". Descrive il passato: un titolo salito del 300% non dice niente sul prossimo anno.");
+  let body=[];
+  if(CL.sec==="azioni"&&d.stocks){const S=d.stocks;
+    const cols=[{k:"n",label:"#",num:true,val:r=>S.top.indexOf(r),cell:r=>S.top.indexOf(r)+1},{k:"symbol",label:"Titolo",cell:r=>el("span",null,el("b",null,r.symbol),el("div",{class:"tiny"},r.name))},
+      {k:"sector",label:"Settore",cell:r=>el("span",{class:"small"},r.sector||"–"),wrap:true},{k:"cap",label:"Capitalizzazione",num:true,cell:r=>usd(r.cap)},
+      {k:"ytd",label:"Da inizio anno",num:true,cell:r=>P(r.ytd)},{k:"m1",label:"Ultimo mese",num:true,cell:r=>P(r.m1)},{k:"price",label:"Prezzo",num:true,cell:r=>price(r.price)}];
+    body=[el("h3",null,"Le 50 azioni USA migliori dell'anno"),el("p",{class:"tiny"},"Tra "+fmt(S.universe)+" società quotate negli USA sopra 2 miliardi di dollari (elenco del Nasdaq, prezzi Yahoo)."),
+      Table(cols,S.top,{sort:"ytd",dir:-1}),el("details",{style:"margin-top:8px"},el("summary",null,"Le 10 peggiori"),Table(cols.filter(c=>c.k!=="n"),S.bottom,{sort:"ytd",dir:1}))]}
+  if(CL.sec==="cripto"&&d.crypto){const C=d.crypto;
+    const cols=[{k:"n",label:"#",num:true,val:r=>C.top.indexOf(r),cell:r=>C.top.indexOf(r)+1},{k:"symbol",label:"Moneta",cell:r=>el("span",null,el("b",null,r.symbol),el("div",{class:"tiny"},(r.name||"").replace(/[\u200b-\u200d]/g,"")))},
+      {k:"rank",label:"Posizione per capitalizzazione",num:true},{k:"cap",label:"Capitalizzazione",num:true,cell:r=>usd(r.cap)},{k:"ytd",label:"Da inizio anno",num:true,cell:r=>P(r.ytd)},
+      {k:"d7",label:"7 giorni",num:true,cell:r=>P(r.d7)},{k:"d30",label:"30 giorni",num:true,cell:r=>P(r.d30)},{k:"price",label:"Prezzo",num:true,cell:r=>price(r.price)}];
+    body=[el("h3",null,"Le 20 cripto migliori dell'anno"),el("p",{class:"tiny"},"Tra le 250 più grandi di CoinGecko, senza stablecoin: "+C.priced+" su "+C.universe+" hanno il prezzo del 1° gennaio su Binance, Bybit o OKX; le altre (spesso nate dopo) restano fuori."),
+      Table(cols,C.top,{sort:"ytd",dir:-1}),el("details",{style:"margin-top:8px"},el("summary",null,"Le 10 peggiori"),Table(cols.filter(c=>c.k!=="n"),C.bottom,{sort:"ytd",dir:1}))]}
+  if(CL.sec==="altri"&&d.others){const O=d.others;
+    const cols=[{k:"name",label:"Asset",cell:r=>el("span",null,el("b",null,r.name),el("div",{class:"tiny"},r.symbol))},{k:"ytd",label:"Da inizio anno",num:true,cell:r=>P(r.ytd)},{k:"m1",label:"Ultimo mese",num:true,cell:r=>P(r.m1)},{k:"price",label:"Prezzo",num:true,cell:r=>price(r.price)}];
+    body=[el("h3",null,"I 20 asset migliori dell'anno, fuori da azioni singole e cripto"),el("p",{class:"tiny"},"Tra "+O.universe+" indici, materie prime, valute, bond ed ETF di settori, temi e paesi."),
+      Table(cols,O.top,{sort:"ytd",dir:-1}),el("details",{style:"margin-top:8px"},el("summary",null,"Tutti i "+O.priced),Table(cols,O.all,{sort:"ytd",dir:-1,maxH:520}))]}
+  if(CL.sec==="onchain"){const M=d.dominance||{},F=d.defi||{},X=d.dex||{},Fe=d.fees||{},St=d.stables||{},B=d.bitcoin||{};
+    const ch=k=>[1,7,30].map(n=>{const v=(M["chg_"+n+"d"]||{})[k];return v==null?null:n+"g "+sgn(v,2)}).filter(Boolean).join(" · ")||"variazioni: si accumulano da oggi";
+    const bar=el("div",{style:"display:flex;height:14px;border-radius:7px;overflow:hidden;margin:6px 0 2px"},[["btc","#f7931a","BTC"],["eth","#627eea","ETH"],["stable","#26a17b","Stablecoin"],["others","#8b949e","Altre"]].map(([k,c,n])=>el("div",{title:n+" "+fmt(M[k],1)+"%",style:`width:${M[k]||0}%;background:${c}`})));
+    const dcols=[{k:"name",label:"Nome",cell:r=>el("b",null,r.name)},{k:"category",label:"Categoria",cell:r=>el("span",{class:"small"},r.category||"–")},{k:"d24",label:"24 ore",num:true,cell:r=>usd(r.d24)},{k:"d7",label:"7 giorni",num:true,cell:r=>usd(r.d7)},{k:"chg7",label:"Rispetto ai 7 prima",num:true,cell:r=>P(r.chg7)},{k:"chains",label:"Chain",num:true}];
+    body=[el("h3",null,"Quote di mercato (dominance)"),bar,
+      kv(["BTC.D",fmt(M.btc,1)+"%",ch("btc")],["ETH.D",fmt(M.eth,1)+"%",ch("eth")],["Stablecoin.D",fmt(M.stable,1)+"%",ch("stable")],["Altre.D",fmt(M.others,1)+"%",ch("others")],["Capitalizzazione totale",usd(M.total)],["In 24 ore",M.change_24h==null?"–":sgn(M.change_24h,1)+"%"]),
+      el("p",{class:"tiny"},"Da CoinGecko. Passa il mouse su un numero per le variazioni; lo storico si costruisce da oggi, un punto ogni 4 ore."),
+      el("h3",{style:"margin-top:14px"},"DeFi: soldi depositati (TVL)"),kv(["TVL totale",usd(F.tvl_total)],["Prima chain",F.chains&&F.chains[0]?F.chains[0].name+" "+fmt(F.chains[0].share,0)+"%":"–"]),
+      el("div",{class:"grid",style:"grid-template-columns:repeat(auto-fit,minmax(320px,1fr));align-items:start"},
+        Table([{k:"name",label:"Chain",cell:r=>el("b",null,r.name)},{k:"tvl",label:"TVL",num:true,cell:r=>usd(r.tvl)},{k:"share",label:"Quota",num:true,cell:r=>fmt(r.share,1)+"%"}],F.chains||[],{sort:"tvl",dir:-1}),
+        Table([{k:"name",label:"Protocollo",cell:r=>el("span",null,el("b",null,r.name),el("div",{class:"tiny"},r.category))},{k:"tvl",label:"TVL",num:true,cell:r=>usd(r.tvl)},{k:"d1",label:"1 giorno",num:true,cell:r=>P(r.d1)},{k:"d7",label:"7 giorni",num:true,cell:r=>P(r.d7)}],F.protocols||[],{sort:"tvl",dir:-1})),
+      F.movers?el("p",{class:"small"},el("b",null,"In 7 giorni, sopra 100 milioni: "),"crescono di più "+F.movers.up.slice(0,5).map(r=>r.name+" "+sgn(r.d7,0)+"%").join(", ")+"; calano di più "+F.movers.down.slice(0,5).map(r=>r.name+" "+sgn(r.d7,0)+"%").join(", ")+"."):null,
+      el("h3",{style:"margin-top:14px"},"DEX: volumi scambiati"),kv(["24 ore",usd(X.total24h)],["7 giorni",usd(X.total7d)],["7 giorni rispetto ai 7 prima",X.change_7dover7d==null?"–":sgn(X.change_7dover7d,1)+"%"],["30 giorni",usd(X.total30d)]),
+      Table(dcols,X.top||[],{sort:"d24",dir:-1}),
+      el("h3",{style:"margin-top:14px"},"Commissioni pagate ai protocolli"),kv(["24 ore",usd(Fe.total24h)],["7 giorni",usd(Fe.total7d)],["7 giorni rispetto ai 7 prima",Fe.change_7dover7d==null?"–":sgn(Fe.change_7dover7d,1)+"%"]),
+      Table(dcols,Fe.top||[],{sort:"d24",dir:-1}),
+      el("h3",{style:"margin-top:14px"},"Stablecoin"),kv(["In circolazione (dollaro)",usd(St.total)],["1 giorno",St.chg_1d==null?"–":sgn(St.chg_1d,2)+"%"],["7 giorni",St.chg_7d==null?"–":sgn(St.chg_7d,2)+"%"],["30 giorni",St.chg_30d==null?"–":sgn(St.chg_30d,2)+"%"]),
+      Table([{k:"name",label:"Stablecoin",cell:r=>el("span",null,el("b",null,r.symbol),el("div",{class:"tiny"},r.name))},{k:"supply",label:"In circolazione",num:true,cell:r=>usd(r.supply)},{k:"chg_7d",label:"7 giorni",num:true,cell:r=>P(r.chg_7d,2)},{k:"chg_30d",label:"30 giorni",num:true,cell:r=>P(r.chg_30d,2)}],St.top||[],{sort:"supply",dir:-1}),
+      el("h3",{style:"margin-top:14px"},"Rendimenti sulle stablecoin"),el("p",{class:"tiny"},"I pool più grandi (oltre 100 milioni) senza rischio di perdita impermanente, da DefiLlama. Un rendimento alto di solito paga un rischio: contratto, emittente o liquidità."),
+      Table([{k:"project",label:"Protocollo",cell:r=>el("span",null,el("b",null,r.project),el("div",{class:"tiny"},r.chain))},{k:"symbol",label:"Pool"},{k:"tvl",label:"TVL",num:true,cell:r=>usd(r.tvl)},{k:"apy",label:"Rendimento annuo",num:true,cell:r=>fmt(r.apy,1)+"%"},{k:"apy_30d",label:"Media 30 giorni",num:true,cell:r=>r.apy_30d==null?"–":fmt(r.apy_30d,1)+"%"}],d.yields||[],{sort:"apy",dir:-1}),
+      el("h3",{style:"margin-top:14px"},"La rete Bitcoin"),kv(["Hashrate",B.hashrate_eh==null?"–":fmt(B.hashrate_eh,0)+" EH/s"],["Hashrate in 30 giorni",B.hashrate_chg_30d==null?"–":sgn(B.hashrate_chg_30d,1)+"%"],["Prossimo cambio di difficoltà",B.difficulty_next==null?"–":sgn(B.difficulty_next,1)+"% (stima, al "+fmt(B.difficulty_progress,0)+"% del periodo)"],["Commissione veloce",B.fee_fast==null?"–":B.fee_fast+" sat/vB"],["Transazioni in 24 ore",fmt(B.tx_24h)]),
+      el("p",{class:"tiny"},"Da mempool.space e blockchain.com.")]}
+  return [el("p",{class:"hero"},"Classifiche e on chain"),when,head,...body,errs].filter(Boolean)},
 aisetups(){
   if(!AIS.data){loadAis();return el("p",{class:"muted"},"Leggo le proposte…")}
   if(AIS.data.error)return el("p",{class:"notice bad"},"Non riesco a leggere le proposte.");
@@ -1350,6 +1401,8 @@ const FC={data:null};
 async function loadFc(){try{const r=await fetch("/api/forecasts");FC.data=r.ok?await r.json():{error:true}}catch(e){FC.data={error:true}}if(tab==="previsioni")render()}
 /* AIsetups: the model's proposals and how they went, read-only */
 const AIS={data:null};
+const CL={data:null,sec:"azioni"};
+async function loadCl(){try{const r=await fetch("/api/classifiche");CL.data=r.ok?await r.json():{error:true}}catch(e){CL.data={error:true}}if(tab==="classifiche")render()}
 async function loadAis(){try{const r=await fetch("/api/aisetups");AIS.data=r.ok?await r.json():{error:true}}catch(e){AIS.data={error:true}}if(tab==="aisetups")render()}
 /* BOTS: status written by the bot, commands written to its control file */
 const BOTS={data:null,msg:"",msgBad:false};
