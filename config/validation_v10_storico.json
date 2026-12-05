@@ -1,0 +1,243 @@
+{
+ "config_sha256": "fd559785f4d3699b29a2c90918fc581805daa1687c9ad354efc1c837fcf94058",
+ "run_at": "2026-12-05T16:13:07+00:00",
+ "results": {
+  "S1": {
+   "trades": 1786,
+   "months": 70,
+   "win_rate": 0.38353863381858905,
+   "p": 0.9999984345918628,
+   "mean_gross_r": -0.04115341545352629,
+   "mean_net_r": -0.14286825762463748,
+   "total_net_r": -255.16270811760253,
+   "by_symbol": {
+    "BTCUSDT": {
+     "trades": 356,
+     "mean_net_r": -0.10925654502665379,
+     "win_rate": 0.398876404494382
+    },
+    "ETHUSDT": {
+     "trades": 359,
+     "mean_net_r": -0.07876358635029233,
+     "win_rate": 0.40668523676880225
+    },
+    "PAXGUSDT": {
+     "trades": 523,
+     "mean_net_r": -0.21387945132944183,
+     "win_rate": 0.361376673040153
+    },
+    "EURUSDT": {
+     "trades": 548,
+     "mean_net_r": -0.13892755026105974,
+     "win_rate": 0.3795620437956204
+    }
+   },
+   "exits": {
+    "stop": 1101,
+    "obiettivo": 685,
+    "fine giornata": 0,
+    "fine dati": 0
+   },
+   "holm_threshold": 0.008333333333333333,
+   "outcome": "non supportata"
+  },
+  "S2": {
+   "trades": 4804,
+   "months": 70,
+   "win_rate": 0.31702747710241463,
+   "p": 1.0,
+   "mean_gross_r": -0.10418827332837648,
+   "mean_net_r": -0.2727473200860263,
+   "total_net_r": -1310.2781256932703,
+   "by_symbol": {
+    "BTCUSDT": {
+     "trades": 1445,
+     "mean_net_r": -0.18693053559100858,
+     "win_rate": 0.356401384083045
+    },
+    "PAXGUSDT": {
+     "trades": 1729,
+     "mean_net_r": -0.369028051720292,
+     "win_rate": 0.2857142857142857
+    },
+    "EURUSDT": {
+     "trades": 1630,
+     "mean_net_r": -0.2466957057299866,
+     "win_rate": 0.31533742331288345
+    }
+   },
+   "exits": {
+    "stop": 2940,
+    "obiettivo": 1143,
+    "fine giornata": 721,
+    "fine dati": 0
+   },
+   "holm_threshold": 0.0125,
+   "outcome": "non supportata"
+  },
+  "S3": {
+   "trades": 52,
+   "months": 48,
+   "win_rate": 0.75,
+   "p": 0.01819949601935458,
+   "mean_net_ret": 0.008797817697257754,
+   "mean_excess": 0.007242707778642503,
+   "win_rate_2019": 0.7948717948717948,
+   "trades_2019": 39,
+   "mean_excess_after_2019": -0.0030166020897142106,
+   "holm_threshold": 0.0071428571428571435,
+   "outcome": "non supportata"
+  },
+  "S4": {
+   "trades": 30576,
+   "months": 70,
+   "win_rate": 0.31096284667713237,
+   "p": 1.0,
+   "mean_gross_r": -0.0856862788671807,
+   "mean_net_r": -0.3159342290609001,
+   "total_net_r": -9660.00498776608,
+   "by_symbol": {
+    "BTCUSDT": {
+     "trades": 7513,
+     "mean_net_r": -0.24683121982453374,
+     "win_rate": 0.34753094635964327
+    },
+    "ETHUSDT": {
+     "trades": 8613,
+     "mean_net_r": -0.16694574398666925,
+     "win_rate": 0.3651457099732962
+    },
+    "PAXGUSDT": {
+     "trades": 7825,
+     "mean_net_r": -0.5160940137701345,
+     "win_rate": 0.2389776357827476
+    },
+    "EURUSDT": {
+     "trades": 6625,
+     "mean_net_r": -0.3515807822665467,
+     "win_rate": 0.2840754716981132
+    }
+   },
+   "exits": {
+    "stop": 19970,
+    "obiettivo": 8423,
+    "fine giornata": 2183,
+    "fine dati": 0
+   },
+   "holm_threshold": 0.016666666666666666,
+   "outcome": "non supportata"
+  },
+  "S5": {
+   "trades": 66475,
+   "months": 70,
+   "win_rate": 0.3044904099285446,
+   "p": 1.0,
+   "mean_gross_r": -0.09579469597665857,
+   "mean_net_r": -0.3541821054399297,
+   "total_net_r": -23544.255459119326,
+   "by_symbol": {
+    "BTCUSDT": {
+     "trades": 14265,
+     "mean_net_r": -0.2935126144900039,
+     "win_rate": 0.3366982124079916
+    },
+    "ETHUSDT": {
+     "trades": 17582,
+     "mean_net_r": -0.2346810399910999,
+     "win_rate": 0.3471163690137641
+    },
+    "PAXGUSDT": {
+     "trades": 15128,
+     "mean_net_r": -0.5725785684925866,
+     "win_rate": 0.23063194077207827
+    },
+    "EURUSDT": {
+     "trades": 19500,
+     "mean_net_r": -0.336880378673849,
+     "win_rate": 0.2997948717948718
+    }
+   },
+   "exits": {
+    "stop": 44786,
+    "obiettivo": 18842,
+    "fine giornata": 2847,
+    "fine dati": 0
+   },
+   "holm_threshold": 0.025,
+   "outcome": "non supportata"
+  },
+  "S6": {
+   "trades": 3791,
+   "months": 70,
+   "win_rate": 0.348984436824057,
+   "p": 0.9999999999991265,
+   "mean_gross_r": 0.012865078177343472,
+   "mean_net_r": -0.2317298579142162,
+   "total_net_r": -878.4878913527936,
+   "by_symbol": {
+    "PAXGUSDT": {
+     "trades": 1302,
+     "mean_net_r": -0.29878968382588,
+     "win_rate": 0.3210445468509985
+    },
+    "BTCUSDT": {
+     "trades": 1120,
+     "mean_net_r": -0.23422435012295872,
+     "win_rate": 0.35446428571428573
+    },
+    "ETHUSDT": {
+     "trades": 1369,
+     "mean_net_r": -0.1659112132021798,
+     "win_rate": 0.3710737764791819
+    }
+   },
+   "exits": {
+    "stop": 2395,
+    "obiettivo": 1181,
+    "fine giornata": 215,
+    "fine dati": 0
+   },
+   "holm_threshold": 0.01,
+   "outcome": "non supportata"
+  },
+  "S7": {
+   "trades": 8976,
+   "months": 70,
+   "win_rate": 0.312277183600713,
+   "p": 1.0,
+   "mean_gross_r": -0.06789295009700112,
+   "mean_net_r": -0.3577728145613051,
+   "total_net_r": -3211.3687835022747,
+   "by_symbol": {
+    "PAXGUSDT": {
+     "trades": 1911,
+     "mean_net_r": -0.5837760643634804,
+     "win_rate": 0.22867608581894297
+    },
+    "BTCUSDT": {
+     "trades": 2381,
+     "mean_net_r": -0.3351061118529422,
+     "win_rate": 0.33137337253254934
+    },
+    "ETHUSDT": {
+     "trades": 3286,
+     "mean_net_r": -0.25103556091633566,
+     "win_rate": 0.35057821059038347
+    },
+    "EURUSDT": {
+     "trades": 1398,
+     "mean_net_r": -0.33832776753271054,
+     "win_rate": 0.3040057224606581
+    }
+   },
+   "exits": {
+    "stop": 6035,
+    "obiettivo": 2682,
+    "fine giornata": 259,
+    "fine dati": 0
+   },
+   "holm_threshold": 0.05,
+   "outcome": "non supportata"
+  }
+ }
+}

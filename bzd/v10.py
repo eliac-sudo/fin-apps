@@ -419,6 +419,10 @@ def pct(x, d=1):
     return f"{100 * x:+.{d}f}%".replace(".", ",").replace("-", "−")
 
 
+def win(x):
+    return f"{100 * x:.0f}%"
+
+
 def rr(x):
     return f"{x:+.2f} R".replace(".", ",").replace("-", "−")
 
@@ -431,16 +435,16 @@ def report(rows, cfg, h):
     for sid, p in cfg["strategies"].items():
         r = rows[sid]
         if sid == "S3":
-            L.append(f"| {sid} | {p['name']} | {r['trades']} | {pct(r.get('win_rate', 0), 0)} | {pct(r.get('mean_net_ret', 0), 2)} a operazione | {pct(r.get('mean_excess', 0), 2)} oltre il tenere SPY | – | {r['outcome']} |")
+            L.append(f"| {sid} | {p['name']} | {r['trades']} | {win(r.get('win_rate', 0))} | {pct(r.get('mean_net_ret', 0), 2)} a operazione | {pct(r.get('mean_excess', 0), 2)} oltre il tenere SPY | – | {r['outcome']} |")
         else:
-            L.append(f"| {sid} | {p['name']} | {r['trades']} | {pct(r.get('win_rate', 0), 0)} | {rr(r.get('mean_gross_r', 0))} | {rr(r.get('mean_net_r', 0))} | {rr(r.get('total_net_r', 0))} | {r['outcome']} |")
+            L.append(f"| {sid} | {p['name']} | {r['trades']} | {win(r.get('win_rate', 0))} | {rr(r.get('mean_gross_r', 0))} | {rr(r.get('mean_net_r', 0))} | {rr(r.get('total_net_r', 0))} | {r['outcome']} |")
     L += ["", "## Per mercato", "", "| | Mercato | Operazioni | Vincenti | Media netta |", "|---|---|---:|---:|---:|"]
     for sid in cfg["strategies"]:
         for s, b in (rows[sid].get("by_symbol") or {}).items():
-            L.append(f"| {sid} | {cfg['symbols_intraday'][s]} | {b['trades']} | {pct(b['win_rate'], 0)} | {rr(b['mean_net_r'])} |")
+            L.append(f"| {sid} | {cfg['symbols_intraday'][s]} | {b['trades']} | {win(b['win_rate'])} | {rr(b['mean_net_r'])} |")
     r3 = rows["S3"]
     L += ["", "## Rayner Teo, il suo periodo e dopo", "",
-          f"Fino al 2019 (il periodo del suo test, 1996–2019): {r3.get('trades_2019')} operazioni, {pct(r3.get('win_rate_2019', 0), 0)} vincenti (lui dichiara 36 e 88,89%). "
+          f"Fino al 2019 (il periodo del suo test, 1996–2019): {r3.get('trades_2019')} operazioni, {win(r3.get('win_rate_2019', 0))} vincenti (lui dichiara 36 e 88,89%). "
           f"Dal 2020 il guadagno medio oltre il tenere SPY è {pct(r3.get('mean_excess_after_2019', 0), 2)} a operazione.", "",
           "## Cosa non è stato testato", ""] + [f"- `{v}`: {why}" for v, why in cfg["not_tested"].items()]
     return "\n".join(L) + "\n"
@@ -475,6 +479,10 @@ def main(argv):
     cmd = argv[0] if argv else ""
     if cmd == "conta":
         count()
+        return 0
+    if cmd == "resoconto":  # rewrite the report from the saved results, without running anything again
+        saved = json.loads(RESULTS.read_text())
+        REPORT.write_text(report(saved["results"], load_config(), saved["config_sha256"]))
         return 0
     if cmd == "storico":
         rows = run("--confirm" in argv)

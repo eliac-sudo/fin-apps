@@ -991,7 +991,7 @@ previsioni(){
 asset(){return assetView()},
 test(){
   const SD=D.studies||[],T=D.tests||[];setTimeout(drawPaper);
-  const pct=(v,d=2)=>v==null?"–":sgn(v*100,d)+"%",unit=r=>r.id&&r.id[0]==="O"?" del premio":"";
+  const pct=(v,d=2)=>v==null?"–":sgn(v*100,d)+"%",unit=r=>r.id&&r.id[0]==="O"?" del premio":"",rr=v=>v==null?"–":sgn(v,2)+" R";
   const OPEN=[["BZD, la capitolazione","Oggi","regola scelta il 7 novembre 2026 guardando la storia"],["Sentiment della settimana","Sentiment","conteggio di parole, non confrontato con i prezzi"],["Livelli di retail e grossi","Chi compra","percentili su 3 anni"],["Portafogli Hyperliquid","Chi compra","lo storico si accumula da novembre 2026"],["Etichette di sentiment B4","Sentiment","aspettano le tue etichette"],["Trend lungo sui dati futuri (v2)","–","conta solo eventi dal 9 novembre 2026"]];
   const all=[...T.map(r=>({...r,test:"B3",code:"",reading:r.setup_name.toLowerCase()+", "+r.class_name,rule:r.rule,trade:r.setup==="overheating"?"presa di profitto":"long",horizon:r.horizon_bars+" "+r.unit,where:"Alert",b3:r,study:{id:"B3",title:"I setup degli alert",date:"5 novembre 2026",question:"i setup che mandano gli alert fanno meglio di ingressi casuali, sullo stesso mercato e negli stessi anni?",report:"docs/B3_RISULTATI.md"}})),
     ...SD.flatMap(x=>x.rows.map(r=>({...r,test:x.id,code:r.id,study:x}))),
@@ -1004,8 +1004,8 @@ test(){
     {k:"outcome",label:"Esito",val:r=>st(r)[2],cell:r=>el("span",{style:"white-space:nowrap"},st(r)[0]+" "+st(r)[1])},
     {k:"reading",label:"Ipotesi",cell:r=>el("span",null,el("b",{style:"font-weight:600"},r.reading),el("div",{class:"tiny"},r.rule)),wrap:true},
     {k:"trade",label:"Operazione",cell:r=>r.trade?el("span",{class:"small"},r.trade+(r.horizon?", "+r.horizon:"")):"–"},{k:"where",label:"Nell'app",cell:r=>r.where?el("span",{class:"tiny"},r.where):"–"},
-    {k:"mean",label:"Rispetto al caso",num:true,cell:r=>el("span",{class:r.mean>0?"pos":r.mean<0?"neg":"muted"},pct(r.mean)+unit(r)),title:"Quanto ha reso in più di ingressi casuali sullo stesso mercato e negli stessi anni"},
-    {k:"mean_net",label:"Netto costi",num:true,cell:r=>el("span",{class:r.mean_net>0?"pos":r.mean_net<0?"neg":"muted"},pct(r.mean_net)+unit(r)),title:"Il risultato medio dell'operazione, tolti i costi: non rispetto al caso"},
+    {k:"mean",label:"Rispetto al caso",num:true,cell:r=>el("span",{class:r.mean>0?"pos":r.mean<0?"neg":"muted"},(r.units==="R"?rr(r.mean):pct(r.mean)+unit(r))),title:"Quanto ha reso in più di ingressi casuali sullo stesso mercato e negli stessi anni"},
+    {k:"mean_net",label:"Netto costi",num:true,cell:r=>el("span",{class:r.mean_net>0?"pos":r.mean_net<0?"neg":"muted"},(r.units==="R"?rr(r.mean_net):pct(r.mean_net)+unit(r))),title:"Il risultato medio dell'operazione, tolti i costi: non rispetto al caso"},
     {k:"p",label:"Valore p",num:true,cell:r=>r.p==null?"–":fmt(r.p,3),title:"Probabilità di un risultato così per puro caso: più è bassa, più è solido"},
     {k:"clusters",label:"Episodi",num:true}];
   const open=r=>r.b3?testDetail(r.b3):r.study&&r.study.report?showSource(r.study.report,1):null;
