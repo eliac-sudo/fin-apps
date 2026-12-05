@@ -1,0 +1,9 @@
+[Unit]
+Description=BZD Classifiche, every 4 hours
+
+[Timer]
+OnCalendar=*-*-* 00/4:15:00 UTC
+Persistent=true
+
+[Install]
+WantedBy=timers.target
