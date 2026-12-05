@@ -29,7 +29,7 @@ DOCS = BASE / "docs" / "letteratura"
 REPORT = DOCS / "REPORT_GEMINI.md"
 MAX_TOKENS = 16000
 MAX_TOKENS_FOR = {"aisetups": 21000}  # 15 candidates do not fit in 16000; above ~21300 the SDK requires streaming
-EFFORT = {"read": "medium", "ideas": "high", "aisetups": "medium"}
+EFFORT = {"read": "medium", "ideas": "high", "aisetups": "medium", "riassunto": "medium"}
 # A rough guess for `stima`, overstated on purpose: thinking counts as output and its length isn't known in advance
 GUESS_OUT = {"read": 4000, "ideas": 16000}
 CHARS_PER_TOKEN = 3.5
@@ -38,7 +38,7 @@ READER_MODEL = "claude-haiku-5-5"
 
 
 def model_for(purpose):
-    return (os.environ.get("BZD_READER_MODEL") or READER_MODEL) if purpose in ("read", "aisetups") else G.model_name()
+    return (os.environ.get("BZD_READER_MODEL") or READER_MODEL) if purpose in ("read", "aisetups", "riassunto") else G.model_name()
 
 # Every paper the report names, as the report names it. `claims` are its sentences about that paper, copied word for word.
 GEMINI_REFS = [

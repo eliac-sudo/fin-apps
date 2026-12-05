@@ -1,0 +1,18 @@
+---
+title: Riassunto
+kind: uscita
+status: lunedì e giovedì sul server, a pagamento entro il tetto
+brief: Due volte a settimana un messaggio breve su cripto, azioni, credito (anche privato) e bond, con i grafici giornalieri di prezzo e RSI.
+code: bzd/riassunto.py#context, bzd/riassunto.py#chart_rows, bzd/riassunto.py#draw, bzd/riassunto.py#check, bzd/riassunto.py#run, bzd/riassunto.py#format_telegram, bzd/riassunto.py#send_album
+fresh: 4 giorni
+---
+## Come funziona
+Dal 5 dicembre 2026 il timer `bzd-riassunto` lancia `python -m bzd.riassunto run --paga` il lunedì e il giovedì alle 07:00 UTC.
+1. `bzd/riassunto.py#context` prende i dati dell'[[app]] come [[aisetups]] e aggiunge [[liquidita]], [[sentiment]] per gruppo, gli alert degli ultimi 4 giorni e le idee in bacheca. Supporti e resistenze sono tolti: su Telegram niente livelli ([[alert-telegram]]).
+2. `bzd/riassunto.py#chart_rows` sceglie tre mercati per gruppo: BTC, ETH e SOL; S&P 500, Nasdaq ed Euro Stoxx 50; HYG, BKLN e BIZD (l'ETF delle BDC, aggiunto per seguire il credito privato); i Treasury a 10 e 30 anni e i Bund lunghi.
+3. `bzd/riassunto.py#draw` disegna un'immagine per gruppo con matplotlib: prezzo giornaliero degli ultimi 4 mesi sopra, RSI a 14 giorni sotto con le linee 30 e 70.
+4. Haiku scrive un titolo, due frasi per gruppo e fino a tre cose da guardare. `bzd/riassunto.py#check` scarta la risposta se cita un numero che l'app non mostra o salta un gruppo; c'è un secondo tentativo.
+5. `bzd/riassunto.py#send_album` manda il testo e poi i quattro grafici come album. Ogni giro resta nella cartella `riassunto` dei dati, con le immagini.
+
+## Limiti
+Descrive, non consiglia: niente livelli, niente operazioni, niente esiti dei test. Le cause dei movimenti non sono nei dati, quindi il modello non le racconta. Costo: pochi millesimi di dollaro a giro, dentro il tetto condiviso degli agenti.
