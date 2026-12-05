@@ -82,6 +82,45 @@ class TestRun(Base):
         self.assertFalse(Q.send({"status": "ok"}))
 
 
+class TestCycle(Base):
+    def test_every_other_monday(self):
+        from datetime import date
+        self.assertTrue(Q.due(date(2026, 12, 14)))
+        self.assertFalse(Q.due(date(2026, 12, 21)))
+        self.assertTrue(Q.due(date(2026, 12, 28)))
+        self.assertTrue(Q.due(date(2027, 1, 11)))  # across the 53-week year end
+        self.assertTrue(Q.due(date(2026, 12, 15)))  # a missed Monday caught up the next day
+
+    def test_not_due_means_no_paid_call(self):
+        with mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": "k"}), mock.patch.object(Q, "due", return_value=False), mock.patch.object(Q, "run") as run:
+            self.assertEqual(Q.main(["run", "--paga"]), 0)
+        run.assert_not_called()
+
+
+class TestGroup(Base):
+    def ev(self, who, status="member"):
+        return {"chat": {"id": -100123, "type": "supergroup", "title": "Mercati"}, "from": {"id": who}, "new_chat_member": {"status": status}}
+
+    def test_only_the_owner_can_choose_the_group(self):
+        from bzd import alerts
+        with mock.patch.dict(os.environ, {"TELEGRAM_CHAT_ID": "42"}), mock.patch.object(alerts, "send_text") as st:
+            alerts.group_membership(self.ev(999), log=lambda _: None)
+            self.assertIsNone(Q.group_chat())
+            alerts.group_membership(self.ev(42), log=lambda _: None)
+            self.assertEqual(Q.group_chat(), -100123)
+            self.assertEqual(st.call_args[0][1], -100123)
+            alerts.group_membership(self.ev(42, "left"), log=lambda _: None)
+            self.assertIsNone(Q.group_chat())
+
+    def test_the_summary_goes_only_to_the_group(self):
+        from bzd import alerts
+        Q.set_group({"id": -100123, "title": "Mercati"}, True)
+        rec = {"status": "ok", "ts": "2026-12-14T07:00:00+00:00", "titolo": "T", "gruppi": {}, "mercati": {}, "grafici": {}}
+        with mock.patch.dict(os.environ, {"TELEGRAM_CHAT_ID": "42"}), mock.patch.object(alerts, "sending_enabled", return_value=True), mock.patch.object(alerts, "send_text") as st:
+            self.assertTrue(Q.send(rec))
+        self.assertEqual({c[0][1] for c in st.call_args_list}, {-100123})
+
+
 class TestDraw(unittest.TestCase):
     def test_draw_makes_a_png(self):
         png = Q.draw("cripto", [{"market": "BTC", "label": "BTC", "d7": -8.0}, {"market": "ETH", "label": "ETH", "d7": 2.0}], get=fake_series)
