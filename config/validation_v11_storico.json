@@ -1,0 +1,210 @@
+{
+ "config_sha256": "aace693b80c4f75f2fcfb98c24b61817d480a476b891db5fd459fd8350c3abe7",
+ "run_at": "2026-12-05T17:50:35+00:00",
+ "results": {
+  "H1": {
+   "events": 15414,
+   "months": 150,
+   "mean": -0.004801661324440797,
+   "monthly_mean": -0.00768506199306947,
+   "hit_rate": 0.4527702089009991,
+   "p": 0.9889760042614777,
+   "mean_21": -0.001099087619905233,
+   "mean_63": -0.0021215755470619818,
+   "mean_126": -0.0048016613244407985,
+   "weighted_mean": 0.0046201478205617425,
+   "members": 202,
+   "holm_threshold": 0.05,
+   "outcome": "non supportata"
+  },
+  "H2": {
+   "events": 2813,
+   "months": 136,
+   "mean": -0.0012635829108309242,
+   "monthly_mean": -0.006582139107197361,
+   "hit_rate": 0.46356203341628155,
+   "p": 0.832395532681527,
+   "mean_21": -0.0019871583081085423,
+   "mean_63": 0.0028742292888341435,
+   "mean_126": -0.0012635829108309223,
+   "weighted_mean": 0.026121499527952185,
+   "members": 49,
+   "holm_threshold": 0.025,
+   "outcome": "non supportata"
+  },
+  "H3": {
+   "events": 666,
+   "months": 38,
+   "mean": 0.028465961322881275,
+   "monthly_mean": 0.011901285459743586,
+   "hit_rate": 0.481981981981982,
+   "p": 0.3061434624132443,
+   "mean_21": -0.0099275091148021,
+   "mean_63": -0.0076650775976050065,
+   "mean_126": 0.028465961322881286,
+   "weighted_mean": 0.015757757531473203,
+   "members": 3,
+   "holm_threshold": 0.016666666666666666,
+   "outcome": "non supportata"
+  }
+ },
+ "coverage": {
+  "reports": 4684,
+  "events": 18404,
+  "members": 213,
+  "unpriced": 2227,
+  "unpriced_share": 0.12100630297761356
+ },
+ "pelosi": {
+  "events": 64,
+  "calls": 17,
+  "mean": 0.0019572959642754923,
+  "hit_rate": 0.5625
+ },
+ "tops": {
+  "2015": [
+   "Alan S. Lowenthal",
+   "David B. McKinley",
+   "David E. Price",
+   "Ed Whitfield",
+   "John D. Dingell",
+   "K. Michael Conaway",
+   "Katherine M. Clark",
+   "Michael G. Fitzpatrick",
+   "Raúl M. Grijalva",
+   "Richard L. Hanna"
+  ],
+  "2016": [
+   "Bill Flores",
+   "Bob Gibbs",
+   "Brad Ashford",
+   "David B. McKinley",
+   "Earl Blumenauer",
+   "John A. Yarmuth",
+   "Lamar Smith",
+   "Pete Sessions",
+   "Steve Chabot",
+   "Suzan K. DelBene"
+  ],
+  "2017": [
+   "Alan S. Lowenthal",
+   "David A. Trott",
+   "David E. Price",
+   "James French Hill",
+   "John A. Yarmuth",
+   "Kathy Castor",
+   "Lois Frankel",
+   "Mo Brooks",
+   "Randy Neugebauer",
+   "Thomas MacArthur"
+  ],
+  "2018": [
+   "Bob Gibbs",
+   "Carlos Mr Curbelo",
+   "David B. McKinley",
+   "E. Scott Rigell",
+   "Greg Gianforte",
+   "Lamar Smith",
+   "Michael K. Simpson",
+   "Pete Sessions",
+   "Thomas J. Rooney",
+   "Thomas MacArthur"
+  ],
+  "2019": [
+   "Bob Gibbs",
+   "Bradley S. Schneider",
+   "David E. Price",
+   "Dwight Evans",
+   "Ed Perlmutter",
+   "John A. Yarmuth",
+   "John Rutherford",
+   "Lloyd Doggett",
+   "Pete Sessions",
+   "Suzan K. DelBene"
+  ],
+  "2020": [
+   "Bradley S. Schneider",
+   "Dwight Evans",
+   "Gilbert Cisneros",
+   "John Rutherford",
+   "Josh Gottheimer",
+   "Justin Amash",
+   "Katherine M. Clark",
+   "Lamar Smith",
+   "Robert J. Wittman",
+   "Suzan K. DelBene"
+  ],
+  "2021": [
+   "Adam Kinzinger",
+   "Bob Gibbs",
+   "Donald Sternoff Beyer",
+   "Donna Shalala",
+   "Dwight Evans",
+   "Gilbert Cisneros",
+   "James R. Langevin",
+   "Nancy Pelosi",
+   "Roger W. Marshall",
+   "Susan A. Davis"
+  ],
+  "2022": [
+   "Aston Donald McEachin",
+   "Bob Gibbs",
+   "Deborah K. Ross",
+   "Earl Blumenauer",
+   "James E Hon Banks",
+   "John Curtis",
+   "Kevin Hern",
+   "Lloyd Doggett",
+   "Mo Brooks",
+   "Nancy Pelosi"
+  ],
+  "2023": [
+   "Donald Sternoff Beyer",
+   "John Rutherford",
+   "Kevin Hern",
+   "Lloyd Doggett",
+   "Lois Frankel",
+   "Marjorie Taylor Greene",
+   "Mark Dr Green",
+   "Robert J. Wittman",
+   "Steve Cohen",
+   "Zoe Lofgren"
+  ],
+  "2024": [
+   "Dan Newhouse",
+   "James French Hill",
+   "John Curtis",
+   "Jonathan Jackson",
+   "Josh Gottheimer",
+   "Kathy Manning",
+   "Mark Dr Green",
+   "Pete Sessions",
+   "Thomas H. Kean",
+   "William R. Keating"
+  ],
+  "2025": [
+   "Greg Landsman",
+   "Jared Moskowitz",
+   "Josh Gottheimer",
+   "Maria Elvira Salazar",
+   "Marjorie Taylor Mrs Greene",
+   "Morgan McGarvey",
+   "Pete Sessions",
+   "Robert E. Latta",
+   "Virginia Foxx",
+   "William R. Keating"
+  ],
+  "2026": [
+   "Bruce Westerman",
+   "Cleo Fields",
+   "Dan Newhouse",
+   "Dwight Evans",
+   "Gilbert Cisneros",
+   "Josh Gottheimer",
+   "Julie Johnson",
+   "Kelly Louise Morrison",
+   "Marjorie Taylor Greene",
+   "Thomas H. Kean"
+  ]
+ }
+}

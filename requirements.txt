@@ -4,3 +4,4 @@ scipy
 anthropic
 openpyxl
 matplotlib
+pypdf

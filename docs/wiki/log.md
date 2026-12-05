@@ -2,6 +2,7 @@
 
 Le modifiche al motore, dalla più recente. Il dettaglio è nella storia di git; com'è il programma adesso sta in `docs/STATO.md`.
 
+- **2026-12-05** · Test v11: copiare gli acquisti dei deputati USA dal giorno in cui sono pubblici non batte SPY, nemmeno con i migliori dell'anno prima o i leader ([[v11]]).
 - **2026-12-05** · Scheda Classifiche: 50 azioni, 20 cripto e 20 altri asset migliori dell'anno, e una sezione on chain con dominance, DeFi, DEX, commissioni, stablecoin e rete Bitcoin ([[classifiche]]).
 - **2026-12-05** · Test v10: le 7 strategie codificabili dei 15 video YouTube più visti perdono tutte con i costi; nessuna regge ([[v10]]).
 - **2026-12-05** · Nel riassunto entrano le materie prime: oro, petrolio e rame nei grafici ([[riassunto]]).

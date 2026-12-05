@@ -463,6 +463,18 @@ def studies_part():
         out.append({"id": "v10", "title": "Le strategie dei video YouTube più visti", "date": "5 dicembre 2026",
                     "question": "Le strategie insegnate nei 15 video di trading più visti guadagnano, al netto dei costi, su cripto, oro ed EUR/USD dal 2021 (e Rayner Teo su SPY dal 1996)?",
                     "prereg": "docs/PREREGISTRAZIONE_v10.md", "report": "docs/V10_STORICO.md", "rows": rows})
+    v11 = BASE / "config" / "validation_v11_storico.json"
+    if v11.exists():
+        res = json.loads(v11.read_text())["results"]
+        cfg11 = json.loads((BASE / "config" / "setups_v11.json").read_text())
+        rule_it = {"H1": "ogni acquisto di azioni o di call", "H2": "i 10 deputati con il risultato migliore l'anno prima, almeno 5 acquisti",
+                   "H3": "Speaker, capigruppo, whip e presidenti di conferenza, mentre sono in carica"}
+        rows = [{**study_row(k, {"reading": g["name"], "rule": rule_it.get(k, g["rule"]), "trade": "long, copiando dal giorno di pubblicazione", "horizon": "126 giorni"},
+                             {**res.get(k, {}), "mean_net": res.get(k, {}).get("mean"), "mean": res.get(k, {}).get("mean_63"), "clusters": res.get(k, {}).get("events")}),
+                 "id": f"{k} (v11)", "where": "Chi compra"} for k, g in cfg11["groups"].items()]
+        out.append({"id": "v11", "title": "Copiare gli acquisti dei deputati USA", "date": "5 dicembre 2026",
+                    "question": "Comprare le azioni che i deputati dichiarano di aver comprato, dal giorno in cui il rapporto è pubblico, rende più di SPY in 6 mesi? E copiando solo i migliori dell'anno prima, o i leader?",
+                    "prereg": "docs/PREREGISTRAZIONE_v11.md", "report": "docs/V11_STORICO.md", "rows": rows})
     v7 = BASE / "config" / "validation_v7_esame.json"
     if v7.exists():
         res = json.loads(v7.read_text())["results"]
