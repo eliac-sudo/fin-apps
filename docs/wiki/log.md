@@ -2,6 +2,8 @@
 
 Le modifiche al motore, dalla più recente. Il dettaglio è nella storia di git; com'è il programma adesso sta in `docs/STATO.md`.
 
+- **2026-12-05** · Riassunto due volte a settimana su Telegram: cripto, azioni, credito (con BIZD per il credito privato) e bond, con grafici di prezzo e RSI ([[riassunto]]).
+- **2026-12-04** · La ricerca mensile salta un articolo se il download dell'abstract fallisce, invece di fermarsi ([[ricerca]]).
 - **2026-11-25** · AIsetups: 15 candidati, il codice tiene i 5 migliori con un punteggio e li cambia solo se ha senso ([[aisetups]]).
 - **2026-11-25** · Prova v8 sui dati futuri: restano posizione bassa e impatto alto, con sguardi a 20, 40 e 60 cluster; dollaro forte, paura ed euforia chiuse senza guardare ([[v8]]).
 - **2026-11-25** · La copia sulla carta v9 ha due sguardi prima del giudizio, a 60 e 120 giorni, con soglie decise prima del primo dato ([[v9]]). La prova v2 sul trend lungo è chiusa senza guardare.

@@ -1,0 +1,12 @@
+[Unit]
+Description=BZD Riassunto: short summary of crypto, equities, credit and bonds with charts, on Telegram
+After=network-online.target bzd-app.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=bzd
+WorkingDirectory=/opt/bzd
+ExecStart=/opt/bzd/.venv/bin/python -u -m bzd.riassunto run --paga
+StandardOutput=append:/opt/bzd/data/riassunto.log
+StandardError=append:/opt/bzd/data/riassunto.log
