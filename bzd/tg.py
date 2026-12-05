@@ -59,9 +59,10 @@ def app_link(hash_="", text="Apri nell'app"):
 
 
 def levels(ctx):
-    """🧱 67,29 −4% │ 75,25 +7%: the nearest weekly support and resistance, from technicals.levels_of."""
+    """Supporto 67,29 −4% · Resistenza 75,25 +7%: the nearest weekly support and resistance, from technicals.levels_of.
+    In words since 5 Dec 2026: the user found the old brick icon (🧱 sup │ res) confusing."""
     if not ctx or (ctx.get("sup") is None and ctx.get("res") is None):
         return ""
     sup = f"{num(ctx['sup'][0])} <i>{pct(ctx['sup'][1], None)}</i>" if ctx.get("sup") else "—"
     res = f"{num(ctx['res'][0])} <i>{pct(ctx['res'][1], None)}</i>" if ctx.get("res") else "—"
-    return f"🧱 {sup} │ {res}"
+    return f"Supporto {sup} · Resistenza {res}"
