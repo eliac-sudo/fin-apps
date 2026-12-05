@@ -1,10 +1,13 @@
 """Riassunto: every two weeks (Monday morning) a short Telegram summary of what happened on the main crypto, equities,
-credit (private credit too, through BIZD, the BDC ETF) and bond markets, with daily price and RSI charts.
+credit (private credit too, through BIZD, the BDC ETF), bond and commodity markets, with daily price and RSI charts.
 
     python -m bzd.riassunto run --paga     one summary: charts, text from the model, Telegram (the server's timer runs it every Monday;
                                            it goes ahead only every other week, counted from FIRST_MONDAY; --ora skips that check)
     python -m bzd.riassunto grafici        only the charts, free, saved in data/riassunto/
-    python -m bzd.riassunto invia          send the latest summary again
+    python -m bzd.riassunto invia          send the latest summary again, to the owner only (--gruppo: to the group)
+
+Tests never reach the group: a run forced with --ora and `invia` go to the owner's chat unless --gruppo is given.
+Only the timer's run on a cycle Monday goes to the group.
 
 It goes to the Telegram group the bot was added to by the owner (`group_chat`, saved by the alerts poller when that happens),
 and only there; with no group, to the usual chat. The group receives nothing else.
@@ -31,8 +34,9 @@ GROUPS = {
     "azioni": ("Azioni", "📈", ["ES=F", "NQ=F", "^STOXX50E"]),
     "credito": ("Credito e credito privato", "🏦", ["HYG", "BKLN", "BIZD"]),
     "bond": ("Bond", "🏛", ["ZN=F", "ZB=F", "EXX6.DE"]),
+    "materie": ("Materie prime", "🛢", ["GC=F", "CL=F", "HG=F"]),
 }
-CLASSES = {"cripto": ("crypto",), "azioni": ("equities", "world"), "credito": ("credit",), "bond": ("bonds", "bonds_eu")}
+CLASSES = {"cripto": ("crypto",), "azioni": ("equities", "world"), "credito": ("credit",), "bond": ("bonds", "bonds_eu"), "materie": ("commodities",)}
 DAYS = 120  # calendar days on the charts
 FIRST_MONDAY = date(2026, 12, 14)  # the cycle: this Monday and every second one after it (user's choice on 5 Dec 2026: once every 2 weeks)
 
@@ -63,13 +67,13 @@ def set_group(chat, added):
     elif str(group_chat()) == str(chat["id"]):
         group_file().unlink()
 
-SYSTEM = """Sei l'analista di un'app sui mercati. Due volte a settimana scrivi un riassunto breve per Telegram: cosa è successo negli ultimi giorni su cripto, azioni, credito (compreso il credito privato, che l'app segue con BIZD, l'ETF delle BDC) e bond.
+SYSTEM = """Sei l'analista di un'app sui mercati. Ogni due settimane scrivi un riassunto breve per Telegram: cosa è successo nelle ultime settimane su cripto, azioni, credito (compreso il credito privato, che l'app segue con BIZD, l'ETF delle BDC), bond e materie prime (oro, petrolio, rame e le altre che l'app segue).
 
 In <dati> c'è tutto ciò che le schede dell'app mostrano adesso, già calcolato dal codice: prezzi e variazioni, forza rispetto alla storia, trend, RSI, posizionamento di retail e grossi, opzioni, sentiment, liquidità, alert recenti, le idee in bacheca. In <grafici> i mercati di cui il messaggio mostra il grafico.
 
 Scrivi:
 - «titolo»: il quadro in una frase, al massimo 90 caratteri.
-- per ogni gruppo («cripto», «azioni», «credito», «bond») un «testo» di al massimo due frasi brevi: cosa è successo e cosa conta. Cita i mercati dei grafici e solo ciò che è rilevante; se un gruppo è fermo, dillo in poche parole.
+- per ogni gruppo («cripto», «azioni», «credito», «bond», «materie») un «testo» di al massimo due frasi brevi: cosa è successo e cosa conta. Cita i mercati dei grafici e solo ciò che è rilevante; se un gruppo è fermo, dillo in poche parole.
 - «da_guardare»: da 1 a 3 cose da tenere d'occhio nei prossimi giorni, una riga breve ciascuna, prese da ciò che i dati mostrano (es. un RSI estremo, un divario tra gruppi, la liquidità che cambia).
 
 Regole:
@@ -225,7 +229,7 @@ def draw(group, rows, get=None):
 
 
 def charts(snap, ts):
-    """Draw and save the four charts. Returns {group: path}."""
+    """Draw and save one chart per group. Returns {group: path}."""
     rows = chart_rows(snap)
     out = {}
     day = store() / ts[:10]
@@ -246,7 +250,7 @@ def check(out, allowed):
     bad = sorted({b for t in texts for b in A.numbers_ok(t, allowed)})
     problems = [f"numeri che non sono nei dati: {', '.join(bad)}"] if bad else []
     if {g.get("gruppo") for g in out.get("gruppi", [])} != set(GROUPS):
-        problems.append("serve un testo per ognuno dei quattro gruppi")
+        problems.append(f"serve un testo per ognuno dei gruppi: {', '.join(GROUPS)}")
     return problems
 
 
@@ -325,12 +329,12 @@ def send_album(paths, chat):
         raise RuntimeError(f"telegram unreachable: {type(e.reason).__name__}") from None
 
 
-def send(rec):
-    """Text first, then the charts. Saved before sending, so a failure loses nothing."""
+def send(rec, to_group=True):
+    """Text first, then the charts. Saved before sending, so a failure loses nothing. `to_group` False: the owner's chat only (tests)."""
     from .alerts import send_text, sending_enabled, split_message
     if rec.get("status") != "ok" or not sending_enabled():
         return False
-    chat = group_chat() or os.environ["TELEGRAM_CHAT_ID"]
+    chat = (group_chat() if to_group else None) or os.environ["TELEGRAM_CHAT_ID"]
     for part in split_message(format_telegram(rec)):
         send_text(part, chat)
     paths = [p for p in (rec.get("grafici") or {}).values() if Path(p).exists()]
@@ -349,7 +353,7 @@ def main(argv):
         return 0
     if cmd == "invia":
         last = next((x for x in reversed(runs()) if x["status"] == "ok"), None)
-        print("inviato" if last and send(last) else "niente da inviare (nessun riassunto riuscito o Telegram spento)")
+        print("inviato" if last and send(last, to_group="--gruppo" in argv) else "niente da inviare (nessun riassunto riuscito o Telegram spento)")
         return 0
     if cmd == "run":
         if "--paga" not in argv:
@@ -366,7 +370,7 @@ def main(argv):
             return 1
         rec = run()
         try:
-            send(rec)
+            send(rec, to_group="--ora" not in argv or "--gruppo" in argv)
         except Exception as e:
             print(f"invio Telegram fallito: {type(e).__name__}: {e}")
         print(rec["status"], rec.get("detail") or "", rec.get("titolo", ""))

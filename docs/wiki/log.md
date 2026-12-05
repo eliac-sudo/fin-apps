@@ -2,6 +2,7 @@
 
 Le modifiche al motore, dalla più recente. Il dettaglio è nella storia di git; com'è il programma adesso sta in `docs/STATO.md`.
 
+- **2026-12-05** · Nel riassunto entrano le materie prime: oro, petrolio e rame nei grafici ([[riassunto]]).
 - **2026-12-05** · Il riassunto passa a un lunedì ogni due settimane e va al gruppo Telegram dove il proprietario aggiunge il bot ([[riassunto]]).
 - **2026-12-05** · Riassunto su Telegram: cripto, azioni, credito (con BIZD per il credito privato) e bond, con grafici di prezzo e RSI ([[riassunto]]).
 - **2026-12-04** · La ricerca mensile salta un articolo se il download dell'abstract fallisce, invece di fermarsi ([[ricerca]]).
