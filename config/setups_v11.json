@@ -1,0 +1,34 @@
+{
+  "version": "v11",
+  "frozen_on": "2026-12-05",
+  "question": "Copying the stock purchases of US House members on the day they become public beats the S&P 500?",
+  "data": "House Clerk Periodic Transaction Reports filed electronically (DocID starting with 2), 2014 to 2026, parsed by bzd/congress.py; daily prices adjusted for dividends from Yahoo (bzd/v11.py#prices)",
+  "events": {
+    "purchases": "tx P of an asset with a ticker: stocks ([ST] or no type code in the older layout) and call options bought ([OP] with 'call' in the description, counted as buying the underlying); funds, bonds, puts, sales and exchanges left out",
+    "dedup": "one event per member, ticker and filing date",
+    "public_date": "the report's filing date in the Clerk's index",
+    "entry": "close of the first trading day after the filing date",
+    "horizon_days": 126,
+    "benchmark": "SPY, same entry and exit days",
+    "measure": "excess return = stock return minus SPY return over the 126 trading days; events without prices for the whole window are left out and counted"
+  },
+  "groups": {
+    "H1": {"name": "Tutti i deputati", "rule": "every purchase event"},
+    "H2": {"name": "I 10 migliori dell'anno prima", "rule": "for each year Y from 2015, members ranked by the mean excess return of their purchases filed in Y-1, measured from entry to the last trading day of Y-1 (known on 1 January of Y); at least 5 such purchases; the top 10; their purchases filed in Y"},
+    "H3": {"name": "I leader della Camera, mentre lo sono", "rule": "purchases filed while the member holds one of the leadership posts listed in 'leaders' (Speaker, majority and minority leader, whips, conference/caucus chairs)"}
+  },
+  "leaders": [
+    ["Boehner", "2014-01-01", "2015-10-29"], ["Ryan", "2015-10-29", "2019-01-03", "WI01"], ["Pelosi", "2014-01-01", "2023-01-03"],
+    ["McCarthy", "2014-01-01", "2023-10-03"], ["Scalise", "2014-06-19", "2099-01-01"], ["Hoyer", "2014-01-01", "2023-01-03"],
+    ["Clyburn", "2019-01-03", "2023-01-03"], ["McMorris Rodgers", "2014-01-01", "2019-01-03"], ["Cheney", "2019-01-03", "2021-05-12"],
+    ["Stefanik", "2021-05-14", "2025-01-03"], ["McClain", "2025-01-03", "2099-01-01"], ["Becerra", "2014-01-01", "2017-01-03"],
+    ["Crowley", "2017-01-03", "2019-01-03"], ["Jeffries", "2019-01-03", "2099-01-01"], ["Johnson", "2023-10-25", "2099-01-01", "LA04"],
+    ["Emmer", "2023-01-03", "2099-01-01"], ["Clark", "2023-01-03", "2099-01-01", "MA05"], ["Aguilar", "2023-01-03", "2099-01-01"]
+  ],
+  "leaders_note": "matched on last name; where two members share it, on state/district too (4th field)",
+  "test": "monthly mean of event excess returns by filing month; one-sided t-test, H0: mean <= 0; Holm over H1-H3",
+  "alpha": 0.05,
+  "min_events": 30,
+  "costs": "0.10% round trip subtracted from each event",
+  "descriptive": ["hit rate (excess > 0)", "21 and 63 trading-day horizons", "Pelosi's filings in all years", "events weighted by the lower bound of the amount band", "share of events left out for missing prices"]
+}
