@@ -295,13 +295,31 @@ def check_moves(st, telegram_on, now=None, root=None, sigma=M.market_sigma):
     return moves
 
 
+def group_membership(ev, log=print):
+    """The bot added to (or removed from) a group. Only the owner can choose the group: the one who added it must be the person
+    of TELEGRAM_CHAT_ID (a private chat's id is the user's id), so a stranger adding the bot gets nothing. That group then receives
+    the two-weekly summary (bzd.riassunto) and nothing else; commands there are ignored."""
+    from . import riassunto
+    chat = ev.get("chat") or {}
+    if chat.get("type") not in ("group", "supergroup") or str((ev.get("from") or {}).get("id")) != str(os.environ["TELEGRAM_CHAT_ID"]):
+        return
+    added = (ev.get("new_chat_member") or {}).get("status") in ("member", "administrator")
+    riassunto.set_group(chat, added)
+    log(f"telegram group {chat.get('title')!r} {'added' if added else 'removed'} for the summary")
+    if added:
+        send_text("✅ Qui arriverà solo il riassunto dei mercati, un lunedì ogni due settimane.", chat["id"])
+
+
 def poll_commands(st, log=print, now=None):
     """Answer commands from your own chat only (/piano and the ones in bzd.commands; an unknown command gets the list, plain text is ignored). Old messages after a pause are ignored. This reads and replies: it never trades."""
     from . import plan
     now = now or time.time()
-    updates = telegram_call("getUpdates", {"offset": st.get("tg_offset", 0), "timeout": 0, "allowed_updates": json.dumps(["message"])}).get("result", [])
+    updates = telegram_call("getUpdates", {"offset": st.get("tg_offset", 0), "timeout": 0, "allowed_updates": json.dumps(["message", "my_chat_member"])}).get("result", [])
     for u in updates:
         st["tg_offset"] = u["update_id"] + 1
+        if "my_chat_member" in u:
+            group_membership(u["my_chat_member"], log)
+            continue
         m = u.get("message") or {}
         words = str(m.get("text") or "").split()
         if str((m.get("chat") or {}).get("id")) != str(os.environ["TELEGRAM_CHAT_ID"]) or now - m.get("date", 0) > COMMAND_MAX_AGE or not words:
@@ -367,9 +385,9 @@ def telegram_call(method, params):
         raise RuntimeError(f"telegram unreachable: {type(e.reason).__name__}") from None
 
 
-def send_text(text):
+def send_text(text, chat=None):
     """Send with light formatting. If Telegram rejects the markup, send the same words plain, so an alert is never lost."""
-    base = {"chat_id": os.environ["TELEGRAM_CHAT_ID"], "text": text, "disable_web_page_preview": "true"}
+    base = {"chat_id": chat or os.environ["TELEGRAM_CHAT_ID"], "text": text, "disable_web_page_preview": "true"}
     try:
         return telegram_call("sendMessage", {**base, "parse_mode": "HTML"})
     except RuntimeError as e:

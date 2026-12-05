@@ -1,9 +1,13 @@
-"""Riassunto: twice a week (Monday and Thursday morning) a short Telegram summary of what happened on the main crypto, equities,
+"""Riassunto: every two weeks (Monday morning) a short Telegram summary of what happened on the main crypto, equities,
 credit (private credit too, through BIZD, the BDC ETF) and bond markets, with daily price and RSI charts.
 
-    python -m bzd.riassunto run --paga     one summary: charts, text from the model, Telegram (the server's timer runs it)
+    python -m bzd.riassunto run --paga     one summary: charts, text from the model, Telegram (the server's timer runs it every Monday;
+                                           it goes ahead only every other week, counted from FIRST_MONDAY; --ora skips that check)
     python -m bzd.riassunto grafici        only the charts, free, saved in data/riassunto/
     python -m bzd.riassunto invia          send the latest summary again
+
+It goes to the Telegram group the bot was added to by the owner (`group_chat`, saved by the alerts poller when that happens),
+and only there; with no group, to the usual chat. The group receives nothing else.
 
 The code computes every number (changes, RSI) and draws the charts. A cheap model (Haiku) reads what the app's tabs show
 (markets, groups, technicals, positioning, options, sentiment, liquidity, recent alerts, the AIsetups board) and writes a few
@@ -11,7 +15,7 @@ short lines per group: what happened and what to watch. Each number it writes mu
 It describes, it doesn't advise: no levels, no trades, no test results.
 """
 import io, json, os, re, sys, urllib.error, urllib.request, uuid
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from . import agents as G
@@ -30,6 +34,34 @@ GROUPS = {
 }
 CLASSES = {"cripto": ("crypto",), "azioni": ("equities", "world"), "credito": ("credit",), "bond": ("bonds", "bonds_eu")}
 DAYS = 120  # calendar days on the charts
+FIRST_MONDAY = date(2026, 12, 14)  # the cycle: this Monday and every second one after it (user's choice on 5 Dec 2026: once every 2 weeks)
+
+
+def due(today):
+    """True on the Mondays of the cycle, or the two days after (the timer catches up a missed Monday). Counted in days,
+    so year ends with 53 ISO weeks don't shift it."""
+    return (today - FIRST_MONDAY).days % 14 < 3
+
+
+def group_file():
+    return store() / "gruppo.json"
+
+
+def group_chat():
+    """The group's chat id, or None. Written by `set_group` when the owner adds the bot to a group."""
+    p = group_file()
+    try:
+        return json.loads(p.read_text())["id"] if p.exists() else None
+    except (ValueError, KeyError):
+        return None
+
+
+def set_group(chat, added):
+    """Remember (or forget, when the bot is removed) the group the summary goes to."""
+    if added:
+        group_file().write_text(json.dumps({"id": chat["id"], "title": chat.get("title"), "ts": datetime.now(timezone.utc).isoformat(timespec="seconds")}, ensure_ascii=False))
+    elif str(group_chat()) == str(chat["id"]):
+        group_file().unlink()
 
 SYSTEM = """Sei l'analista di un'app sui mercati. Due volte a settimana scrivi un riassunto breve per Telegram: cosa è successo negli ultimi giorni su cripto, azioni, credito (compreso il credito privato, che l'app segue con BIZD, l'ETF delle BDC) e bond.
 
@@ -267,9 +299,9 @@ def format_telegram(rec):
     return "\n".join(out)
 
 
-def send_album(paths):
+def send_album(paths, chat):
     """The charts as one Telegram album (multipart upload). The token stays out of any error message."""
-    token, chat = os.environ["TELEGRAM_BOT_TOKEN"], os.environ["TELEGRAM_CHAT_ID"]
+    token = os.environ["TELEGRAM_BOT_TOKEN"]
     boundary = uuid.uuid4().hex
     media, parts = [], []
     for i, p in enumerate(paths):
@@ -298,11 +330,12 @@ def send(rec):
     from .alerts import send_text, sending_enabled, split_message
     if rec.get("status") != "ok" or not sending_enabled():
         return False
+    chat = group_chat() or os.environ["TELEGRAM_CHAT_ID"]
     for part in split_message(format_telegram(rec)):
-        send_text(part)
+        send_text(part, chat)
     paths = [p for p in (rec.get("grafici") or {}).values() if Path(p).exists()]
     if len(paths) >= 2:
-        send_album(paths)
+        send_album(paths, chat)
     return True
 
 
@@ -322,6 +355,9 @@ def main(argv):
         if "--paga" not in argv:
             print("comando a pagamento: aggiungi --paga")
             return 1
+        if "--ora" not in argv and not due(datetime.now(timezone.utc).date()):
+            print("non è il lunedì del ciclo di due settimane: niente riassunto (--ora per forzarlo)")
+            return 0
         if not os.environ.get("ANTHROPIC_API_KEY"):
             print("nessuna chiave API in .env")
             return 1
