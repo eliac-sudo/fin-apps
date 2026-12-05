@@ -1,0 +1,13 @@
+[Unit]
+Description=BZD Classifiche: best stocks, crypto and assets of the year, and on-chain data
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=bzd
+WorkingDirectory=/opt/bzd
+ExecStart=/opt/bzd/.venv/bin/python -u -m bzd.classifiche aggiorna
+StandardOutput=append:/opt/bzd/data/classifiche.log
+StandardError=append:/opt/bzd/data/classifiche.log
+TimeoutStartSec=1800

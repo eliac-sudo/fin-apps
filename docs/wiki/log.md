@@ -2,6 +2,7 @@
 
 Le modifiche al motore, dalla più recente. Il dettaglio è nella storia di git; com'è il programma adesso sta in `docs/STATO.md`.
 
+- **2026-12-05** · Scheda Classifiche: 50 azioni, 20 cripto e 20 altri asset migliori dell'anno, e una sezione on chain con dominance, DeFi, DEX, commissioni, stablecoin e rete Bitcoin ([[classifiche]]).
 - **2026-12-05** · Test v10: le 7 strategie codificabili dei 15 video YouTube più visti perdono tutte con i costi; nessuna regge ([[v10]]).
 - **2026-12-05** · Nel riassunto entrano le materie prime: oro, petrolio e rame nei grafici ([[riassunto]]).
 - **2026-12-05** · Il riassunto passa a un lunedì ogni due settimane e va al gruppo Telegram dove il proprietario aggiunge il bot ([[riassunto]]).
