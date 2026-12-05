@@ -449,6 +449,20 @@ def studies_part():
         out.append({"id": "v9", "title": "Copiare i trader di Hyperliquid", "date": "25 novembre 2026",
                     "question": "Chi vinceva sulla classifica del 6 novembre ha continuato a vincere fino al 25? E copiare i 20 migliori sulla carta, ogni 5 minuti e con i costi, rende più che copiarne 20 a caso?",
                     "prereg": "docs/PREREGISTRAZIONE_v9.md", "report": "docs/V9_STORICO.md", "rows": rows})
+    v10 = BASE / "config" / "validation_v10_storico.json"
+    if v10.exists():
+        res = json.loads(v10.read_text())["results"]
+        cfg10 = json.loads((BASE / "config" / "setups_v10.json").read_text())
+        rows = []
+        for k, h in cfg10["strategies"].items():
+            x = res.get(k, {})
+            m = (x.get("mean_gross_r"), x.get("mean_net_r")) if k != "S3" else (x.get("mean_net_ret"), x.get("mean_excess"))
+            rows.append({**study_row(k, {"reading": h["name"], "rule": h["name"], "trade": "long e short" if k != "S3" else "long", "horizon": h["tf"]},
+                                     {**x, "mean": m[0], "mean_net": m[1], "clusters": x.get("trades")}), "id": f"{k} (v10)", "where": "YouTube",
+                         "units": None if k == "S3" else "R"})
+        out.append({"id": "v10", "title": "Le strategie dei video YouTube più visti", "date": "5 dicembre 2026",
+                    "question": "Le strategie insegnate nei 15 video di trading più visti guadagnano, al netto dei costi, su cripto, oro ed EUR/USD dal 2021 (e Rayner Teo su SPY dal 1996)?",
+                    "prereg": "docs/PREREGISTRAZIONE_v10.md", "report": "docs/V10_STORICO.md", "rows": rows})
     v7 = BASE / "config" / "validation_v7_esame.json"
     if v7.exists():
         res = json.loads(v7.read_text())["results"]
