@@ -11,7 +11,7 @@ from tests.test_aisetups import SNAP, client_with
 NOW = datetime(2026, 12, 7, 7, 0, tzinfo=timezone.utc)
 GOOD = {"titolo": "Cripto in forte calo, il resto quasi fermo.",
         "gruppi": [{"gruppo": "cripto", "testo": "BTC scende dell'8% in una settimana, RSI a 25."}, {"gruppo": "azioni", "testo": "Ferme."},
-                   {"gruppo": "credito", "testo": "Nessun movimento."}, {"gruppo": "bond", "testo": "Fermi."}],
+                   {"gruppo": "credito", "testo": "Nessun movimento."}, {"gruppo": "bond", "testo": "Fermi."}, {"gruppo": "materie", "testo": "Oro fermo."}],
         "da_guardare": ["La paura è a 11."]}
 
 
@@ -37,7 +37,7 @@ class TestContext(Base):
         btc = next(m for m in data["mercati"] if m["mercato"] == "BTC")
         self.assertEqual(btc["gruppo_riassunto"], "cripto")
         self.assertNotIn("supporto", btc)
-        self.assertEqual(next(m for m in data["mercati"] if m["mercato"] == "Oro")["gruppo_riassunto"], None)
+        self.assertEqual(next(m for m in data["mercati"] if m["mercato"] == "Oro")["gruppo_riassunto"], "materie")
 
     def test_chart_rows_keep_only_known_markets(self):
         rows = Q.chart_rows(SNAP)
@@ -54,7 +54,7 @@ class TestChecks(Base):
         self.assertIn("71.250", Q.check(bad, allowed)[0])
 
     def test_every_group_needs_a_text(self):
-        self.assertIn("quattro gruppi", Q.check({**GOOD, "gruppi": GOOD["gruppi"][:3]}, []) [-1])
+        self.assertIn("materie", Q.check({**GOOD, "gruppi": GOOD["gruppi"][:3]}, []) [-1])
 
 
 class TestRun(Base):
@@ -64,7 +64,7 @@ class TestRun(Base):
             rec = Q.run(client=client, get=lambda _: SNAP, now=NOW)
         self.assertEqual(rec["status"], "ok")
         self.assertEqual(create.call_count, 1)
-        self.assertEqual(set(rec["grafici"]), {"cripto", "azioni"})
+        self.assertEqual(set(rec["grafici"]), {"cripto", "azioni", "materie"})
         self.assertEqual(Q.runs()[-1]["titolo"], GOOD["titolo"])
         text = Q.format_telegram(rec)
         self.assertIn("RIASSUNTO", text)
@@ -119,6 +119,9 @@ class TestGroup(Base):
         with mock.patch.dict(os.environ, {"TELEGRAM_CHAT_ID": "42"}), mock.patch.object(alerts, "sending_enabled", return_value=True), mock.patch.object(alerts, "send_text") as st:
             self.assertTrue(Q.send(rec))
         self.assertEqual({c[0][1] for c in st.call_args_list}, {-100123})
+        with mock.patch.dict(os.environ, {"TELEGRAM_CHAT_ID": "42"}), mock.patch.object(alerts, "sending_enabled", return_value=True), mock.patch.object(alerts, "send_text") as st:
+            Q.send(rec, to_group=False)  # a test goes to the owner only
+        self.assertEqual({c[0][1] for c in st.call_args_list}, {"42"})
 
 
 class TestDraw(unittest.TestCase):
