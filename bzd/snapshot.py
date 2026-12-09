@@ -484,6 +484,19 @@ def studies_part():
         out.append({"id": "v12", "title": "Dopo un crollo cripto oltre 3σ", "date": "9 dicembre 2026",
                     "question": "Dopo un giorno in cui una cripto scende più di 3 volte la sua volatilità normale, il prezzo continua a scendere nei 5 giorni dopo? Nata su BTC, provata su ETH e SOL.",
                     "prereg": "docs/PREREGISTRAZIONE_v12.md", "report": "docs/V12_STORICO.md", "rows": rows})
+    v15 = BASE / "config" / "validation_v15_storico.json"
+    if v15.exists():
+        A = json.loads(v15.read_text())["H1"]
+        fut = BASE / "config" / "validation_v15_futuro.json"
+        B = json.loads(fut.read_text())["H2"] if fut.exists() else {"outcome": "in raccolta dal 10 dicembre 2026, giudizio il 10 giugno 2027"}
+        rule = "carry BTC + ETH aperto solo se il funding dei 7 giorni prima supera il T-bill"
+        rows = [{**study_row("H1", {"reading": "filtro contro carry sempre aperto, Binance", "rule": rule, "trade": "carry, neutrale", "horizon": "mensile"},
+                             {"mean": A["mean"], "mean_net": A["filtered_year"], "p": A["p"], "clusters": A["months"], "outcome": A["outcome"]}), "id": "H1 (v15)", "where": "Chi compra"},
+                {**study_row("H2", {"reading": "carry filtrato contro T-bill, Hyperliquid", "rule": rule, "trade": "carry sulla carta", "horizon": "settimanale"},
+                             {"mean": B.get("mean"), "mean_net": B.get("filtered_year"), "p": B.get("p"), "clusters": B.get("weeks"), "outcome": B["outcome"]}), "id": "H2 (v15, futuro)", "where": "Chi compra"}]
+        out.append({"id": "v15", "title": "Il carry sul funding, aperto solo quando paga", "date": "9 dicembre 2026",
+                    "question": "Tenere il carry aperto solo quando il funding recente paga più dei T-bill batte il carry sempre aperto? E sui dati futuri di Hyperliquid batte i T-bill?",
+                    "prereg": "docs/PREREGISTRAZIONE_v15.md", "report": "docs/V15_STORICO.md", "rows": rows})
     v14 = BASE / "config" / "validation_v14_storico.json"
     if v14.exists():
         res = json.loads(v14.read_text())["results"]

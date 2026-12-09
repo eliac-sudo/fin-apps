@@ -1,0 +1,32 @@
+{
+  "version": "v15",
+  "frozen_on": "2026-12-09",
+  "question": "Does holding the funding carry only when recent funding pays more than T-bills beat holding it always (history) and beat T-bills (future, Hyperliquid)?",
+  "origin": "v14 found the carry beats T-bills since 2019 (t 4.28) but paid less than T-bills on Binance in 2025 and 2026. The filter below was chosen after seeing those yearly figures; its daily behaviour on history has not been computed.",
+  "rule": {
+    "coins": ["BTC", "ETH"],
+    "weights": "half the capital on each coin, decided separately for each coin",
+    "decision": "each day at 00:00 UTC, for each coin: open (long spot, short perp, equal notional) if the funding summed over the previous 7 days, annualised (x 365/7) and divided by 1.25, is above the latest known T-bill rate (DTB3 of the previous day or earlier); otherwise flat",
+    "capital": "notional * 1.25 (spot plus 25% margin on the perp)",
+    "when_open": "funding received over the day (paid when negative), divided by 1.25",
+    "when_flat": "the capital earns the T-bill rate for the day (DTB3 / 365)",
+    "switch_cost": "0.1% of notional, divided by 1.25, each time a coin opens or closes",
+    "always_on": "the v14 carry for comparison: always open, 0.2% of notional a year"
+  },
+  "H1": {
+    "name": "Storico Binance: il filtro batte il carry sempre aperto",
+    "data": "Binance funding (data/hist/crypto/<COIN>_funding.csv.gz) and DTB3, from the first full month with 7 days of funding on both coins (2019-12) to 2026-11",
+    "measure": "monthly return of the filtered carry minus monthly return of the always-on carry, both on capital, the always-on one minus T-bills is not the comparison",
+    "test": "one-sided t-test on the monthly differences, H0: mean <= 0, alpha 0.05"
+  },
+  "H2": {
+    "name": "Futuro Hyperliquid: il carry filtrato batte i T-bill",
+    "data": "Hyperliquid hourly funding (api.hyperliquid.xyz fundingHistory) from 2026-12-10 00:00 UTC; the 7-day lookback may use funding from before that date",
+    "judge_on": "2027-06-10",
+    "measure": "weekly return of the filtered carry minus the T-bill return of the week, weeks Thursday to Wednesday from 2026-12-10",
+    "test": "one-sided t-test on the weekly differences at the judgement date only, H0: mean <= 0, alpha 0.05",
+    "before_judgement": "only the number of days counted and the share of days open are shown; no returns are computed or looked at before 2027-06-10"
+  },
+  "descriptive": ["H1: yearly returns of filtered, always-on and T-bills; share of days open; number of switches; worst month", "H2 at judgement: always-on carry on Hyperliquid over the same weeks"],
+  "run": "python -m bzd.v15 storico --confirm once; python -m bzd.v15 giudizio --confirm once, on or after 2027-06-10"
+}
