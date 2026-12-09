@@ -484,6 +484,24 @@ def studies_part():
         out.append({"id": "v12", "title": "Dopo un crollo cripto oltre 3σ", "date": "9 dicembre 2026",
                     "question": "Dopo un giorno in cui una cripto scende più di 3 volte la sua volatilità normale, il prezzo continua a scendere nei 5 giorni dopo? Nata su BTC, provata su ETH e SOL.",
                     "prereg": "docs/PREREGISTRAZIONE_v12.md", "report": "docs/V12_STORICO.md", "rows": rows})
+    v22 = BASE / "config" / "validation_v22_storico.json"
+    if v22.exists():
+        r = json.loads(v22.read_text())
+        meta = {"H1": "quotazioni 2021-2026", "H2": "quotazioni 2024-2026"}
+        rows = [{**study_row(k, {"reading": f"perpetuo appena quotato su Binance, {meta[k]}", "rule": "due giorni dopo la quotazione short sulla moneta e long su BTC, 30 giorni", "trade": "short coperto", "horizon": "30 giorni"},
+                             {"mean": r[k]["mean_event"], "mean_net": r[k]["mean_month"], "p": r[k]["p"], "clusters": r[k]["months"], "outcome": r[k]["outcome"]}), "id": f"{k} (v22)", "where": "Chi compra"} for k in ("H1", "H2")]
+        F = {"outcome": "in raccolta dal 10 dicembre 2026, sguardi il 10 luglio 2027 e il 10 gennaio 2028"}
+        for look in ("final", "first"):
+            f = BASE / "config" / f"validation_v22_futuro_{look}.json"
+            if f.exists():
+                F = json.loads(f.read_text())
+                break
+        rows.append({**study_row("H", {"reading": "monete quotate su Binance dal 10 dicembre 2026, dati futuri", "rule": "la stessa regola, solo sulla carta", "trade": "short coperto sulla carta", "horizon": "30 giorni"},
+                                 {"mean": F.get("mean_event"), "mean_net": F.get("mean_week"), "p": F.get("p"), "clusters": F.get("weeks"), "outcome": F["outcome"]}),
+                     "id": "H (v22, futuro)", "where": "Chi compra"})
+        out.append({"id": "v22", "title": "Short sulle monete appena quotate su Binance", "date": "9 dicembre 2026",
+                    "question": "La regola di v19 (short sulla moneta nuova e long su BTC per 30 giorni) funziona anche sui futures di Binance, dove si quotano molte più monete?",
+                    "prereg": "docs/PREREGISTRAZIONE_v22.md", "report": "docs/V22_STORICO.md", "rows": rows})
     v21 = BASE / "config" / "validation_v21_storico.json"
     if v21.exists():
         r = json.loads(v21.read_text())
