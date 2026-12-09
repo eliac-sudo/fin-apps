@@ -3,6 +3,8 @@
 #   BZD_BACKUP_DIR  where archives go, default ~/bzd-backups; keep it off this disk if you can
 #   BZD_BACKUP_TO   optional rsync target, such as user@host:bzd-backups
 #   BZD_BACKUP_KEEP archives kept here, default 7
+#   BZD_BACKUP_RCLONE optional rclone remote and folder, such as gdrive:bzd: data/ is copied there file by file, so each night only new
+#                   and changed files travel; nothing is ever deleted there (a file lost here stays safe there)
 # .env isn't included, since an archive travels and .env holds keys: keep a copy of it in your password manager.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -22,4 +24,11 @@ ls -1t "$dir"/bzd-data-*.tar | tail -n +"$((keep + 1))" | xargs -r rm -f
 if [ -n "${BZD_BACKUP_TO:-}" ]; then
   rsync -a --partial "$out" "$BZD_BACKUP_TO/"
   echo "copied to $BZD_BACKUP_TO"
+fi
+# The remote may also be set in .env, read for this one line only, so the other keys stay out of this script
+[ -z "${BZD_BACKUP_RCLONE:-}" ] && [ -f .env ] && BZD_BACKUP_RCLONE=$(sed -n 's/^BZD_BACKUP_RCLONE=//p' .env | tail -1 | tr -d '"'"'"'\r')
+if [ -n "${BZD_BACKUP_RCLONE:-}" ]; then
+  # --update skips files whose copy there is newer; logs appended since last night are sent again in full, which is small
+  rclone copy data "$BZD_BACKUP_RCLONE/data" --exclude '*.lock' --exclude '*.tmp' --update --transfers 4 --stats-one-line --stats 0
+  echo "copied data/ to $BZD_BACKUP_RCLONE/data"
 fi

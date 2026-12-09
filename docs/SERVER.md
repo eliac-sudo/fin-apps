@@ -47,6 +47,13 @@ Tailscale SSH permette anche di entrare nel server dai dispositivi dell'utente s
 
 ## Backup
 
-`scripts/backup.sh` crea un archivio di `data/` in `~/bzd-backups`, tiene gli ultimi 7 e controlla che si rilegga. Sul server parte ogni giorno alle 03:30 UTC, nel Codespace va lanciato a mano. Sullo stesso disco protegge dagli errori, non dalla perdita del server: per quella imposta `BZD_BACKUP_TO=utente@altro:cartella`. `.env` resta fuori dagli archivi: tienine una copia nel gestore di password.
+`scripts/backup.sh` crea un archivio di `data/` in `~/bzd-backups`, tiene gli ultimi 3 sul server (`BZD_BACKUP_KEEP` nel servizio) e controlla che si rilegga. Sul server parte ogni giorno alle 03:30 UTC, nel Codespace va lanciato a mano. Sullo stesso disco protegge dagli errori, non dalla perdita del server: per quella imposta `BZD_BACKUP_TO=utente@altro:cartella`. `.env` resta fuori dagli archivi: tienine una copia nel gestore di password.
+
+**Copia su Google Drive.** Il codice sta su GitHub, quindi fuori dal server serve solo `data/`. Con `BZD_BACKUP_RCLONE=gdrive:bzd` in `/opt/bzd/.env`, ogni notte dopo l'archivio `rclone copy` manda su Drive solo i file nuovi o cambiati (circa 70 MB al giorno a dicembre 2026) e non cancella mai niente lassù. Spazio: `data/` pesava 2,2 GB il 9 dicembre 2026 e cresce di circa 2 GB al mese, quindi i 15 GB gratuiti di Drive bastano per circa 6 mesi. Per collegarlo, una volta sola:
+1. `sudo apt-get install -y rclone`
+2. Dal PC: `ssh -L 53682:localhost:53682 dev@bzd`, poi sul server `sudo -u bzd rclone config`: `n` (nuovo), nome `gdrive`, tipo `drive`, client id e secret vuoti, scope `drive.file` (rclone vede solo i file che crea lui), niente modifica avanzata, `y` alla configurazione automatica. Apri nel browser del PC il link che stampa e accedi con l'account Google che deve ricevere i backup.
+3. Aggiungi `BZD_BACKUP_RCLONE=gdrive:bzd` a `/opt/bzd/.env` e prova con `sudo systemctl start bzd-backup` (il log è in `journalctl -u bzd-backup`).
+
+Per rimettere tutto su un server nuovo: codice da GitHub, `rclone copy gdrive:bzd/data /opt/bzd/data`, e `.env` dal gestore di password.
 
 Per ripristinare: ferma i servizi, `tar -xf bzd-data-....tar` in `/opt/bzd`, `chown -R bzd:bzd /opt/bzd/data` e riavvia.
