@@ -1,0 +1,20 @@
+{
+  "version": "v13",
+  "frozen_on": "2026-12-09",
+  "question": "Does the bot's hedged 25-delta BTC strangle (DH2m) earn differently when it is sold in the week after a BTC daily crash beyond 3 sigma?",
+  "why": "v12 found that after a crypto crash beyond 3 sigma the price keeps falling for 5 days. The 24 November filter test (scripts/research/vol_backtest3.py) found that weeks of high implied vol sold better (F3, t -1.7), seen after the fact. The two point in opposite directions for the bot: skip after a crash, or not.",
+  "trades": "DH2m entries exactly as in scripts/research/vol_backtest2.py#run ('DH2m strangle 25Δ coperto, maker'), BTC, Deribit chains in /opt/bzd/data/research/deribit_vol, P&L pnl_n in % of notional, costs and funding as there",
+  "crash": "a UTC day with log return below -3 times the std of the 30 daily returns before it, daily candles from bzd/v12.py#daily (BTC, up to 2026-12-08)",
+  "groups": {
+    "A": "entries whose Monday has a crash in the 7 calendar days before it (Monday excluded)",
+    "B": "all other entries"
+  },
+  "test": "gap = mean(A) - mean(B); t as in scripts/research/vol_backtest3.py#gap (variances divided by n/4 for the ~4-deep overlap); two-sided",
+  "decision": {
+    "t <= -2": "post-crash weeks worse: candidate rule 'skip the week after a crash', to be tried on future data before touching the bot",
+    "t >= 2": "post-crash weeks better: candidate, never a size increase without a forward test",
+    "otherwise": "no change: the bot keeps selling every week"
+  },
+  "descriptive": ["same with -2 sigma in the 7 days before", "worst entry and 5% worst in each group", "entries per year in A"],
+  "run": "once, with scripts/research/vol_backtest5.py --confirm"
+}

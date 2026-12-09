@@ -1,0 +1,20 @@
+{
+  "version": "v12",
+  "frozen_on": "2026-12-09",
+  "question": "After a daily crypto crash beyond 3 sigma, does the price keep falling over the next 5 days (short beats zero after costs)?",
+  "origin": "BTC daily 2021-2026, exploratory and in-sample: fading drops beyond 3 sigma lost 1.09% per trade (t -2.5, n 26). Rule first written and hashed on 2026-12-09 before ETH/SOL were looked at (sha256 17d753f31843490037fe091997164059cbb769d3f76ae29d73956ae156fc93d7 of the text kept in docs/PREREGISTRAZIONE_v12.md)",
+  "data": "daily UTC candles rebuilt from data/hist/crypto/<COIN>_candles_4h.csv.gz, whole history, up to data_until",
+  "data_until": "2026-12-08",
+  "event": {
+    "return": "r_t = ln(C_t / C_t-1)",
+    "sigma": "standard deviation of r over the 30 days before t (t excluded)",
+    "rule": "r_t < -3 * sigma_t",
+    "sigma_days": 30,
+    "threshold": 3
+  },
+  "trade": {"side": "short", "entry": "close of day t", "exit": "close of day t+5", "hold_days": 5, "stops": "none", "costs": 0.001,
+            "overlap": "one trade at a time per coin: an event while a trade is open is skipped"},
+  "primary": {"coins": ["ETH", "SOL"], "pass": "mean net short return > 0 and one-sample t >= 2.0, events pooled"},
+  "secondary": {"coins": ["BNB", "XRP", "DOGE", "ADA", "AVAX", "LINK"], "descriptive": ["same rule pooled", "events on days with and without a BTC crash beyond 3 sigma", "share of the gain from the 3 best months", "one mean per calendar month", "ETH on the Binance 1-minute path with the BTC rule: take profit 1 sigma back, stop 1 sigma further, exit after 5 days, follow and fade"]},
+  "reference": {"coins": ["BTC"], "note": "in-sample, where the idea came from; not part of the test"}
+}
