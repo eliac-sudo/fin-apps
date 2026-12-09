@@ -503,6 +503,11 @@ def studies_part():
         rows = [{**study_row(k, {"reading": f"funding contro T-bill, {meta[k][1]}", "rule": meta[k][0], "trade": "carry, neutrale", "horizon": "settimanale"},
                              {"mean": r16[k]["mean_week"], "mean_net": r16[k]["year"], "p": r16[k]["p"], "clusters": r16[k]["weeks"], "outcome": r16[k]["outcome"]}),
                  "id": f"{k} (v16)", "where": "Chi compra"} for k in ("H1", "H2") if k in r16]
+        fut16 = BASE / "config" / "validation_v16_futuro.json"
+        F = json.loads(fut16.read_text())["H"] if fut16.exists() else {"outcome": "in raccolta dal 10 dicembre 2026, giudizio il 10 giugno 2027"}
+        rows.append({**study_row("H", {"reading": "funding contro T-bill, azioni ed ETF USA, dati futuri", "rule": meta["H2"][0], "trade": "carry sulla carta", "horizon": "settimanale"},
+                                 {"mean": F.get("mean_week"), "mean_net": F.get("year"), "p": F.get("p"), "clusters": F.get("weeks"), "outcome": F["outcome"]}),
+                     "id": "H (v16, futuro)", "where": "Chi compra"})
         out.append({"id": "v16", "title": "Il funding sui perpetui di azioni di Hyperliquid", "date": "9 dicembre 2026",
                     "question": "Short sui perpetui di azioni del mercato xyz di Hyperliquid e long sullo stesso titolo vero da un broker: il funding incassato rende più dei T-bill?",
                     "prereg": "docs/PREREGISTRAZIONE_v16.md", "report": "docs/V16_STORICO.md", "rows": rows})
