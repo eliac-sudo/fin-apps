@@ -2,6 +2,7 @@
 
 Le modifiche al motore, dalla più recente. Il dettaglio è nella storia di git; com'è il programma adesso sta in `docs/STATO.md`.
 
+- **2026-12-09** · Test v18: dopo gli anni degli studi il momentum di trend tra classi di asset rende +1,7% l'anno sopra i T-bill (p 0,061, non supportato; prima del 2010 +4,7%) e l'effetto di fine mese sull'S&P 500 è sparito ([[v18]]).
 - **2026-12-09** · v16 in prova sui dati futuri: lo stesso paniere di azioni di Hyperliquid dal 10 dicembre 2026, un solo sguardo il 10 giugno 2027; giorni con scarti oltre il 20% scartati come errori di dato ([[v16]]).
 - **2026-12-09** · Test v17: tre premi conosciuti, nessuno regge dal 2010 o dal 2019: carry delle valute G10 +1,1% l'anno (prima del 2010 +6,6%), vendere put sull'S&P 500 senza alpha (beta 0,58), base dei future cripto +1,55% sopra i T-bill, p 0,059 ([[v17]]). Backup: il link per scaricare l'ultimo archivio dall'app (`/backup/ultimo`, solo Tailscale) e un promemoria su Telegram la domenica.
 - **2026-12-09** · Test v16: short sui perpetui di azioni di Hyperliquid (mercato xyz) e long sul titolo vero: il paniere di 87 azioni ed ETF USA ha reso +9,9% l'anno contro il 3,7% dei T-bill da maggio 2026 (t 4,2, supportata), quasi tutto funding; sull'S&P 500 no, lì il funding è circa zero ([[v16]]). Esplorazione della classifica di Hyperliquid: i vincenti del mese hanno continuato a vincere per un mese, ma in un mercato in calo ([[hyperliquid]]).
