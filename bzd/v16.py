@@ -190,12 +190,12 @@ def holm(ps, alpha):
 def collect(cfg, log=print):
     names = universe()
     mk = markets(cfg, names)
-    end = pd.Timestamp(cfg["end"])
-    end_ms = int((pd.Timestamp(cfg["end"], tz="UTC") + pd.Timedelta(days=2)).timestamp() * 1000)
+    end = pd.Timestamp(cfg["end"][:10])
+    end_ms = int((pd.Timestamp(cfg["end"][:10], tz="UTC") + pd.Timedelta(days=2)).timestamp() * 1000)
     data = {}
     for k, (n, t, kind) in enumerate(mk):
         f = funding(n)
-        f = f[f.index <= pd.Timestamp(cfg["end"], tz="UTC") + pd.Timedelta(days=2)]
+        f = f[f.index <= pd.Timestamp(cfg["end"][:10], tz="UTC") + pd.Timedelta(days=2)]
         if f.empty:
             continue
         start_ms = int(f.index[0].timestamp() * 1000) // HOUR * HOUR
@@ -213,8 +213,8 @@ def storico(confirm=False, log=print):
     if not confirm:
         raise SystemExit("aggiungi --confirm: il test si fa una volta sola")
     data = collect(cfg, log)
-    end = pd.Timestamp(cfg["end"])
-    all_days = pd.date_range("2025-06-01", cfg["end"], freq="D", tz="UTC")
+    end = pd.Timestamp(cfg["end"][:10])
+    all_days = pd.date_range("2025-06-01", cfg["end"][:10], freq="D", tz="UTC")
     tb = tbill_daily(all_days)
     per, dropped, desc = {}, [], {}
     for n, (t, kind, f, c, u) in data.items():
