@@ -202,7 +202,8 @@ def market_view(market, days=None):
     close.index = pd.to_datetime(close.index, utc=True).normalize()
     close = close[~close.index.duplicated(keep="last")]
     theme, marks = word_marks(market, word_days() if days is None else days)
-    out = {"market": market, "theme": theme, "dates": [t.strftime("%Y-%m-%d") for t in close.index], "close": [float(x) for x in close.values], "word_marks": marks, "words_from": min(days, default=None) if days is not None else min(word_days(), default=None)}
+    from . import lettore as LT
+    out = {"market": market, "theme": theme, "model": LT.recent(theme), "dates": [t.strftime("%Y-%m-%d") for t in close.index], "close": [float(x) for x in close.values], "word_marks": marks, "words_from": min(days, default=None) if days is not None else min(word_days(), default=None)}
     if g is None:
         return {**out, "gauge": None, "episodes": [], "sources": [], "gauge_name": None, "low": None, "high": None, "now": None}
     s = g["series"].copy()

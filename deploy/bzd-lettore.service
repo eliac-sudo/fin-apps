@@ -1,0 +1,12 @@
+[Unit]
+Description=BZD Lettore: Haiku labels the news and social texts (market and tone) for the sentiment
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=bzd
+WorkingDirectory=/opt/bzd
+ExecStart=/opt/bzd/.venv/bin/python -u -m bzd.lettore leggi
+StandardOutput=append:/opt/bzd/data/lettore.log
+StandardError=append:/opt/bzd/data/lettore.log
