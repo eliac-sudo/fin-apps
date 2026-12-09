@@ -1,0 +1,18 @@
+{
+  "version": "v23-futuro",
+  "frozen_on": "2026-12-09",
+  "question": "Does shorting newly listed Bybit USDT perpetuals for 30 days, hedged with BTC, keep making money on listings after the historical test?",
+  "same_as_v23": "Bybit universe rules and exclusions, listing day, entry, exit, position, capital, liquidation cap, return with Bybit funding, 0.2% costs and skip rule of config/setups_v23.json (H1)",
+  "listings": "listing day on or after 2026-12-10",
+  "cluster": "ISO week of the listing day",
+  "looks": {
+    "first": {"on": "2027-07-10", "listings_until": "2027-05-31", "alpha": 0.005, "if_passed": "supportata early; if not, wait for the final look"},
+    "final": {"on": "2028-01-10", "listings_until": "2027-11-30", "alpha": 0.048}
+  },
+  "test": "mean return by listing week, one-sided t-test, H0: mean <= 0; fewer than 15 weeks at a look: that look is not informative",
+  "data": "Bybit public API and the public.bybit.com/trading symbol list (delisted symbols included), downloaded fresh at each look",
+  "before_judgement": "only the number of new coin perpetuals listed (from instruments-info launchTime) is shown; no prices or returns are computed or looked at",
+  "descriptive": ["share of events in profit", "median event", "liquidations", "mean without the 10 best", "coins also listed on Binance within 30 days"],
+  "run": "python -m bzd.v23 giudizio --confirm at each look; python -m bzd.v23 stato shows the count",
+  "money": "paper only: no real trade without an explicit decision of the user, with the amount"
+}
