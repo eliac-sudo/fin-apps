@@ -1,0 +1,19 @@
+{
+  "version": "v22",
+  "frozen_on": "2026-12-09",
+  "question": "Does the v19 rule (short a newly listed perpetual for its first 30 days, hedged with BTC) make money on Binance USDT-M futures, where many more coins are listed?",
+  "origin": "v19 held on Hyperliquid (+14.5% a trade) but Hyperliquid now lists about one coin a month; the user asked to test Binance, noting that Binance launchpad coins did badly in recent years. Before freezing only the archive's symbol list, its availability for delisted symbols and the symbol types in exchangeInfo were checked; no prices or returns were looked at.",
+  "data": "Binance public archive data.binance.vision: monthly 1d klines and monthly funding rates of USDT-M futures, delisted symbols included; downloads cached in data/v22",
+  "universe": "every symbol in the archive's futures/um klines list that ends in USDT and has no '_' (no quarterly contracts), BTCUSDT excluded; excluded also: symbols that exchangeInfo lists today with contractType other than PERPETUAL or underlyingType other than COIN (stocks, commodities, indexes, pre-market), the index perps DEFIUSDT, BTCDOMUSDT, FOOTBALLUSDT, BLUEBIRDUSDT, ALLUSDT, and stablecoin bases USDC, TUSD, BUSD, FDUSD, USDP, USDE, USD1, RLUSD",
+  "listing_day": "the date of the symbol's first daily candle in the archive (a symbol listed again after a delisting counts once, at its first listing)",
+  "entry": "open of the daily candle two days after the listing day",
+  "exit": "open of the daily candle 30 days after entry, or the last candle if the symbol is delisted before",
+  "position": "short the new perp and long BTCUSDT perp, same notional; capital = notional (1x); a short loss is capped at -100% of capital",
+  "return": "-(coin return) + (BTC return) + funding received on the short - funding paid on the BTC long (Binance settlements in (entry, exit]) - 0.2% costs",
+  "skip": "events where the coin has fewer than 5 daily candles after entry, or where the entry candle is missing",
+  "H1": {"name": "Binance, quotazioni 2021-2026", "listings": "listing day from 2021-01-01 to 2026-10-31"},
+  "H2": {"name": "Binance, quotazioni 2024-2026", "listings": "listing day from 2024-01-01 to 2026-10-31 (the v19 period)"},
+  "test": "for each hypothesis, mean return by listing month (cluster), one-sided t-test, H0: mean <= 0; Holm over H1 and H2 at alpha 0.05; fewer than 12 months: not informative",
+  "descriptive": ["share of events in profit", "median event", "unhedged short", "liquidations", "by year", "the 10 best and worst events", "listings per month in 2026"],
+  "run": "python -m bzd.v22 storico --confirm, once"
+}
