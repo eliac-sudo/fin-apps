@@ -53,10 +53,14 @@ def cached(name, url, headers=UA, body=None):
         req = urllib.request.Request(url, body, headers)
         for k in range(5):
             try:
-                p.write_bytes(urllib.request.urlopen(req, timeout=60).read())
+                p.write_bytes(urllib.request.urlopen(req, timeout=90).read())
                 break
             except urllib.error.HTTPError as e:
                 if e.code not in (429, 500, 502, 503) or k == 4:
+                    raise
+                time.sleep(5 * (k + 1))
+            except (TimeoutError, urllib.error.URLError):
+                if k == 4:
                     raise
                 time.sleep(5 * (k + 1))
         time.sleep(0.3)
@@ -64,7 +68,7 @@ def cached(name, url, headers=UA, body=None):
 
 
 def fred(sid):
-    d = pd.read_csv(io.BytesIO(cached(f"fred_{sid}.csv", f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}")))
+    d = pd.read_csv(io.BytesIO(cached(f"fred_{sid}.csv", f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}", {"User-Agent": "Python-urllib/3"})))
     d.columns = ["t", "v"]
     return pd.Series(pd.to_numeric(d.v, errors="coerce").values, index=pd.to_datetime(d.t)).dropna()
 
