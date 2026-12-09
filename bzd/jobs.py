@@ -16,6 +16,27 @@ DEFAULT_GAP = 2
 SOCIAL_KEEP_DAYS = 35  # covers daily, weekly and monthly analysis, with a margin for late runs
 
 
+# Big finance channels on YouTube, checked 9 Dec 2026 through their public feeds
+YOUTUBE = {"bloomberg": "UCIALMKvObZNtJ6AmdCLP7Lg", "cnbc": "UCrp_UI8XtuYfpiqluWLD7Lw", "yahoo_finance": "UCEAZeUIeJs0IjQiqTCdVSIg",
+           "real_vision": "UCBH5VZE_Y4F3CMcPIzPEB5A", "coin_bureau": "UCqK_GSMbpiV8spgD3ZGloSw", "benjamin_cowen": "UCRvqjQPSeaWn-uEx-w0XOIg",
+           "altcoin_daily": "UCbLhGKVY-bJPcawebgtNfbw", "invest_answers": "UClgJyzwGs-GyaNxUHcLZrkg", "meet_kevin": "UCUvvj5lwue7PspotMDjk5UA",
+           "graham_stephan": "UCV6KDgJskWaEckne5aPA0aQ"}
+WIKI_PAGES = ("Bitcoin", "Ethereum", "Cryptocurrency_bubble", "Stock_market_crash", "Recession", "Inflation", "Gold_as_an_investment", "Bear_market")
+
+
+def attention_jobs():
+    """Numbers about attention and crowd positioning, not texts: CoinGecko trending coins, Binance long/short ratios of
+    all accounts and of top traders, Wikipedia daily page views. Added 9 Dec 2026."""
+    j = [Job("att_coingecko_trending", "https://api.coingecko.com/api/v3/search/trending", HOUR)]
+    for c in ("BTC", "ETH", "SOL"):
+        for kind in ("globalLongShortAccountRatio", "topLongShortPositionRatio"):
+            j.append(Job(f"att_binance_{kind[:3].lower()}_lsr_{c.lower()}", f"https://fapi.binance.com/futures/data/{kind}?symbol={c}USDT&period=1h&limit=30", 6 * HOUR))
+    for page in WIKI_PAGES:
+        # each answer holds the whole history since 2015, so a week of answers is plenty
+        j.append(Job(f"att_wiki_{page.lower()}", f"https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/{page}/daily/20150701/20991231", DAY, keep=7))
+    return j
+
+
 # Public channels checked 4 Nov 2026: active, with a post on or near that date. Size alone doesn't prove a channel is
 # official, and lookalikes exist (whale_bot_alerts, walter_bloomberg), so each is a third-party source until checked.
 # Liquidation channels poll fastest because a panic can push posts off the 20-post page; backfill can recover them.
@@ -66,7 +87,7 @@ def all_jobs():
     for c in coins:
         slug = c.replace(":", "_").lower()
         j.append(hl(f"hl_l2_{slug}", 5 * MIN, type="l2Book", coin=c))
-    return j + social_jobs() + news_jobs() + macro_jobs() + forecast_jobs()
+    return j + social_jobs() + news_jobs() + attention_jobs() + macro_jobs() + forecast_jobs()
 
 
 def candle_jobs():
@@ -89,7 +110,8 @@ def refetchable(name):
 
 def social_jobs():
     j = []
-    for s in ("CryptoCurrency", "Bitcoin", "ethtrader", "wallstreetbets", "stocks", "investing", "Gold", "Forex", "Commodities", "bonds"):
+    for s in ("CryptoCurrency", "Bitcoin", "ethtrader", "wallstreetbets", "stocks", "investing", "Gold", "Forex", "Commodities", "bonds",
+              "ethereum", "solana", "SatoshiStreetBets", "StockMarket", "options", "Daytrading", "economics"):
         j.append(Job(f"soc_reddit_{s.lower()}_new", f"https://www.reddit.com/r/{s}/new/.rss", HOUR, "xml"))
         j.append(Job(f"soc_reddit_{s.lower()}_comments", f"https://www.reddit.com/r/{s}/comments/.rss", HOUR, "xml"))
     for q in ("bitcoin", "crypto", "stocks", "gold", "oil", "forex", "treasury yields"):
@@ -97,6 +119,16 @@ def social_jobs():
     for t in ("bitcoin", "crypto", "stocks"):
         j.append(Job(f"soc_mastodon_{t}", f"https://mastodon.social/api/v1/timelines/tag/{t}?limit=40", HOUR))
     j.append(Job("soc_4chan_biz", "https://a.4cdn.org/biz/catalog.json", HOUR))
+    # Added 9 Dec 2026 to widen the sentiment: Lemmy, Farcaster and Hacker News search, and the public video feeds of big
+    # finance channels on YouTube (titles only; the official RSS, not the bot-checked pages)
+    for q in ("bitcoin", "stocks", "economy"):
+        j.append(Job(f"soc_lemmy_{q}", f"https://lemmy.world/api/v3/search?q={quote(q)}&type_=Posts&sort=New&limit=50", HOUR))
+    for q in ("bitcoin", "crypto", "stocks"):
+        j.append(Job(f"soc_farcaster_{q}", f"https://api.warpcast.com/v2/search-casts?q={quote(q)}&limit=50", HOUR))
+    for q in ("bitcoin", "stock market", "recession"):
+        j.append(Job(f"soc_hn_{q.replace(' ', '_')}", f"https://hn.algolia.com/api/v1/search_by_date?query={quote(q)}&tags=story&hitsPerPage=50", 3 * HOUR))
+    for name, cid in YOUTUBE.items():
+        j.append(Job(f"soc_yt_{name}", f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}", 3 * HOUR, "xml"))
     for c, every in TELEGRAM.items():
         j.append(Job(f"soc_tg_{c.lower()}", f"https://t.me/s/{c}", every, "tg"))
     # Only sources that can be fetched again are limited: Reddit via Arctic Shift, Telegram by paging back.
@@ -118,6 +150,16 @@ def news_jobs():
         "boe_speeches": "https://www.bankofengland.co.uk/rss/speeches",
         "boj": "https://www.boj.or.jp/en/rss/whatsnew.xml",
         "bis_cb_speeches": "https://www.bis.org/doclist/cbspeeches.rss",
+        # Added 9 Dec 2026: general markets, commodities, DeFi, regulators
+        "marketwatch": "https://feeds.content.dowjones.io/public/rss/mw_topstories",
+        "wsj_markets": "https://feeds.content.dowjones.io/public/rss/RSSMarketsMain",
+        "investing": "https://www.investing.com/rss/news_25.rss",
+        "oilprice": "https://oilprice.com/rss/main",
+        "blockworks": "https://blockworks.co/feed",
+        "defiant": "https://thedefiant.io/api/feed",
+        "zerohedge": "https://feeds.feedburner.com/zerohedge/feed",
+        "sec": "https://www.sec.gov/news/pressreleases.rss",
+        "cftc": "https://www.cftc.gov/RSS/RSSGP/rssgp.xml",
     }
     for n, u in feeds.items():
         j.append(Job(f"news_{n}", u, 30 * MIN, "xml"))

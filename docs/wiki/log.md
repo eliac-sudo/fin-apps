@@ -2,6 +2,7 @@
 
 Le modifiche al motore, dalla più recente. Il dettaglio è nella storia di git; com'è il programma adesso sta in `docs/STATO.md`.
 
+- **2026-12-09** · Più fonti per il sentiment: 9 feed di notizie (MarketWatch, WSJ, Investing.com, OilPrice, Blockworks, The Defiant, ZeroHedge, SEC, CFTC), 7 gruppi Reddit in più, Lemmy, Farcaster, Hacker News, i titoli di 10 canali YouTube di finanza; e numeri sull'attenzione: CoinGecko di tendenza, long/short di Binance, visite Wikipedia ([[testi-pubblici]]).
 - **2026-12-09** · Ricerca sui mercati nuovi e poco affollati (`docs/RICERCA_MERCATI_NUOVI.md`): 8 idee con fonti; da provare per prime lo short sui perpetui appena quotati, la differenza di funding tra exchange e il fine settimana delle azioni su Hyperliquid.
 - **2026-12-09** · Test v18: dopo gli anni degli studi il momentum di trend tra classi di asset rende +1,7% l'anno sopra i T-bill (p 0,061, non supportato; prima del 2010 +4,7%) e l'effetto di fine mese sull'S&P 500 è sparito ([[v18]]).
 - **2026-12-09** · v16 in prova sui dati futuri: lo stesso paniere di azioni di Hyperliquid dal 10 dicembre 2026, un solo sguardo il 10 giugno 2027; giorni con scarti oltre il 20% scartati come errori di dato ([[v16]]).
