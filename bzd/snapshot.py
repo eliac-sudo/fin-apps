@@ -505,6 +505,11 @@ def studies_part():
         r = json.loads(v19.read_text())
         rows = [{**study_row("P", {"reading": "perpetuo appena quotato su Hyperliquid", "rule": "due giorni dopo la quotazione short sulla moneta e long su BTC, 30 giorni", "trade": "short coperto", "horizon": "30 giorni"},
                              {"mean": r["mean_event"], "mean_net": r["mean_month"], "p": r["p"], "clusters": r["months"], "outcome": r["outcome"]}), "id": "P (v19)", "where": "Chi compra"}]
+        fut19 = BASE / "config" / "validation_v19_futuro.json"
+        F = json.loads(fut19.read_text()) if fut19.exists() else {"outcome": "in raccolta dal 10 dicembre 2026, giudizio dal 10 giugno 2027 con almeno 12 mesi di quotazioni"}
+        rows.append({**study_row("H", {"reading": "monete quotate dal 10 dicembre 2026, dati futuri", "rule": "la stessa regola, solo sulla carta", "trade": "short coperto sulla carta", "horizon": "30 giorni"},
+                                 {"mean": F.get("mean_event"), "mean_net": F.get("mean_month"), "p": F.get("p"), "clusters": F.get("months"), "outcome": F["outcome"]}),
+                     "id": "H (v19, futuro)", "where": "Chi compra"})
         out.append({"id": "v19", "title": "Short sulle monete appena quotate", "date": "9 dicembre 2026",
                     "question": "Le monete appena quotate su Hyperliquid scendono nel primo mese rispetto a BTC, abbastanza da pagare funding e costi?",
                     "prereg": "docs/PREREGISTRAZIONE_v19.md", "report": "docs/V19_STORICO.md", "rows": rows})

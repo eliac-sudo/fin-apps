@@ -27,3 +27,24 @@ def test_loss_capped_at_capital(monkeypatch):
     coin = pd.Series([1.0] * 2 + [1.0 * 1.2 ** i for i in range(38)], index=days)
     btc = pd.Series(1.0, index=pd.date_range("2025-01-01", periods=120, freq="D", tz="UTC"))
     assert v19.event("PUMP", coin, btc)["total"] == -1.0
+
+
+def test_forward_frozen_and_counts():
+    v19.check_frozen_fwd()
+    now = pd.Timestamp("2027-03-01", tz="UTC")
+    o = lambda start: pd.Series(1.0, index=pd.date_range(start, periods=10, freq="D", tz="UTC"))
+    c = v19.fwd_counts([("A", o("2026-12-20")), ("B", o("2026-12-28")), ("C", o("2027-02-10"))], now)
+    assert c == {"listings": 3, "completed": 2, "months": 1}
+
+
+def test_recorded_names(tmp_path):
+    import gzip, json
+    for day, names in (("2026-12-01", ["OLD"]), ("2026-12-11", ["BTC", "NEW"])):
+        (tmp_path / day).mkdir()
+        (tmp_path / day / "000000Z.json.gz").write_bytes(gzip.compress(json.dumps([{"universe": [{"name": n} for n in names]}, []]).encode()))
+    assert v19.recorded_names(tmp_path) == {"BTC", "NEW"}
+
+
+def test_stato_before_start_shows_no_returns():
+    s = v19.stato(pd.Timestamp("2026-12-09", tz="UTC"))
+    assert s["listings"] == 0 and not any(k in s for k in ("mean", "total", "p"))
