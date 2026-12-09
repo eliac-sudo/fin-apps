@@ -475,6 +475,15 @@ def studies_part():
         out.append({"id": "v11", "title": "Copiare gli acquisti dei deputati USA", "date": "5 dicembre 2026",
                     "question": "Comprare le azioni che i deputati dichiarano di aver comprato, dal giorno in cui il rapporto è pubblico, rende più di SPY in 6 mesi? E copiando solo i migliori dell'anno prima, o i leader?",
                     "prereg": "docs/PREREGISTRAZIONE_v11.md", "report": "docs/V11_STORICO.md", "rows": rows})
+    v12 = BASE / "config" / "validation_v12_storico.json"
+    if v12.exists():
+        r12 = json.loads(v12.read_text())
+        P = r12["results"]["P"]
+        rows = [{**study_row("P", {"reading": "crollo giornaliero oltre 3σ", "rule": "giorno sotto −3 volte la σ dei 30 giorni prima, ETH e SOL", "trade": "short", "horizon": "5 giorni"},
+                             {**P, "mean_net": P["mean"], "clusters": P["n"]}), "id": "P (v12)", "where": "Oggi"}]
+        out.append({"id": "v12", "title": "Dopo un crollo cripto oltre 3σ", "date": "9 dicembre 2026",
+                    "question": "Dopo un giorno in cui una cripto scende più di 3 volte la sua volatilità normale, il prezzo continua a scendere nei 5 giorni dopo? Nata su BTC, provata su ETH e SOL.",
+                    "prereg": "docs/PREREGISTRAZIONE_v12.md", "report": "docs/V12_STORICO.md", "rows": rows})
     v7 = BASE / "config" / "validation_v7_esame.json"
     if v7.exists():
         res = json.loads(v7.read_text())["results"]
