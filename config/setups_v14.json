@@ -1,0 +1,38 @@
+{
+  "version": "v14",
+  "frozen_on": "2026-12-09",
+  "question": "Does collecting perpetual funding (long spot, short perp) beat T-bills, and does extreme negative funding precede higher 24h returns?",
+  "data": {
+    "funding": "Binance USDT-margined perpetual funding every 8h (data/hist/crypto/<COIN>_funding.csv.gz), positive = longs pay shorts",
+    "prices": "Binance perpetual 4h candles (data/hist/crypto/<COIN>_candles_4h.csv.gz); price at a settlement time = close of the 4h bar ending then",
+    "tbill": "FRED DTB3 (data/hist/macro/DTB3.csv.gz), annual %, forward-filled",
+    "until": "2026-12-08T23:59:59Z"
+  },
+  "hypotheses": {
+    "H1": {
+      "name": "Cash and carry sul funding",
+      "coins": ["BTC", "ETH"],
+      "rule": "always hold long spot and short perp with equal notional, half the capital on each coin; each settlement the short receives the funding rate times notional (pays it when negative)",
+      "capital": "notional * 1.25 (spot plus 25% margin on the perp)",
+      "costs": "0.2% of notional once per year of holding (entry, exit and rebalancing, both legs), spread evenly over months",
+      "measure": "monthly return on capital minus the T-bill return for the month",
+      "test": "one-sided t-test on monthly excess returns, H0: mean <= 0"
+    },
+    "H2": {
+      "name": "Funding molto negativo, poi long 24 ore",
+      "coins": ["ETH"],
+      "event": "funding at a settlement below 0 and below the 10th percentile of the previous 540 settlements (180 days), the settlement itself excluded",
+      "trade": "long at the price at the settlement time, exit 24h later; one trade at a time",
+      "measure": "24h log return minus the mean 24h log return from every settlement time in the same coin's sample",
+      "test": "one-sided t-test on event excess returns, H0: mean <= 0; costs 0.10% round trip reported net, not in the test",
+      "why_eth": "the source paper (Extreme Perpetual Futures Funding, 2026) used Binance BTC 2019-2026, the same data we have: BTC is a replication only, ETH is new"
+    }
+  },
+  "multiple_testing": "Holm over H1 and H2, alpha 0.05",
+  "min_events": 30,
+  "descriptive": [
+    "H1: yield per year, worst month, max drawdown of the cumulative excess, share of negative months, BTC and ETH alone, Hyperliquid funding 2023-2026 for the same coins",
+    "H2: BTC (replication of the paper), the other 7 coins pooled (SOL, BNB, XRP, DOGE, ADA, AVAX, LINK), extreme positive funding (above the 90th percentile and above 0) followed by a short"
+  ],
+  "run": "once, with python -m bzd.v14 storico --confirm"
+}
