@@ -484,6 +484,17 @@ def studies_part():
         out.append({"id": "v12", "title": "Dopo un crollo cripto oltre 3σ", "date": "9 dicembre 2026",
                     "question": "Dopo un giorno in cui una cripto scende più di 3 volte la sua volatilità normale, il prezzo continua a scendere nei 5 giorni dopo? Nata su BTC, provata su ETH e SOL.",
                     "prereg": "docs/PREREGISTRAZIONE_v12.md", "report": "docs/V12_STORICO.md", "rows": rows})
+    v18 = BASE / "config" / "validation_v18_storico.json"
+    if v18.exists():
+        r18 = json.loads(v18.read_text())
+        A, B = r18["H1"], r18["H2"]
+        rows = [{**study_row("H1", {"reading": "momentum di trend su 16 ETF", "rule": "long se l'ultimo anno batte i T-bill, short se no, 10% di volatilità per asset", "trade": "long-short", "horizon": "mensile"},
+                             {"mean": A["mean"], "mean_net": A["year"], "p": A["p"], "clusters": A["months"], "outcome": A["outcome"]}), "id": "H1 (v18)", "where": "Chi compra"},
+                {**study_row("H2", {"reading": "fine mese sull'S&P 500", "rule": "ultimo giorno del mese e primi tre del mese dopo, contro gli altri giorni", "trade": "long", "horizon": "1 giorno"},
+                             {"mean": B["diff"], "mean_net": B["diff"], "p": B["p"], "clusters": B["days_window"], "outcome": B["outcome"]}), "id": "H2 (v18)", "where": "Chi compra"}]
+        out.append({"id": "v18", "title": "Due anomalie accademiche, dopo gli studi", "date": "9 dicembre 2026",
+                    "question": "Il momentum di trend tra classi di asset e l'effetto di fine mese sull'S&P 500 pagano ancora negli anni dopo gli studi che li hanno scoperti?",
+                    "prereg": "docs/PREREGISTRAZIONE_v18.md", "report": "docs/V18_STORICO.md", "rows": rows})
     v17 = BASE / "config" / "validation_v17_storico.json"
     if v17.exists():
         r17 = json.loads(v17.read_text())

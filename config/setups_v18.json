@@ -1,0 +1,27 @@
+{
+  "version": "v18",
+  "frozen_on": "2026-12-09",
+  "question": "Do two of the most cited academic anomalies still pay after the samples that made them famous: time-series momentum across asset classes and the turn-of-the-month effect?",
+  "origin": "Asked by the user after v17 (premia). Before freezing only the first dates of the ETF series were checked; no returns were computed.",
+  "H1": {
+    "name": "Momentum di trend tra classi di asset (Moskowitz, Ooi e Pedersen 2012)",
+    "assets": ["SPY", "IWM", "EFA", "EEM", "VNQ", "TLT", "IEF", "LQD", "HYG", "GLD", "SLV", "USO", "DBC", "UUP", "FXE", "FXY"],
+    "data": "Yahoo adjusted daily closes; T-bill DTB3",
+    "signal": "at each month end, the sign of the asset's return over the past 12 months minus the T-bill over the same months",
+    "sizing": "position = signal x (10% / annualised volatility of the asset's daily returns over the past 63 trading days), capped at 3x",
+    "return": "next month: position x (asset monthly return - T-bill monthly return); portfolio = mean over the assets with 12 months of history, minus 0.02% a month for costs",
+    "period": "returns from 2010-01 to 2026-11 (the paper's sample ends in 2009)",
+    "test": "one-sided t-test on monthly portfolio returns, H0: mean <= 0"
+  },
+  "H2": {
+    "name": "Effetto di fine mese sull'S&P 500 (McConnell e Xu 2008)",
+    "data": "SPY adjusted daily closes",
+    "window": "the last trading day of each month and the first three trading days of the next",
+    "measure": "mean daily SPY return on window days minus mean daily return on the other days",
+    "period": "2006-01 to 2026-11 (the paper's sample ends in 2005)",
+    "test": "one-sided Welch t-test, H0: window mean <= other days' mean"
+  },
+  "correction": "Holm over H1 and H2, alpha 0.05",
+  "descriptive": ["H1: yearly returns, volatility, worst month, correlation with SPY, 1996-2009 where data exist", "H2: holding SPY only in the window (T-bill otherwise) vs always, yearly"],
+  "run": "python -m bzd.v18 storico --confirm, once"
+}
