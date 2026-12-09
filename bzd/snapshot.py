@@ -484,6 +484,17 @@ def studies_part():
         out.append({"id": "v12", "title": "Dopo un crollo cripto oltre 3σ", "date": "9 dicembre 2026",
                     "question": "Dopo un giorno in cui una cripto scende più di 3 volte la sua volatilità normale, il prezzo continua a scendere nei 5 giorni dopo? Nata su BTC, provata su ETH e SOL.",
                     "prereg": "docs/PREREGISTRAZIONE_v12.md", "report": "docs/V12_STORICO.md", "rows": rows})
+    v24 = BASE / "config" / "validation_v24_storico.json"
+    if v24.exists():
+        r = json.loads(v24.read_text())
+        rule = {"H1": "short sulla moneta nuova e long su BTC, 30 giorni, liquidata a +90%", "H2": "chiudere lo short se la moneta sale del 25%",
+                "H3": "chiudere lo short se la moneta sale del 50%", "H4": "entrare al quinto giorno invece che al secondo"}
+        rows = [{**study_row(k, {"reading": f"{r[k]['name']}, {name}", "rule": rule[k], "trade": "short coperto", "horizon": "30 giorni"},
+                             {"mean": r[ex][k]["mean_month"], "mean_net": r[ex][k]["mean_month"], "p": r[ex][k]["p"], "clusters": r[ex][k]["months"], "outcome": r[k]["outcome"]}),
+                 "id": f"{k} {name} (v24)", "where": "Chi compra"} for k in ("H1", "H2", "H3", "H4") for ex, name in (("bybit", "Bybit"), ("binance", "Binance"))]
+        out.append({"id": "v24", "title": "Le code dello short sulle monete nuove", "date": "9 dicembre 2026",
+                    "question": "Seguendo i prezzi giorno per giorno, uno short a leva 1 sulle monete nuove guadagna ancora quando le salite forti lo liquidano? E uno stop o un ingresso più tardi lo migliorano? Regge solo se regge su Bybit e su Binance.",
+                    "prereg": "docs/PREREGISTRAZIONE_v24.md", "report": "docs/V24_STORICO.md", "rows": rows})
     v23 = BASE / "config" / "validation_v23_storico.json"
     if v23.exists():
         r = json.loads(v23.read_text())
