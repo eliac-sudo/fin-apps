@@ -16,3 +16,11 @@ Media per mese di quotazione, t-test a una coda; correzione di Holm sulle due, a
 
 ## Cosa conta come risultato
 Se regge, la stessa regola va in prova sui dati futuri di Binance, dove con più quotazioni la risposta arriva in mesi invece che in anni. Il test non misura la liquidità vera nei primi giorni.
+
+## Emendamento del 9 dicembre 2026: la prova sui dati futuri
+Scritto dopo aver visto il risultato storico (regge: +12,5% a operazione dal 2021, ma +5,2% nel 2026), prima che esista qualsiasi quotazione del periodo di prova. Configurazione: `config/setups_v22_futuro.json`, SHA-256 `78bc7c0b0690674c554ce8ab17af224c12ebf8b0dfa57b544661c06badf806e9`. Solo sulla carta.
+
+- **Cosa:** la stessa regola sulle monete quotate sui futures di Binance dal 10 dicembre 2026, comprese quelle poi tolte.
+- **Test:** media per settimana di quotazione, t-test a una coda; sotto 15 settimane lo sguardo non è informativo.
+- **Due sguardi:** il 10 luglio 2027 sulle quotazioni fino al 31 maggio, con soglia severa (p ≤ 0,005, così guardare prima non gonfia i falsi positivi); se non basta, giudizio finale il 10 gennaio 2028 sulle quotazioni fino al 30 novembre 2027 (p ≤ 0,048).
+- **Prima del giudizio:** `python -m bzd.v22 stato` mostra solo quante monete nuove sono state quotate, mai prezzi o rendimenti.
