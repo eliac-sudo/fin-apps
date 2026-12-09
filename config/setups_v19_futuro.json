@@ -1,0 +1,15 @@
+{
+  "version": "v19-futuro",
+  "frozen_on": "2026-12-09",
+  "question": "Does shorting a newly listed Hyperliquid perpetual for its first 30 days, hedged with BTC, keep making money on listings that happen after the historical test?",
+  "same_as_v19": "listing day, entry, exit, position, capital, liquidation cap, return (funding included), 0.2% costs and the skip rule of config/setups_v19.json",
+  "universe": "every perpetual of Hyperliquid's main market (BTC excluded) whose first daily candle is on or after 2026-12-10; names are the union of the live meta at the judgement and every name in the recorder's metaAndAssetCtxs snapshots (data/raw/hl_ctx_main, every 15 minutes), so markets removed before the judgement are still counted",
+  "start": "2026-12-10",
+  "test": "mean return by listing month (cluster), one-sided t-test, H0: mean <= 0, alpha 0.05, only events whose 30 days are over",
+  "when": "one look, on the first day on or after 2027-06-10 on which at least 12 listing months have completed events (Hyperliquid listed about one market a month in 2026, so this can take until 2028); if 12 months are not reached by 2028-12-10, the test is closed then as not informative",
+  "before_judgement": "only the number of listings, completed events and listing months is shown; no prices or returns are computed or looked at",
+  "data": "daily candles and hourly funding downloaded from Hyperliquid's public API at the judgement (daily candles of delisted markets stay available)",
+  "descriptive": ["share of events in profit", "median event", "unhedged short", "liquidations"],
+  "run": "python -m bzd.v19 giudizio --confirm, once; python -m bzd.v19 stato shows the counts",
+  "money": "paper only: no real trade without an explicit decision of the user, with the amount"
+}
