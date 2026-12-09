@@ -27,3 +27,12 @@ Per ciascuna: t-test a una coda sull'eccesso settimanale (ipotesi nulla: media �
 
 ## Cosa conta come risultato
 Anche se regge, è un rendimento passato di meno di un anno, in un mercato nuovo: servirebbe una prova sui dati futuri prima di metterci soldi. Il test non misura il rischio della piattaforma, la liquidazione dello short in un rialzo violento né il costo di tenere i soldi su due conti (broker ed exchange).
+
+## Emendamento del 9 dicembre 2026: la prova sui dati futuri
+Scritto dopo aver visto il risultato storico (il paniere di azioni regge, l'S&P 500 no), prima che esista qualsiasi dato del periodo di prova. Configurazione: `config/setups_v16_futuro.json`, SHA-256 `ba45c01671ae5af35e51a6d637a031a16fc0ec48a72e6be5519dbbbad83a538f`.
+
+- **Cosa:** lo stesso paniere di azioni ed ETF USA, con le stesse regole, dal 10 dicembre 2026. Entrano anche i mercati aperti dopo quella data, dall'ottavo giorno.
+- **Aggiunto:** i giorni in cui titolo e perpetuo divergono di più del 20% si scartano come errori di dato (come SNDK il 20 novembre).
+- **Test:** eccesso settimanale sui T-bill, solo settimane intere, t-test a una coda, alpha 0,05. **Un solo sguardo il 10 giugno 2027** (`python -m bzd.v16 giudizio --confirm`).
+- **Prima del giudizio:** `python -m bzd.v16 stato` mostra solo i giorni contati, mai i rendimenti.
+- **Dati:** si riscaricano al giudizio. Se mancano candele, si usano i prezzi registrati dal nostro recorder entro 10 minuti dalla chiusura.

@@ -1,0 +1,15 @@
+{
+  "version": "v16-futuro",
+  "frozen_on": "2026-12-09",
+  "question": "Does the v16 stock basket (short Hyperliquid xyz stock perpetuals, long the real stock) keep beating T-bills on data that did not exist when it was tested?",
+  "same_as_v16": "position, capital (x 1.25), daily return, perp price at the 16:00 New York close, costs 0.3% a year, T-bill, market rule, exclusions and the 2% mapping guard of config/setups_v16.json",
+  "added": "days where the underlying and the perp returns differ by more than 20% are dropped as data errors (v16 found one such day, SNDK on 2026-11-20); markets listed after 2026-12-10 join from their 8th day of funding",
+  "start": "2026-12-10, first return on the trading day after it",
+  "judge_on": "2027-06-10",
+  "H": {"name": "Paniere di azioni ed ETF USA, sui dati futuri", "measure": "weekly excess over T-bills of the equal-weight basket, ISO weeks, only full weeks inside the window",
+        "test": "one-sided t-test, H0: mean <= 0, alpha 0.05, one look on or after the judge date"},
+  "before_judgement": "only the number of trading days and markets counted are shown; no returns are computed or looked at",
+  "data": "funding and 1h candles re-downloaded from Hyperliquid's public API at the judgement (the API keeps the last 5,000 hourly candles, about 208 days); Yahoo adjusted closes downloaded again at the judgement; if a market's candles are missing, the recorder's xyz mark prices (data/raw/hl_ctx_xyz) closest to the 16:00 close and no more than 10 minutes away are used instead",
+  "descriptive": ["S&P 500 (SP500 vs SPY)", "funding and basis parts", "share of weeks above T-bills", "worst week"],
+  "run": "python -m bzd.v16 giudizio --confirm once, on or after 2027-06-10"
+}

@@ -3,6 +3,8 @@ hedged with the real stock or ETF.
 
     python -m bzd.v16 scarica               funding, 1h candles and Yahoo prices into data/v16 (resumable, no returns)
     python -m bzd.v16 storico --confirm     H1 and H2, once
+    python -m bzd.v16 stato                 forward test so far: trading days and markets counted, no returns
+    python -m bzd.v16 giudizio --confirm    forward test (config/setups_v16_futuro.json), once, on or after 2027-06-10
 
 Rules in config/setups_v16.json, whose SHA-256 is written in the pre-registration.
 """
@@ -106,9 +108,9 @@ def candles(name, start_ms, end_ms, gap=1.0):
     return pd.Series(d.c.astype(float).values, index=pd.to_datetime(d.t.astype("int64"), unit="ms", utc=True))
 
 
-def yahoo(ticker):
+def yahoo(ticker, tag=""):
     """(meta, adjusted closes by date) from Yahoo since 2025-06-01; raw answer cached. None if Yahoo has nothing."""
-    p = data_dir() / f"yahoo_{ticker}.json"
+    p = data_dir() / f"yahoo_{tag}{ticker}.json"
     if not p.exists():
         u = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(ticker)}?interval=1d&period1=1748736000&period2={int(time.time())}"
         try:
@@ -300,6 +302,126 @@ def report(res):
     return "\n".join(L) + "\n"
 
 
+# ---- forward test (config/setups_v16_futuro.json, amendment in docs/PREREGISTRAZIONE_v16.md)
+
+FWD_CONFIG = BASE / "config" / "setups_v16_futuro.json"
+FWD_RESULTS = BASE / "config" / "validation_v16_futuro.json"
+FWD_START = pd.Timestamp("2026-12-10")
+DATA_ERROR = 0.20
+
+
+def check_frozen_fwd():
+    check_frozen()
+    if hashlib.sha256(FWD_CONFIG.read_bytes()).hexdigest() not in DOC.read_text():
+        raise SystemExit("lo SHA della prova futura non è nella pre-registrazione: niente giudizio")
+
+
+def ctx_price(name, ts, max_minutes=10):
+    """Mark price of xyz:<name> from the recorder's snapshots nearest to ts, if one is within max_minutes."""
+    import gzip
+    folder = Path(os.environ.get("BZD_DATA", BASE / "data")) / "raw" / "hl_ctx_xyz" / ts.strftime("%Y-%m-%d")
+    best = None
+    for f in folder.glob("*.json.gz") if folder.exists() else []:
+        t = pd.Timestamp(ts.strftime("%Y-%m-%d") + " " + f.name[:2] + ":" + f.name[2:4] + ":" + f.name[4:6], tz="UTC")
+        gap = abs((t - ts).total_seconds()) / 60
+        if gap <= max_minutes and (best is None or gap < best[0]):
+            best = (gap, f)
+    if not best:
+        return None
+    meta, ctxs = json.loads(gzip.open(best[1]).read())[:2]
+    for a, c in zip(meta["universe"], ctxs):
+        if a["name"] == f"xyz:{name}":
+            return float(c["markPx"])
+    return None
+
+
+def with_fallback(name, cand, days):
+    """Candles plus, for each needed close missing among them, the recorder's mark price."""
+    extra = {}
+    for d in days:
+        key = us_close(d) - pd.Timedelta(hours=1)
+        if key not in cand.index:
+            px = ctx_price(name, us_close(d))
+            if px:
+                extra[key] = px
+    return pd.concat([cand, pd.Series(extra, dtype=float)]).sort_index() if extra else cand
+
+
+def full_weeks(df, start, end):
+    """ISO weeks wholly inside [start, end]."""
+    iso = df.index.isocalendar()
+    monday = df.index - pd.to_timedelta(df.index.weekday, unit="D")
+    keep = (monday >= start) & (monday + pd.Timedelta(days=6) <= end)
+    return df[keep]
+
+
+def forward(cfg, fcfg, end, log=print):
+    names = universe()
+    mk = markets(cfg, names)
+    tag = end.strftime("%Y%m%d") + "_"
+    end_ms = int((pd.Timestamp(end, tz="UTC") + pd.Timedelta(days=1)).timestamp() * 1000)
+    tb = tbill_daily(pd.date_range("2026-11-01", end, freq="D", tz="UTC"))
+    per = {}
+    for n, t, kind in mk:
+        f = funding(n)
+        if f.empty:
+            continue
+        y = yahoo(t, tag)
+        if not y:
+            continue
+        u = y[1]
+        start = max(FWD_START, (f.index[0] + pd.Timedelta(days=7)).tz_localize(None).normalize())
+        days = [d for d in u.index if start <= d <= end]
+        if len(days) < 2:
+            continue
+        c = candles(n, int(pd.Timestamp(start - pd.Timedelta(days=3), tz="UTC").timestamp() * 1000) // HOUR * HOUR, end_ms)
+        d = daily(f, with_fallback(n, c, days), u, tb, start, end)
+        if d.empty or d.gap.median() > GUARD:
+            continue
+        per[n] = (kind, full_weeks(d[d.gap <= DATA_ERROR], FWD_START, end))
+    return per
+
+
+def stato():
+    check_frozen_fwd()
+    fcfg = json.loads(FWD_CONFIG.read_text())
+    today = pd.Timestamp.now().normalize()
+    if today <= FWD_START:
+        print("la prova parte il 10 dicembre 2026: ancora nessun giorno")
+        return
+    n = len(pd.bdate_range(FWD_START + pd.Timedelta(days=1), min(today, pd.Timestamp(fcfg["judge_on"]))))
+    print(f"giorni di borsa contati circa {n}; giudizio il {fcfg['judge_on']}. I rendimenti non si guardano prima.")
+
+
+def giudizio(confirm=False):
+    cfg = load_config()
+    fcfg = json.loads(FWD_CONFIG.read_text())
+    check_frozen_fwd()
+    if FWD_RESULTS.exists():
+        raise SystemExit("la prova futura di v16 è già stata giudicata: si fa una volta sola")
+    judge = pd.Timestamp(fcfg["judge_on"])
+    if pd.Timestamp.now() < judge:
+        raise SystemExit(f"il giudizio è il {fcfg['judge_on']}: prima non si guardano i rendimenti")
+    if not confirm:
+        raise SystemExit("aggiungi --confirm: il giudizio si fa una volta sola")
+    per = forward(cfg, fcfg, judge)
+    cols = ["excess", "total", "tbill", "funding", "basis"]
+    stocks = {n: weekly(d)[cols] for n, (k, d) in per.items() if k == "stock" and len(d)}
+    basket = pd.concat(stocks).groupby(level=[1, 2]).mean()
+    x = basket.excess
+    t, p = one_sided(x)
+    res = {"config_sha256": hashlib.sha256(FWD_CONFIG.read_bytes()).hexdigest(), "run_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+           "H": {"name": fcfg["H"]["name"], "weeks": int(len(x)), "markets": len(stocks), "mean_week": float(x.mean()), "year": float(x.mean() * 52),
+                 "total_year": float(basket.total.mean() * 52), "tbill_year": float(basket.tbill.mean() * 52), "funding_year": float(basket.funding.mean() * 52),
+                 "basis_year": float(basket.basis.mean() * 52), "worst_week": float(x.min()), "share_above": float((x > 0).mean()), "t": t, "p": p,
+                 "outcome": "supportata" if p <= 0.05 else "non supportata"}}
+    if "SP500" in per and len(per["SP500"][1]):
+        w = weekly(per["SP500"][1])
+        res["SP500"] = {"weeks": int(len(w)), "year": float(w.excess.mean() * 52), "total_year": float(w.total.mean() * 52)}
+    FWD_RESULTS.write_text(json.dumps(res, indent=1, ensure_ascii=False))
+    return res
+
+
 def main(argv):
     cmd = argv[0] if argv else ""
     if cmd == "scarica":
@@ -308,6 +430,12 @@ def main(argv):
     if cmd == "storico":
         r = storico("--confirm" in argv)
         print(json.dumps({k: r[k] for k in ("H1", "H2", "XYZ100") if k in r}, indent=1, ensure_ascii=False))
+        return 0
+    if cmd == "stato":
+        stato()
+        return 0
+    if cmd == "giudizio":
+        print(json.dumps(giudizio("--confirm" in argv), indent=1, ensure_ascii=False))
         return 0
     if cmd == "resoconto":
         REPORT.write_text(report(json.loads(RESULTS.read_text())))

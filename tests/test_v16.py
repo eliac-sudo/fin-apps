@@ -43,3 +43,23 @@ def test_us_close_follows_daylight_saving():
 def test_holm():
     assert v16.holm({"H1": 0.01, "H2": 0.04}, 0.05) == {"H1": True, "H2": True}
     assert v16.holm({"H1": 0.03, "H2": 0.04}, 0.05) == {"H1": False, "H2": False}
+
+
+def test_full_weeks_keeps_only_whole_iso_weeks():
+    days = pd.bdate_range("2026-12-10", "2026-12-31")
+    df = pd.DataFrame({"excess": 1.0}, index=days)
+    kept = v16.full_weeks(df, pd.Timestamp("2026-12-10"), pd.Timestamp("2026-12-31"))
+    assert kept.index.min() == pd.Timestamp("2026-12-14") and kept.index.max() == pd.Timestamp("2026-12-25")
+
+
+def test_ctx_price_reads_the_nearest_snapshot(tmp_path, monkeypatch):
+    import gzip, json
+    monkeypatch.setenv("BZD_DATA", str(tmp_path))
+    d = tmp_path / "raw" / "hl_ctx_xyz" / "2026-12-14"
+    d.mkdir(parents=True)
+    body = [{"universe": [{"name": "xyz:NVDA"}]}, [{"markPx": "180.5"}]]
+    (d / "210500Z.json.gz").write_bytes(gzip.compress(json.dumps(body).encode()))
+    ts = v16.us_close(pd.Timestamp("2026-12-14"))
+    assert v16.ctx_price("NVDA", ts) == 180.5
+    assert v16.ctx_price("TSLA", ts) is None
+    assert v16.ctx_price("NVDA", ts + pd.Timedelta(minutes=30)) is None
