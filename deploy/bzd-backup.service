@@ -5,4 +5,6 @@ Description=BZD backup of data
 Type=oneshot
 User=bzd
 WorkingDirectory=/opt/bzd
+# 3 archives here are enough once data/ also goes off the server; set BZD_BACKUP_RCLONE in /opt/bzd/.env (see docs/SERVER.md)
+Environment=BZD_BACKUP_KEEP=3
 ExecStart=/usr/bin/bash scripts/backup.sh
