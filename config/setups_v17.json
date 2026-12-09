@@ -1,0 +1,36 @@
+{
+  "version": "v17",
+  "frozen_on": "2026-12-09",
+  "question": "Do three well-known risk premia pay on data we haven't looked at: G10 currency carry, index put writing, and the crypto futures basis?",
+  "origin": "v14 and v16 found that collecting a premium (funding) held where guessing direction never did. The user asked to look for more premia. Before freezing only data coverage was checked (first and last dates of each series); no returns were computed.",
+  "H1": {
+    "name": "Carry delle valute G10",
+    "currencies": ["AUD", "CAD", "JPY", "GBP", "CHF", "NZD", "NOK", "SEK", "EUR", "USD"],
+    "rates": "FRED IR3TIB01<country>M156N (OECD 3-month interbank, monthly); the value used at the end of month m is the one for month m-2, forward-filled up to 12 months",
+    "fx": "FRED daily DEXUSAL, DEXCAUS, DEXJPUS, DEXUSUK, DEXSZUS, DEXUSNZ, DEXNOUS, DEXSDUS, DEXUSEU, last value of each month, as USD per unit",
+    "rule": "at each month end rank the 10 currencies by rate; long the 3 highest, short the 3 lowest, equal weight, held one month",
+    "return": "for each currency, its change against USD over the month plus (its rate minus the USD rate) / 12; USD's is 0; portfolio = mean of the longs minus mean of the shorts, minus 0.02% a month for costs",
+    "period": "returns from 2010-01 to 2026-11",
+    "test": "one-sided t-test on monthly returns, H0: mean <= 0"
+  },
+  "H2": {
+    "name": "Vendere put sull'S&P 500 (indice Cboe PUT)",
+    "data": "Yahoo ^PUT (Cboe S&P 500 PutWrite Index: one-month at-the-money puts sold monthly, collateral in T-bills) and SPY adjusted close, month-end values; T-bill DTB3 monthly mean / 12",
+    "measure": "alpha of the regression of PUT monthly return minus T-bill on SPY monthly return minus T-bill",
+    "period": "2010-01 to 2026-11",
+    "test": "one-sided test on alpha with Newey-West standard errors (3 lags), H0: alpha <= 0"
+  },
+  "H3": {
+    "name": "Base dei future trimestrali cripto (Deribit)",
+    "coins": ["BTC", "ETH"],
+    "rule": "24 hours after each quarterly expiry (last Friday of Mar, Jun, Sep, Dec, 08:00 UTC), buy spot and sell the next quarterly future, same notional; hold to its expiry",
+    "prices": "future: close of Deribit's 1h candle ending at entry time; spot: close of Binance spot <COIN>USDT 1h candle ending at entry time; a quarter is skipped for a coin if either price is missing or the future had no volume that day",
+    "return": "(future / spot - 1) / 1.25 - 0.15% / 1.25 costs; the future converges to the index at expiry, so this is locked in at entry",
+    "excess": "minus the T-bill over the same days (DTB3 known the day before entry)",
+    "period": "contracts expiring from 2019-06 to 2026-09",
+    "test": "per quarter the mean excess of the two coins (or the one available); one-sided t-test, H0: mean <= 0"
+  },
+  "correction": "Holm over H1-H3, alpha 0.05",
+  "descriptive": ["H1: 1999-2009 too, worst month, by year", "H2: PUT and SPY yearly return, volatility and worst month", "H3: basis per quarter and coin, annualised", "all: share of periods above zero"],
+  "run": "python -m bzd.v17 storico --confirm, once"
+}

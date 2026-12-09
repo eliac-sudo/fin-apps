@@ -484,6 +484,18 @@ def studies_part():
         out.append({"id": "v12", "title": "Dopo un crollo cripto oltre 3σ", "date": "9 dicembre 2026",
                     "question": "Dopo un giorno in cui una cripto scende più di 3 volte la sua volatilità normale, il prezzo continua a scendere nei 5 giorni dopo? Nata su BTC, provata su ETH e SOL.",
                     "prereg": "docs/PREREGISTRAZIONE_v12.md", "report": "docs/V12_STORICO.md", "rows": rows})
+    v17 = BASE / "config" / "validation_v17_storico.json"
+    if v17.exists():
+        r17 = json.loads(v17.read_text())
+        meta = {"H1": ("carry delle valute G10", "long le 3 valute col tasso più alto, short le 3 col più basso", "long-short", "mensile", "months", "year", "mean"),
+                "H2": ("vendere put sull'S&P 500 (indice Cboe PUT)", "alpha contro SPY", "short put", "mensile", "months", "alpha_year", "alpha_month"),
+                "H3": ("base dei future trimestrali BTC ed ETH (Deribit)", "spot comprato, future venduto fino alla scadenza", "carry, neutrale", "trimestrale", "quarters", "year", "mean_quarter")}
+        rows = [{**study_row(k, {"reading": m[0], "rule": m[1], "trade": m[2], "horizon": m[3]},
+                             {"mean": r17[k][m[6]], "mean_net": r17[k][m[5]], "p": r17[k]["p"], "clusters": r17[k][m[4]], "outcome": r17[k]["outcome"]}),
+                 "id": f"{k} (v17)", "where": "Chi compra"} for k, m in meta.items()]
+        out.append({"id": "v17", "title": "Tre premi al rischio conosciuti", "date": "9 dicembre 2026",
+                    "question": "Il carry delle valute, la vendita di put sull'S&P 500 e la base dei future cripto pagano ancora, sui periodi dopo gli studi che li hanno resi famosi?",
+                    "prereg": "docs/PREREGISTRAZIONE_v17.md", "report": "docs/V17_STORICO.md", "rows": rows})
     v16 = BASE / "config" / "validation_v16_storico.json"
     if v16.exists():
         r16 = json.loads(v16.read_text())

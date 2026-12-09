@@ -123,6 +123,22 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def send_backup(self):
+        """The newest nightly data archive, streamed (about 2 GB). The app is reachable only on the tailnet."""
+        from . import backup_link as BL
+        p = BL.latest()
+        if not p:
+            return self.send(404, b'{"error": "nessun backup"}')
+        self.send_response(200)
+        self.send_header("Content-Type", "application/x-tar")
+        self.send_header("Content-Length", str(p.stat().st_size))
+        self.send_header("Content-Disposition", f'attachment; filename="{p.name}"')
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        with open(p, "rb") as f:
+            while chunk := f.read(1 << 20):
+                self.wfile.write(chunk)
+
     def do_GET(self):
         url = urllib.parse.urlsplit(self.path)
         q = urllib.parse.parse_qs(url.query)
@@ -172,6 +188,8 @@ class Handler(BaseHTTPRequestHandler):
                 self.send(200, json.dumps(S.clean(BT.view())).encode())
             elif url.path == "/api/aisetups":
                 self.send(200, json.dumps(S.clean(AI.view(get=lambda path, **k: json.loads(snapshot())))).encode())
+            elif url.path == "/backup/ultimo":
+                self.send_backup()
             elif url.path == "/api/classifiche":
                 from . import classifiche as CLF
                 self.send(200, json.dumps(S.clean(CLF.view())).encode())
