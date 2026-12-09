@@ -1,6 +1,8 @@
 """Pre-registration v19 (docs/PREREGISTRAZIONE_v19.md): shorting newly listed Hyperliquid perpetuals for 30 days, hedged with BTC.
 
     python -m bzd.v19 storico --confirm     once
+    python -m bzd.v19 stato                 forward test: counts only, never returns
+    python -m bzd.v19 giudizio --confirm    forward test, once, when config/setups_v19_futuro.json allows it
 
 Rules in config/setups_v19.json, whose SHA-256 is written in the pre-registration. Downloads cached in data/v19.
 """
@@ -62,8 +64,8 @@ def info(body, cache=None, tries=6):
     return json.loads(raw)
 
 
-def daily(coin):
-    x = info({"type": "candleSnapshot", "req": {"coin": coin, "interval": "1d", "startTime": 0, "endTime": 4102444800000}}, f"d_{coin}.json")
+def daily(coin, cache=True):
+    x = info({"type": "candleSnapshot", "req": {"coin": coin, "interval": "1d", "startTime": 0, "endTime": 4102444800000}}, f"d_{coin}.json" if cache else None)
     return pd.Series([float(c["o"]) for c in x], index=pd.to_datetime([c["t"] for c in x], unit="ms", utc=True))
 
 
@@ -81,10 +83,10 @@ def funding(coin, start, end):
     return sum(f for t, f in rows if int(start.timestamp() * 1000) < t <= e)
 
 
-def event(coin, opens, btc):
+def event(coin, opens, btc, first=FIRST, last=LAST):
     """One listing: returns dict or None. opens: daily opens of the coin."""
     listed = opens.index[0]
-    if not (FIRST <= listed <= LAST):
+    if not (first <= listed <= last):
         return None
     entry = listed + pd.Timedelta(days=2)
     after = opens[opens.index >= entry]
@@ -143,6 +145,93 @@ def storico(confirm=False, log=print):
     return res
 
 
+# ---- forward test (amendment in docs/PREREGISTRAZIONE_v19.md)
+
+FWD_CONFIG = BASE / "config" / "setups_v19_futuro.json"
+FWD_RESULTS = BASE / "config" / "validation_v19_futuro.json"
+FWD_START = pd.Timestamp("2026-12-10", tz="UTC")
+FWD_EARLIEST, FWD_DEADLINE, FWD_MONTHS = pd.Timestamp("2027-06-10", tz="UTC"), pd.Timestamp("2028-12-10", tz="UTC"), 12
+
+
+def check_frozen_fwd():
+    if hashlib.sha256(FWD_CONFIG.read_bytes()).hexdigest() not in DOC.read_text():
+        raise SystemExit("lo SHA della prova sui dati futuri non è nella pre-registrazione: niente test")
+
+
+def recorded_names(raw=None):
+    """Every main-market name in the recorder's metaAndAssetCtxs snapshots on or after the start (markets removed later still count)."""
+    import gzip
+    raw = raw or Path(os.environ.get("BZD_DATA", BASE / "data")) / "raw" / "hl_ctx_main"
+    names = set()
+    for d in sorted(raw.glob("*")) if raw.exists() else []:
+        if d.name < FWD_START.strftime("%Y-%m-%d"):
+            continue
+        for f in sorted(d.glob("*.json.gz"))[::16]:  # one snapshot every 4 hours is enough to see a market
+            try:
+                names |= {a["name"] for a in json.loads(gzip.decompress(f.read_bytes()))[0]["universe"]}
+            except (OSError, ValueError, KeyError, IndexError, TypeError):
+                continue
+    return names
+
+
+def fwd_listings(now):
+    """[(coin, opens)] of the markets first listed from the start on, read fresh from the API (counts and dates only are used before the judgement)."""
+    names = {a["name"] for a in info({"type": "meta"})["universe"]} | recorded_names()
+    out = []
+    for n in sorted(names - {"BTC"}):
+        o = daily(n, cache=False)
+        if not o.empty and FWD_START <= o.index[0] <= now:
+            out.append((n, o))
+    return out
+
+
+def fwd_counts(listings, now):
+    """Listings, events whose 30 days are over, and listing months with at least one such event."""
+    done = [(n, o) for n, o in listings if o.index[0] + pd.Timedelta(days=2 + HOLD) <= now]
+    return {"listings": len(listings), "completed": len(done), "months": len({o.index[0].strftime("%Y-%m") for _, o in done})}
+
+
+def stato(now=None):
+    now = now or pd.Timestamp.now(tz="UTC")
+    if now < FWD_START:
+        return {"inizio": str(FWD_START.date()), "listings": 0, "completed": 0, "months": 0}
+    c = fwd_counts(fwd_listings(now), now)
+    return {**c, "need_months": FWD_MONTHS, "earliest": str(FWD_EARLIEST.date()), "deadline": str(FWD_DEADLINE.date())}
+
+
+def giudizio(confirm=False):
+    check_frozen_fwd()
+    if FWD_RESULTS.exists():
+        raise SystemExit("la prova v19 è già stata giudicata: si fa una volta sola")
+    now = pd.Timestamp.now(tz="UTC")
+    if now < FWD_EARLIEST:
+        raise SystemExit(f"il giudizio si fa dal {FWD_EARLIEST.date()}")
+    listings = fwd_listings(now)
+    c = fwd_counts(listings, now)
+    if c["months"] < FWD_MONTHS and now < FWD_DEADLINE:
+        raise SystemExit(f"{c['months']} mesi con operazioni finite su {FWD_MONTHS}: ancora presto")
+    if not confirm:
+        raise SystemExit("aggiungi --confirm: il giudizio si fa una volta sola")
+    btc = daily("BTC", cache=False)
+    ev = []
+    for n, o in listings:
+        if o.index[0] + pd.Timedelta(days=2 + HOLD) <= now:
+            e = event(n, o, btc, FWD_START, now)
+            if e:
+                ev.append(e)
+    d = pd.DataFrame(ev)
+    m = d.groupby("month").total.mean() if len(d) else pd.Series(dtype=float)
+    t, p = one_sided(m) if len(m) > 2 else (float("nan"), 1.0)
+    res = {"config_sha256": hashlib.sha256(FWD_CONFIG.read_bytes()).hexdigest(), "run_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+           **c, "events": int(len(d)), "mean_month": float(m.mean()) if len(m) else None, "t": t, "p": p,
+           "outcome": "non informativa" if len(m) < FWD_MONTHS else ("supportata" if p <= 0.05 else "non supportata")}
+    if len(d):
+        res.update({"mean_event": float(d.total.mean()), "median_event": float(d.total.median()), "share_profit": float((d.total > 0).mean()),
+                    "unhedged_mean": float(d.unhedged.mean()), "liquidations": int((d.total <= -0.999).sum())})
+    FWD_RESULTS.write_text(json.dumps(res, indent=1, ensure_ascii=False))
+    return res
+
+
 def pct(x, d=1):
     return "–" if x is None or x != x else f"{100 * x:+.{d}f}%".replace(".", ",").replace("-", "−")
 
@@ -168,6 +257,12 @@ def main(argv):
     if cmd == "storico":
         r = storico("--confirm" in argv)
         print(json.dumps({k: v for k, v in r.items() if k not in ("best", "worst")}, indent=1, ensure_ascii=False))
+        return 0
+    if cmd == "stato":
+        print(json.dumps(stato(), indent=1, ensure_ascii=False))
+        return 0
+    if cmd == "giudizio":
+        print(json.dumps(giudizio("--confirm" in argv), indent=1, ensure_ascii=False))
         return 0
     if cmd == "resoconto":
         REPORT.write_text(report(json.loads(RESULTS.read_text())))
