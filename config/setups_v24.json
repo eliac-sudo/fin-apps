@@ -1,0 +1,27 @@
+{
+  "version": "v24",
+  "frozen_on": "2026-12-09",
+  "question": "The new-listing short (v19, v22, v23) holds, but its losses come from coins that rise a lot. With the daily highs inside the holding period, is the rule still profitable once a 1x short is liquidated when the coin rises enough, and do a stop or a later entry make it better?",
+  "origin": "v22 and v23 only looked at entry and exit prices: a coin that doubled in the middle of the 30 days and then fell counted as a win, while a real 1x short would have been liquidated. The user agreed to study tail control (idea 3). Before freezing only the presence of the daily high in the cached Binance and Bybit candles was checked; no high, path or new return was looked at. v22's and v23's exit-only results and liquidation counts were already seen.",
+  "events": {
+    "bybit": "v23's H1 events (rule, universe, window 2021-01-01 to 2026-10-31 and cache of config/setups_v23.json)",
+    "binance": "v22's H1 events (rule, universe, window 2021-01-01 to 2026-10-31 and cache of config/setups_v22.json)"
+  },
+  "path": "daily candles of the coin from the entry candle to the candle before the exit candle; on each day, in order: if the open is at or above a level the position closes at the open, otherwise if the high reaches it the position closes at that level",
+  "liquidation": "1x short (capital = notional): the short loses all its capital when the coin reaches entry x 1.90; the result of the event is then -100%",
+  "early_exit": "when the short closes before the planned exit (stop), the BTC long closes at the open of the next daily candle, and funding counts up to that time",
+  "costs": "0.2% as in v22, plus 0.5% slippage on a stop fill at the level (not on a fill at the open)",
+  "variants": {
+    "BASE": "entry at the open two days after the listing day, planned exit 30 days later, no stop, path liquidation",
+    "S25": "as BASE, stop when the coin reaches entry x 1.25",
+    "S50": "as BASE, stop when the coin reaches entry x 1.50",
+    "D5": "as BASE but entry at the open five days after the listing day (planned exit 30 days after that entry)"
+  },
+  "H1": {"name": "Con le liquidazioni vere", "test": "BASE: mean return by listing month, one-sided t-test, H0 <= 0"},
+  "H2": {"name": "Stop a +25%", "test": "S25 minus BASE on the same events: paired difference averaged by listing month, one-sided t-test, H0 <= 0"},
+  "H3": {"name": "Stop a +50%", "test": "S50 minus BASE, as H2"},
+  "H4": {"name": "Ingresso al quinto giorno", "test": "D5 minus BASE on the events valid for both, as H2"},
+  "decision": "each hypothesis is tested on Bybit and on Binance separately, with Holm over H1-H4 within each exchange at alpha 0.05; it holds only if it holds on both exchanges; fewer than 12 months on an exchange: not informative",
+  "descriptive": ["v22/v23's exit-only mean on the same events", "liquidations and share of stops hit per variant", "mean of the worst 5% of events per variant", "BASE at 0.5x (notional = half the capital, liquidation at entry x 2.90): mean and liquidations", "by year"],
+  "run": "python -m bzd.v24 storico --confirm, once"
+}
