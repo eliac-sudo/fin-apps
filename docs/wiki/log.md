@@ -2,6 +2,7 @@
 
 Le modifiche al motore, dalla più recente. Il dettaglio è nella storia di git; com'è il programma adesso sta in `docs/STATO.md`.
 
+- **2026-12-09** · Test v15: tenere il carry aperto solo quando il funding dei 7 giorni prima supera il T-bill non batte il carry sempre aperto (+9,53% contro +9,84% l'anno, i cambi costano); parte la prova sui dati futuri di Hyperliquid, giudizio il 10 giugno 2027 ([[v15]]).
 - **2026-12-09** · Test v14: incassare il funding (long spot, short perpetuo su BTC ed ETH) ha reso +9,8% l'anno dal 2019 contro +2,9% dei T-bill, t 4,3; ma nel 2025 e nel 2026 su Binance ha reso meno dei T-bill. Il funding molto negativo non anticipa rialzi su ETH ([[v14]]).
 - **2026-12-09** · Test v13: lo strangle del bot venduto dopo un crollo di BTC oltre 3σ non rende diversamente (+2,22% contro +0,71%, t 0,49); il bot continua a vendere ogni settimana ([[bot-deribit]]).
 - **2026-12-09** · Test v12: dopo un crollo cripto oltre 3σ il prezzo continua a scendere per 5 giorni su ETH e SOL (+6% lo short, t 2,4), ma solo nei crolli di tutto il mercato e su pochi episodi; vale come filtro, non come strategia ([[v12]]). Su BTC il rientro di 1σ dopo uno shock non dà vantaggio.
