@@ -1,0 +1,22 @@
+{
+  "version": "v24-futuro",
+  "frozen_on": "2026-12-09",
+  "question": "Does the new-listing short with a stop at +50%, followed day by day with real 1x liquidation, make money on Binance and Bybit listings after the historical test?",
+  "origin": "In v24 (path-aware, 1x liquidation at +90%) the stop at +50% gave +5.5% a trade on Bybit and +5.0% on Binance and beat no stop on both, but held after Holm only on Binance (p 0.008; Bybit p 0.021). Without a stop the rule dropped to +2.6% and +0.6%.",
+  "rule": "variant S50 of config/setups_v24.json: entry at the open two days after the listing day, planned exit 30 days later, short the new perp and long BTCUSDT with the same notional, capital = notional; each day before the exit a gap open over entry x 1.90 liquidates (-100%), an open at or over entry x 1.50 closes at the open, a high at or over entry x 1.50 closes at that level with 0.5% slippage; after a stop the BTC long closes at the next daily open and funding counts up to then; 0.2% costs; same skip rule",
+  "exchanges": {
+    "binance": "universe, listing day, data and funding of config/setups_v22.json; data.binance.vision archive, symbol lists downloaded fresh at each look",
+    "bybit": "universe, listing day, data and funding of config/setups_v23.json; Bybit public API, downloaded fresh at each look"
+  },
+  "listings": "listing day on or after 2026-12-10, on either exchange; a coin listed on both counts once per exchange",
+  "cluster": "ISO week of the listing day, both exchanges together",
+  "looks": {
+    "first": {"on": "2027-07-10", "listings_until": "2027-05-31", "alpha": 0.005, "if_passed": "supportata early; if not, wait for the final look"},
+    "final": {"on": "2028-01-10", "listings_until": "2027-11-30", "alpha": 0.048}
+  },
+  "test": "mean S50 return by listing week, one-sided t-test, H0: mean <= 0; fewer than 15 weeks at a look: that look is not informative",
+  "before_judgement": "no prices or returns are computed or looked at; the listing counts of v22 and v23's stato are enough",
+  "descriptive": ["per exchange: events, mean, share in profit, stops hit, liquidations", "S50 minus no stop on the same events", "the exit-only mean of v22/v23 on the same events"],
+  "run": "python -m bzd.v24 giudizio --confirm at each look",
+  "money": "paper only: no real trade without an explicit decision of the user, with the amount"
+}
