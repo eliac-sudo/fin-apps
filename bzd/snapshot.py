@@ -392,6 +392,18 @@ def copy_view():
     return view()
 
 
+FAMILIES = [
+    {"name": "Le letture dell'app e gli alert", "ids": ["B3", "v2", "v3", "v5", "v6", "v7", "v8"],
+     "line": "Quasi nulla regge: le letture descrivono il mercato ma non dicono cosa farà. Regge solo O2, le opzioni «economiche», ma il netto resta negativo."},
+    {"name": "Momentum", "ids": ["v4"], "line": "Il vantaggio c'è ma è piccolo: tolti i costi lo short perde e il long è in pari."},
+    {"name": "Crolli cripto", "ids": ["v12", "v13"], "line": "Dopo un crollo oltre 3σ su ETH e SOL lo short a 5 giorni ha reso +6% netto (41 eventi). Il bot sulle opzioni non cambia dopo un crollo."},
+    {"name": "Strategie famose e studi", "ids": ["v10", "v11", "v17", "v18"], "line": "Video YouTube, deputati USA, premi e anomalie accademiche: nessuna regge dopo essere diventata nota."},
+    {"name": "Funding", "ids": ["v14", "v15", "v16", "v20"], "line": "Incassare il funding regge (BTC/ETH +9,8% l'anno dal 2019, azioni Hyperliquid +9,9%), ma su BTC/ETH il premio è sceso sotto i T-bill. Filtri e differenze tra exchange no."},
+    {"name": "Trader e azioni di Hyperliquid", "ids": ["v9", "v21"], "line": "La classifica dei trader ha memoria su 19 giorni: la copia è in prova sulla carta. Il fine settimana delle azioni no."},
+    {"name": "Monete nuove", "ids": ["v19", "v22", "v23", "v24"], "line": "Lo short regge su tre exchange contando ingresso e uscita, ma con le liquidazioni vere scende a +1–3%; lo stop a +50% (circa +5%) è in prova."},
+]
+
+
 def studies_part():
     """Every study with its hypotheses and results, read from the frozen files so the page can't drift from them."""
     out = []
@@ -722,6 +734,6 @@ def build(now=None):
     alerts = part(lambda: alerts_part({m["market"]: m["price"] for m in markets}), errors, "alerts", {"setups": [], "moves": [], "resets": []})
     return clean({"at": now.isoformat(timespec="seconds"), "markets": markets, "classes": summaries, "overview": overview, "briefing": part(lambda: briefing(markets, summaries, lab, tech, alerts), errors, "briefing", []),
                   "options": part(options_part, errors, "options", []), "lab": lab, "sentiment": sentiment, "zone_info": {"past": ZN.PAST}, "verdicts": part(VD.all_lines, errors, "verdicts", {}),
-                  "alerts": alerts, "tests": part(tests_part, errors, "tests", None), "studies": part(studies_part, errors, "studies", []), "technical": tech, "flows": part(flows_part, errors, "flows", []), "wallets": part(WL.view, errors, "wallets", None), "copy": part(copy_view, errors, "copy", None),
+                  "alerts": alerts, "tests": part(tests_part, errors, "tests", None), "studies": part(studies_part, errors, "studies", []), "families": FAMILIES, "technical": tech, "flows": part(flows_part, errors, "flows", []), "wallets": part(WL.view, errors, "wallets", None), "copy": part(copy_view, errors, "copy", None),
                   "liquidity": part(LQ.view, errors, "liquidity", None),
                   "freshness": part(lambda: freshness(now), errors, "freshness", {"recorder_minutes": None, "ok": False}), "errors": errors})

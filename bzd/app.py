@@ -39,6 +39,17 @@ def forecasts_view():
     return _fc["data"]
 
 
+_st = {"at": 0, "data": None}
+
+
+def strategie_view():
+    """Funding and listings move slowly: 10 minutes of cache."""
+    from . import strategie as ST
+    if time.time() - _st["at"] > 600 or _st["data"] is None:
+        _st["data"], _st["at"] = ST.view(), time.time()
+    return _st["data"]
+
+
 def refresh():
     try:
         data = json.dumps(S.build()).encode()
@@ -190,6 +201,8 @@ class Handler(BaseHTTPRequestHandler):
                 self.send(200, json.dumps(S.clean(AI.view(get=lambda path, **k: json.loads(snapshot())))).encode())
             elif url.path == "/backup/ultimo":
                 self.send_backup()
+            elif url.path == "/api/strategie":
+                self.send(200, json.dumps(S.clean(strategie_view())).encode())
             elif url.path == "/api/classifiche":
                 from . import classifiche as CLF
                 self.send(200, json.dumps(S.clean(CLF.view())).encode())

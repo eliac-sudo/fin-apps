@@ -2,6 +2,7 @@
 
 Le modifiche al motore, dalla più recente. Il dettaglio è nella storia di git; com'è il programma adesso sta in `docs/STATO.md`.
 
+- **2026-12-09** · Scheda Strategie nel Laboratorio: funding di oggi contro i T-bill, monete nuove degli ultimi 60 giorni (solo nomi e date), calendario delle prove ([[strategie]]). La scheda Test apre con un riepilogo per famiglia.
 - **2026-12-09** · Lo stop a +50% di v24 in prova sui dati futuri su Binance e Bybit, solo sulla carta, con gli stessi sguardi di v22 e v23 ([[v24]]).
 - **2026-12-09** · Test v24: seguendo i prezzi giorno per giorno, lo short sulle monete nuove a leva 1 viene liquidato spesso (141 su 823 su Bybit, 121 su 600 su Binance) e la media scende a +2,6% e +0,6%. Nessuna ipotesi regge su tutti e due gli exchange; lo stop a +50% è la più vicina (+5,5% e +5,0%, regge solo su Binance) ([[v24]]).
 - **2026-12-09** · v23 in prova sui dati futuri su Bybit, solo sulla carta, con gli stessi sguardi di v22: 10 luglio 2027 e 10 gennaio 2028 ([[v23]]).
