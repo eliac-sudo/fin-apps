@@ -1,0 +1,16 @@
+{
+  "version": "v19",
+  "frozen_on": "2026-12-09",
+  "question": "Does shorting a newly listed Hyperliquid perpetual for its first 30 days, hedged with BTC, make money?",
+  "origin": "Research note docs/RICERCA_MERCATI_NUOVI.md (idea 1): BitMEX found about half of new perps peak on day one. Before freezing only the number of markets and that delisted markets still return daily candles were checked; no returns were computed.",
+  "universe": "every perpetual of Hyperliquid's main market (delisted ones included, BTC excluded) whose first daily candle is between 2024-01-01 and 2026-10-31",
+  "listing_day": "the date of the first daily candle",
+  "entry": "open of the daily candle two days after the listing day (the first full day is skipped, so the listing spike is not traded)",
+  "exit": "open of the daily candle 30 days after entry, or the last candle if the market is delisted before",
+  "position": "short the new perp and long BTC perp, same notional; capital = notional (1x); a short loss is capped at -100% of capital (liquidation)",
+  "return": "-(coin return) + (BTC return) + funding received on the short - funding paid on the BTC long (hourly, Hyperliquid) - 0.2% costs (both legs, in and out)",
+  "skip": "events where the coin has fewer than 5 daily candles after entry",
+  "test": "mean return by listing month (cluster), one-sided t-test, H0: mean <= 0, alpha 0.05; fewer than 12 months: not informative",
+  "descriptive": ["share of events in profit", "median event", "unhedged short", "the coin's own move and the funding part", "by year", "the 10 best and worst events"],
+  "run": "python -m bzd.v19 storico --confirm, once"
+}

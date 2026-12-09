@@ -1,0 +1,16 @@
+{
+  "version": "v21",
+  "frozen_on": "2026-12-09",
+  "question": "When a Hyperliquid stock perpetual moves over the weekend, does the stock continue or reverse on Monday after the open?",
+  "origin": "Research note docs/RICERCA_MERCATI_NUOVI.md (idea 3). Blockworks found the weekend perp price is closer to Monday's open than Friday's close in 78% of cases; the question here is what happens after the open. Before freezing no prices were looked at.",
+  "markets": "the US stocks and ETFs of v16 (config/setups_v16.json rule and exclusions; not the two indices)",
+  "weekend": "any gap of 3 or more calendar days between two US trading days (Friday to Monday, or around a holiday)",
+  "weekend_move": "w = perp price at 09:00 New York on the reopening day / perp price at 16:00 New York on the last day before - 1; perp prices are closes of Hyperliquid 1h candles ending at those times",
+  "monday": "m = the stock's raw close / raw open on the reopening day - 1 (Yahoo, not adjusted)",
+  "events": "market-weekends with |w| >= 2%",
+  "measure": "x = sign(w) * m for each event; per weekend the mean of x over its events",
+  "test": "two-sided t-test on the weekend means, H0: mean = 0, alpha 0.05 (positive = Monday continues the weekend move, negative = it reverses); fewer than 15 weekends: not informative",
+  "data": "Hyperliquid keeps the last 5,000 hourly candles, so about May 2026 to the last weekend before freezing (ending 2026-12-07)",
+  "descriptive": ["gap: open / last close - 1 against w, how much of the weekend move is already in the open", "events with |w| >= 5%", "share of weekends where Monday continues"],
+  "run": "python -m bzd.v21 storico --confirm, once"
+}
