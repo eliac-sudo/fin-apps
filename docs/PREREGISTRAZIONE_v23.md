@@ -19,3 +19,11 @@ Correzione di Holm sulle cinque, alpha 0,05.
 
 ## Cosa conta come risultato
 Se H1 e H2 reggono, lo short sulle monete nuove ha retto su tre exchange. Se H3, H4 o H5 reggono, quel filtro va in prova sui dati futuri insieme a v22.
+
+## Emendamento del 9 dicembre 2026: la prova sui dati futuri su Bybit
+Scritto dopo aver visto il risultato storico (H1 e H2 reggono, i filtri no), prima che esista qualsiasi quotazione del periodo di prova. Configurazione: `config/setups_v23_futuro.json`, SHA-256 `58e2610f4750c30a2c5e69e9318127715041e342fc695b901976f2cbfb299965`. Solo sulla carta.
+
+- **Cosa:** la regola di H1 sulle monete quotate su Bybit dal 10 dicembre 2026, comprese quelle poi tolte. Corre accanto a quella di Binance (v22), con gli stessi tempi.
+- **Test:** media per settimana di quotazione, t-test a una coda; sotto 15 settimane lo sguardo non è informativo.
+- **Due sguardi:** il 10 luglio 2027 sulle quotazioni fino al 31 maggio (p ≤ 0,005); se non basta, giudizio finale il 10 gennaio 2028 sulle quotazioni fino al 30 novembre 2027 (p ≤ 0,048).
+- **Prima del giudizio:** `python -m bzd.v23 stato` mostra solo quante monete nuove sono state quotate.

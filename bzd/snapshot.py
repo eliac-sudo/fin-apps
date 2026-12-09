@@ -491,6 +491,15 @@ def studies_part():
                              {"mean": r[k]["mean_event"], "mean_net": r[k]["mean_month"], "p": r[k]["p"], "clusters": r[k]["months"], "outcome": r[k]["outcome"]}), "id": f"{k} (v23)", "where": "Chi compra"} for k in ("H1", "H2")]
         rows += [{**study_row(k, {"reading": r[k]["name"], "rule": "un gruppo di monete nuove contro le altre", "trade": "short coperto", "horizon": "30 giorni"},
                               {"mean": r[k]["diff"], "mean_net": r[k]["diff"], "p": r[k]["p"], "clusters": r[k]["n_a"] + r[k]["n_b"], "outcome": r[k]["outcome"]}), "id": f"{k} (v23)", "where": "Chi compra"} for k in ("H3", "H4", "H5")]
+        F = {"outcome": "in raccolta dal 10 dicembre 2026, sguardi il 10 luglio 2027 e il 10 gennaio 2028"}
+        for look in ("final", "first"):
+            f = BASE / "config" / f"validation_v23_futuro_{look}.json"
+            if f.exists():
+                F = json.loads(f.read_text())
+                break
+        rows.append({**study_row("H", {"reading": "monete quotate su Bybit dal 10 dicembre 2026, dati futuri", "rule": "la stessa regola, solo sulla carta", "trade": "short coperto sulla carta", "horizon": "30 giorni"},
+                                 {"mean": F.get("mean_event"), "mean_net": F.get("mean_week"), "p": F.get("p"), "clusters": F.get("weeks"), "outcome": F["outcome"]}),
+                     "id": "H (v23, futuro)", "where": "Chi compra"})
         out.append({"id": "v23", "title": "Le monete appena quotate su Bybit", "date": "9 dicembre 2026",
                     "question": "Lo short sulle monete nuove regge su Bybit, anche su quelle che Binance non ha quotato? E scendono di più quelle salite di più all'inizio, con il funding alto o dei programmi Binance?",
                     "prereg": "docs/PREREGISTRAZIONE_v23.md", "report": "docs/V23_STORICO.md", "rows": rows})

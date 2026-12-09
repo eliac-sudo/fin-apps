@@ -22,3 +22,8 @@ def test_split_and_halves():
     a, b = v23.halves(d, "pump")
     s = v23.split(a, b)
     assert s["n_a"] == 2 and abs(s["diff"] - 0.3) < 1e-9 and s["p"] < 0.5 and not s["informative"]
+
+
+def test_forward_frozen_and_stato_before_start():
+    v23.check_frozen_fwd()
+    assert v23.stato(pd.Timestamp("2026-12-09", tz="UTC")) == {"inizio": "2026-12-10", "listings": 0}

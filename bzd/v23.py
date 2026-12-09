@@ -1,6 +1,8 @@
 """Pre-registration v23 (docs/PREREGISTRAZIONE_v23.md): the new-listing short on Bybit, and which new coins fall the most.
 
     python -m bzd.v23 storico --confirm     once
+    python -m bzd.v23 stato                 forward test on Bybit: number of new listings only
+    python -m bzd.v23 giudizio --confirm    forward test, at each look of config/setups_v23_futuro.json
 
 Rules in config/setups_v23.json, whose SHA-256 is written in the pre-registration. Bybit downloads cached in data/v23;
 the Binance part (H2's overlap, H5) reuses v22's cache in data/v22.
@@ -27,6 +29,7 @@ FIRST, LAST = pd.Timestamp("2021-01-01", tz="UTC"), pd.Timestamp("2026-10-31", t
 H5_FIRST = pd.Timestamp("2023-04-01", tz="UTC")
 BAD_TYPES = {"stock", "ETF", "commodity", "forex"}
 DAY_MS = 86_400_000
+CACHE = ""  # a fresh sub-folder at each forward look, so nothing old is reused
 
 
 def sha(p):
@@ -46,7 +49,7 @@ def data_dir():
 
 
 def fetch(url, cache):
-    p = data_dir() / cache
+    p = data_dir() / CACHE / cache
     if p.exists():
         return p.read_bytes()
     safe = urllib.parse.quote(url, safe=":/?&=%")
@@ -98,9 +101,9 @@ def first_days(sym, n=60):
     return pd.Series({pd.Timestamp(int(c[0]), unit="ms", tz="UTC"): float(c[1]) for c in x}, dtype=float).sort_index() if x else pd.Series(dtype=float, index=pd.DatetimeIndex([], tz="UTC"))
 
 
-def btc_opens():
-    out, s = {}, int(FIRST.timestamp() * 1000) - 5 * DAY_MS
-    end = int((LAST + pd.Timedelta(days=40)).timestamp() * 1000)
+def btc_opens(first=FIRST, last=LAST):
+    out, s = {}, int(first.timestamp() * 1000) - 5 * DAY_MS
+    end = int((last + pd.Timedelta(days=40)).timestamp() * 1000)
     while s < end:
         x = api("/v5/market/kline", f"k/BTCUSDT_{s}.json", category="linear", symbol="BTCUSDT", interval="D", start=s, limit=1000)
         if not x:
@@ -124,22 +127,22 @@ def funding(sym, start, end):
     return pd.Series({pd.Timestamp(t, unit="ms", tz="UTC"): f for t, f in rows.items()}, dtype=float).sort_index() if rows else pd.Series(dtype=float, index=pd.DatetimeIndex([], tz="UTC"))
 
 
-def btc_funding():
-    return funding("BTCUSDT", FIRST - pd.Timedelta(days=5), LAST + pd.Timedelta(days=40))
+def btc_funding(first=FIRST, last=LAST):
+    return funding("BTCUSDT", first - pd.Timedelta(days=5), last + pd.Timedelta(days=40))
 
 
-def bybit_events(log=print):
+def bybit_events(log=print, first=FIRST, last=LAST):
     syms = universe()
     log(f"{len(syms)} simboli Bybit", flush=True)
-    btc, f_btc = btc_opens(), btc_funding()
+    btc, f_btc = btc_opens(first, last), btc_funding(first, last)
     ev = []
     for k, s in enumerate(syms):
         o = first_days(s)
-        if o.empty or not (FIRST <= o.index[0] <= LAST):
+        if o.empty or not (first <= o.index[0] <= last):
             continue
         listed = o.index[0]
         f = funding(s, listed, listed + pd.Timedelta(days=2 + 31))
-        e = v22.event(s, o, btc, f, f_btc, FIRST, LAST)
+        e = v22.event(s, o, btc, f, f_btc, first, last)
         if e:
             entry = listed + pd.Timedelta(days=2)
             e["key"] = coin_key(s)
@@ -233,6 +236,63 @@ def storico(confirm=False, log=print):
     return res
 
 
+# ---- forward test on Bybit (amendment in docs/PREREGISTRAZIONE_v23.md)
+
+FWD_CONFIG = BASE / "config" / "setups_v23_futuro.json"
+FWD_START = pd.Timestamp("2026-12-10", tz="UTC")
+
+
+def fwd_results(look):
+    return BASE / "config" / f"validation_v23_futuro_{look}.json"
+
+
+def check_frozen_fwd():
+    if sha(FWD_CONFIG) not in DOC.read_text():
+        raise SystemExit("lo SHA della prova sui dati futuri non è nella pre-registrazione: niente test")
+
+
+def stato(now=None):
+    """Only how many coin perpetuals Bybit listed since the start; never prices."""
+    now = now or pd.Timestamp.now(tz="UTC")
+    if now < FWD_START:
+        return {"inizio": str(FWD_START.date()), "listings": 0}
+    n, cur = 0, ""
+    while True:
+        u = f"{API}/v5/market/instruments-info?category=linear&limit=1000" + (f"&cursor={cur}" if cur else "")
+        x = json.loads(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=60).read())["result"]
+        n += sum(1 for a in x["list"] if a.get("contractType") == "LinearPerpetual" and a.get("symbolType") not in BAD_TYPES
+                 and a["symbol"].endswith("USDT") and int(a.get("launchTime", 0)) >= FWD_START.timestamp() * 1000)
+        cur = x.get("nextPageCursor")
+        if not cur:
+            break
+    return {"inizio": str(FWD_START.date()), "listings": n, "sguardi": {k: v[0] for k, v in v22.LOOKS.items() if not fwd_results(k).exists()}}
+
+
+def giudizio(confirm=False, log=print):
+    global CACHE
+    check_frozen_fwd()
+    first_done = fwd_results("first").exists()
+    if fwd_results("final").exists() or (first_done and json.loads(fwd_results("first").read_text())["outcome"] == "supportata"):
+        raise SystemExit("la prova v23 è già stata giudicata")
+    look = "final" if first_done else "first"
+    on, until, alpha = v22.LOOKS[look]  # same looks as v22's forward test
+    if pd.Timestamp.now(tz="UTC") < pd.Timestamp(on, tz="UTC"):
+        raise SystemExit(f"lo sguardo «{look}» si fa dal {on}")
+    if not confirm:
+        raise SystemExit("aggiungi --confirm: ogni sguardo si fa una volta sola")
+    CACHE = f"futuro_{look}"
+    d, _ = bybit_events(log, FWD_START, pd.Timestamp(until, tz="UTC"))
+    w, t, p = v22.week_summary(d) if len(d) else (pd.Series(dtype=float), float("nan"), 1.0)
+    outcome = "non informativa" if len(w) < v22.MIN_WEEKS else ("supportata" if p <= alpha else ("non supportata" if look == "final" else "non ancora: si aspetta lo sguardo finale"))
+    res = {"config_sha256": sha(FWD_CONFIG), "run_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "look": look, "alpha": alpha,
+           "listings_until": until, "events": int(len(d)), "weeks": int(len(w)), "mean_week": float(w.mean()) if len(w) else None, "t": t, "p": p, "outcome": outcome}
+    if len(d):
+        res.update({"mean_event": float(d.total.mean()), "median_event": float(d.total.median()), "share_profit": float((d.total > 0).mean()),
+                    "liquidations": int((d.total <= -0.999).sum()), "mean_without_best10": float(d.nsmallest(max(len(d) - 10, 1), "total").total.mean())})
+    fwd_results(look).write_text(json.dumps(res, indent=1, ensure_ascii=False))
+    return res
+
+
 def pct(x, d=1):
     return "–" if x is None or x != x else f"{100 * x:+.{d}f}%".replace(".", ",").replace("-", "−")
 
@@ -267,6 +327,12 @@ def main(argv):
     if cmd == "storico":
         r = storico("--confirm" in argv)
         print(json.dumps({k: v for k, v in r.items() if k != "programme_matched"}, indent=1, ensure_ascii=False, default=str))
+        return 0
+    if cmd == "stato":
+        print(json.dumps(stato(), indent=1, ensure_ascii=False))
+        return 0
+    if cmd == "giudizio":
+        print(json.dumps(giudizio("--confirm" in argv), indent=1, ensure_ascii=False))
         return 0
     if cmd == "resoconto":
         REPORT.write_text(report(json.loads(RESULTS.read_text())))
