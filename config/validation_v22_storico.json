@@ -1,0 +1,220 @@
+{
+ "config_sha256": "f6bc8b0da8db8e55c4ba337606e2fe74f329925c610364e9b9427e489e00c043",
+ "run_at": "2026-12-09T19:54:31+00:00",
+ "symbols": 679,
+ "listings": 600,
+ "H1": {
+  "name": "Binance, quotazioni 2021-2026",
+  "events": 600,
+  "months": 67,
+  "mean_month": 0.11863978066042866,
+  "mean_event": 0.12528746841030544,
+  "median_event": 0.2102891672476525,
+  "share_profit": 0.7366666666666667,
+  "share_months_up": 0.7611940298507462,
+  "t": 5.1698306697869665,
+  "p": 1.1807664618384165e-06,
+  "informative": true,
+  "unhedged_mean": 0.09533542169877054,
+  "coin_move_median": -0.20785412257515246,
+  "funding_mean": -0.02156895171666667,
+  "liquidations": 11,
+  "loss_over_half": 0.09833333333333333,
+  "mean_without_best10": 0.11308564332806492,
+  "by_year": {
+   "2021": {
+    "events": 56,
+    "mean": 0.07579003825891262,
+    "share_profit": 0.7142857142857143
+   },
+   "2022": {
+    "events": 24,
+    "mean": 0.10990693362240526,
+    "share_profit": 0.7916666666666666
+   },
+   "2023": {
+    "events": 97,
+    "mean": 0.11442934618175839,
+    "share_profit": 0.7731958762886598
+   },
+   "2024": {
+    "events": 131,
+    "mean": 0.14079668162798664,
+    "share_profit": 0.7480916030534351
+   },
+   "2025": {
+    "events": 240,
+    "mean": 0.1500776779287401,
+    "share_profit": 0.7375
+   },
+   "2026": {
+    "events": 52,
+    "mean": 0.05245803694138414,
+    "share_profit": 0.6346153846153846
+   }
+  },
+  "outcome": "supportata"
+ },
+ "H2": {
+  "name": "Binance, quotazioni 2024-2026",
+  "events": 423,
+  "months": 34,
+  "mean_month": 0.11962805575089958,
+  "mean_event": 0.13520289814921008,
+  "median_event": 0.22282257025869953,
+  "share_profit": 0.7281323877068558,
+  "share_months_up": 0.7058823529411765,
+  "t": 3.76139148204339,
+  "p": 0.0003293708867228236,
+  "informative": true,
+  "unhedged_mean": 0.11082638662074586,
+  "coin_move_median": -0.2351242056614673,
+  "funding_mean": -0.028682365531914895,
+  "liquidations": 9,
+  "loss_over_half": 0.10638297872340426,
+  "mean_without_best10": 0.1180118025048206,
+  "by_year": {
+   "2024": {
+    "events": 131,
+    "mean": 0.14079668162798664,
+    "share_profit": 0.7480916030534351
+   },
+   "2025": {
+    "events": 240,
+    "mean": 0.1500776779287401,
+    "share_profit": 0.7375
+   },
+   "2026": {
+    "events": 52,
+    "mean": 0.05245803694138414,
+    "share_profit": 0.6346153846153846
+   }
+  },
+  "outcome": "supportata"
+ },
+ "best": [
+  {
+   "coin": "SWARMSUSDT",
+   "listed": "2025-01-07",
+   "total": 0.9241783639191264,
+   "coin_move": -0.8824847902657701
+  },
+  {
+   "coin": "ZEREBROUSDT",
+   "listed": "2025-01-02",
+   "total": 0.9196529380566825,
+   "coin_move": -0.8986857428048578
+  },
+  {
+   "coin": "BANUSDT",
+   "listed": "2024-11-18",
+   "total": 0.9076439912874522,
+   "coin_move": -0.7952941176470588
+  },
+  {
+   "coin": "ALCHUSDT",
+   "listed": "2025-01-07",
+   "total": 0.8794731965440731,
+   "coin_move": -0.8472385428907168
+  },
+  {
+   "coin": "MUBARAKUSDT",
+   "listed": "2025-03-17",
+   "total": 0.8603725023047443,
+   "coin_move": -0.8258839226150767
+  },
+  {
+   "coin": "AI16ZUSDT",
+   "listed": "2025-01-02",
+   "total": 0.8172948955941928,
+   "coin_move": -0.8025677603423681
+  },
+  {
+   "coin": "BIOUSDT",
+   "listed": "2025-01-03",
+   "total": 0.8001550806978214,
+   "coin_move": -0.7684270788607414
+  },
+  {
+   "coin": "AVAAIUSDT",
+   "listed": "2025-01-17",
+   "total": 0.7862874291822476,
+   "coin_move": -0.854784255599473
+  },
+  {
+   "coin": "BRUSDT",
+   "listed": "2025-03-21",
+   "total": 0.7842964609434565,
+   "coin_move": -0.7394829612220917
+  },
+  {
+   "coin": "SXTUSDT",
+   "listed": "2025-05-02",
+   "total": 0.7725966240951494,
+   "coin_move": -0.6745799736580038
+  }
+ ],
+ "worst": [
+  {
+   "coin": "AIAUSDT",
+   "listed": "2025-09-18",
+   "total": -1.0,
+   "coin_move": 1.6482354440056053
+  },
+  {
+   "coin": "AIOUSDT",
+   "listed": "2025-08-13",
+   "total": -1.0,
+   "coin_move": 1.1263131249208964
+  },
+  {
+   "coin": "BEATUSDT",
+   "listed": "2025-11-12",
+   "total": -1.0,
+   "coin_move": 4.070272154794849
+  },
+  {
+   "coin": "COAIUSDT",
+   "listed": "2025-09-25",
+   "total": -1.0,
+   "coin_move": 30.72282263191354
+  },
+  {
+   "coin": "FOLKSUSDT",
+   "listed": "2025-11-06",
+   "total": -1.0,
+   "coin_move": 1.7671553006161038
+  },
+  {
+   "coin": "GASUSDT",
+   "listed": "2023-10-25",
+   "total": -1.0,
+   "coin_move": 1.9366576819407006
+  },
+  {
+   "coin": "GMTUSDT",
+   "listed": "2022-03-15",
+   "total": -1.0,
+   "coin_move": 3.1440694762256536
+  },
+  {
+   "coin": "HUSDT",
+   "listed": "2025-06-25",
+   "total": -1.0,
+   "coin_move": 1.4631226053639845
+  },
+  {
+   "coin": "IPUSDT",
+   "listed": "2025-02-13",
+   "total": -1.0,
+   "coin_move": 1.8583036701912947
+  },
+  {
+   "coin": "MUSDT",
+   "listed": "2025-07-07",
+   "total": -1.0,
+   "coin_move": 1.2734026745913818
+  }
+ ],
+ "listings_2026_per_month": 5.2
+}

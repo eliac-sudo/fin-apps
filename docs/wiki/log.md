@@ -2,6 +2,7 @@
 
 Le modifiche al motore, dalla più recente. Il dettaglio è nella storia di git; com'è il programma adesso sta in `docs/STATO.md`.
 
+- **2026-12-09** · Test v22: la regola di v19 sui futures di Binance regge: 600 quotazioni dal 2021, +12,5% a operazione, in utile il 74%, t 5,17; nel 2026 più debole (+5,2%). In prova sui dati futuri dal 10 dicembre 2026, sguardi il 10 luglio 2027 e il 10 gennaio 2028 ([[v22]]).
 - **2026-12-09** · v19 in prova sui dati futuri, solo sulla carta: le monete quotate su Hyperliquid dal 10 dicembre 2026, un solo sguardo dal 10 giugno 2027 con almeno 12 mesi di quotazioni ([[v19]]).
 - **2026-12-09** · Test v19: short sulle monete appena quotate su Hyperliquid, coperto con BTC, per 30 giorni: +14,5% a operazione su 118 quotazioni, in utile il 73%, t 3,12: regge; rischio di coda (3 liquidazioni). Serve la prova sui dati futuri ([[v19]]).
 - **2026-12-09** · Test v20: prendere la differenza di funding tra Hyperliquid e Binance perde, −13% l'anno sotto i T-bill ([[v20]]). Test v21: il perpetuo di un'azione anticipa l'apertura del lunedì (correlazione 0,95) ma dopo l'apertura non resta niente ([[v21]]).
