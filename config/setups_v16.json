@@ -1,0 +1,26 @@
+{
+  "version": "v16",
+  "frozen_on": "2026-12-09",
+  "question": "Does collecting funding on Hyperliquid's stock and index perpetuals (market xyz), hedged with the real stock or ETF held at a broker, earn more than T-bills?",
+  "origin": "The Hyperliquid exploration of 9 December 2026 (docs/ESPLORAZIONE_HL.md) cited a 2026 report of about 12.6% a year of funding on perpetuals of traditional assets. Before freezing, only today's funding snapshot was looked at (most xyz stock markets at 5.5% a year, the market's fixed interest part); no history of funding, prices or returns was computed.",
+  "position": "short the xyz perpetual and long the same amount of the underlying (stock or ETF, dividends reinvested: Yahoo adjusted close), rebalanced to equal notional at each US close",
+  "capital": "notional * 1.25 (the underlying plus 25% margin on the perp)",
+  "daily_return": "for consecutive US trading days D0, D1: [ funding summed over hourly settlements in (close D0, close D1] (received when positive, paid when negative) + underlying adjusted return - perp return ] / 1.25 - 0.3% a year of notional / 1.25 for costs, pro rata by calendar days",
+  "perp_price": "close of the Hyperliquid 1h candle that ends at 16:00 New York time of the trading day",
+  "excess": "daily return minus the T-bill return for the same calendar days (DTB3 known the day before, / 365)",
+  "weeks": "excess returns summed by ISO week of D1; for the basket, the equal-weight mean of the markets active in that week",
+  "start": "each market from its 8th calendar day of funding history (launch days skipped)",
+  "end": "2026-12-04 (last full week before freezing)",
+  "markets": {
+    "index": {"SP500": "SPY", "XYZ100": "QQQ"},
+    "stocks_rule": "every other xyz market, delisted ones included, whose name is a Yahoo ticker with quoteType EQUITY or ETF listed on a US exchange, except the names in 'excluded'",
+    "excluded": ["GOLD", "SILVER", "CL", "BRENTOIL", "COPPER", "NATGAS", "URANIUM", "ALUMINIUM", "PLATINUM", "PALLADIUM", "CORN", "WHEAT", "TTF", "HO", "JPY", "EUR", "GBP", "KRW", "DXY", "VIX", "VOL", "KR200", "JP225", "NIFTY", "IBOV", "H100", "PURRDAT", "ANT", "SPCX", "OURA", "MINIMAX", "ZHIPU", "UNITREE", "SHEIN", "SKHX", "SKHY", "SMSN", "SOFTBANK", "HYUNDAI", "KIOXIA", "IBIDEN", "GIGADEV", "CXMT", "YMTC", "CAMBRICON", "INNOLIGHT", "AMEC", "CATL", "RELIANCE", "JIO", "TENCENT", "ADVANTEST"],
+    "excluded_why": "commodities, currencies and foreign indices have no US stock to hold; private companies and Asian listings either have no price or close at another hour; GOLD, CL and HO collide with US tickers of other companies",
+    "mapping_guard": "a market is dropped as wrongly mapped if the median absolute daily difference between underlying and perp returns exceeds 2%"
+  },
+  "H1": {"name": "Indice S&P 500: short xyz:SP500, long SPY", "test": "one-sided t-test on the weekly excess, H0: mean <= 0"},
+  "H2": {"name": "Paniere di tutte le azioni ed ETF USA", "test": "one-sided t-test on the weekly excess of the equal-weight basket, H0: mean <= 0"},
+  "correction": "Holm over H1 and H2, alpha 0.05; fewer than 20 weeks: not informative",
+  "descriptive": ["yearly rate of funding, of the basis term and of the total, per market", "share of weeks above T-bills, worst week", "XYZ100 with QQQ", "median absolute daily tracking difference per market", "markets dropped by the guard"],
+  "run": "python -m bzd.v16 storico --confirm, once"
+}
