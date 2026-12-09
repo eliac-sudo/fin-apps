@@ -492,6 +492,15 @@ def studies_part():
         rows = [{**study_row(k, {"reading": f"{r[k]['name']}, {name}", "rule": rule[k], "trade": "short coperto", "horizon": "30 giorni"},
                              {"mean": r[ex][k]["mean_month"], "mean_net": r[ex][k]["mean_month"], "p": r[ex][k]["p"], "clusters": r[ex][k]["months"], "outcome": r[k]["outcome"]}),
                  "id": f"{k} {name} (v24)", "where": "Chi compra"} for k in ("H1", "H2", "H3", "H4") for ex, name in (("bybit", "Bybit"), ("binance", "Binance"))]
+        F = {"outcome": "in raccolta dal 10 dicembre 2026, sguardi il 10 luglio 2027 e il 10 gennaio 2028"}
+        for look in ("final", "first"):
+            f = BASE / "config" / f"validation_v24_futuro_{look}.json"
+            if f.exists():
+                F = json.loads(f.read_text())
+                break
+        rows.append({**study_row("H", {"reading": "stop a +50% sulle monete quotate su Binance e Bybit dal 10 dicembre 2026, dati futuri", "rule": "short con stop a +50% e liquidazione vera, solo sulla carta", "trade": "short coperto sulla carta", "horizon": "30 giorni"},
+                                 {"mean": F.get("mean_event"), "mean_net": F.get("mean_week"), "p": F.get("p"), "clusters": F.get("weeks"), "outcome": F["outcome"]}),
+                     "id": "H (v24, futuro)", "where": "Chi compra"})
         out.append({"id": "v24", "title": "Le code dello short sulle monete nuove", "date": "9 dicembre 2026",
                     "question": "Seguendo i prezzi giorno per giorno, uno short a leva 1 sulle monete nuove guadagna ancora quando le salite forti lo liquidano? E uno stop o un ingresso più tardi lo migliorano? Regge solo se regge su Bybit e su Binance.",
                     "prereg": "docs/PREREGISTRAZIONE_v24.md", "report": "docs/V24_STORICO.md", "rows": rows})

@@ -70,3 +70,19 @@ def test_refuses_without_frozen_sha(tmp_path, monkeypatch):
     monkeypatch.setattr(v24, "DOC", doc)
     with pytest.raises(SystemExit):
         v24.check_frozen()
+
+
+def test_forward_refuses_before_first_look(monkeypatch, tmp_path):
+    monkeypatch.setattr(v24, "fwd_results", lambda look: tmp_path / f"{look}.json")
+    with pytest.raises(SystemExit, match="2027-07-10"):
+        v24.giudizio(confirm=True)
+
+
+def test_forward_config_frozen():
+    v24.check_frozen_fwd()
+
+
+def test_fwd_week_clusters_by_iso_week():
+    d = pd.DataFrame({"listed": ["2026-12-14", "2026-12-15", "2026-12-21"], "s50": [0.1, 0.3, -0.1]})
+    w, t, p = v24.fwd_week(d)
+    assert list(w.round(3)) == [0.2, -0.1]

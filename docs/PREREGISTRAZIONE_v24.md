@@ -20,3 +20,11 @@ Ogni ipotesi è provata su Bybit e su Binance separatamente, con Holm su H1–H4
 
 ## Cosa conta come risultato
 Se H1 non regge, le prove sui dati futuri (v19, v22, v23) misurano una regola che a leva 1 non si potrebbe fare così: andranno lette con le liquidazioni vere. Se uno stop o l'ingresso ritardato reggono su tutti e due gli exchange, la variante va in prova sui dati futuri accanto a v22 e v23.
+
+## Emendamento del 9 dicembre 2026: lo stop a +50% sui dati futuri
+Scritto dopo aver visto il risultato storico (nessuna ipotesi regge su tutti e due gli exchange; lo stop a +50% regge su Binance e va vicino su Bybit), prima che esista qualsiasi quotazione del periodo di prova. Configurazione: `config/setups_v24_futuro.json`, SHA-256 `75165250709a47dced884204c23b10339f129d83ea89244c666197448c59282c`. Solo sulla carta.
+
+- **Cosa:** lo short con stop a +50% e liquidazione vera, sulle monete quotate su Binance e su Bybit dal 10 dicembre 2026, comprese quelle poi tolte.
+- **Test:** media per settimana di quotazione, i due exchange insieme; t-test a una coda; sotto 15 settimane lo sguardo non è informativo.
+- **Due sguardi, gli stessi di v22 e v23:** il 10 luglio 2027 sulle quotazioni fino al 31 maggio (p ≤ 0,005); se non basta, giudizio finale il 10 gennaio 2028 sulle quotazioni fino al 30 novembre 2027 (p ≤ 0,048).
+- **Prima del giudizio:** nessun prezzo; i conteggi delle quotazioni sono quelli di `python -m bzd.v22 stato` e `python -m bzd.v23 stato`.

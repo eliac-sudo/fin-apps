@@ -2,6 +2,7 @@
 so a 1x short is liquidated when the coin rises enough; and whether a stop or a later entry makes it better.
 
     python -m bzd.v24 storico --confirm     once
+    python -m bzd.v24 giudizio --confirm    forward test of the stop at +50%, at each look of config/setups_v24_futuro.json
 
 Rules in config/setups_v24.json, whose SHA-256 is written in the pre-registration. Same events and caches as v22
 (Binance, data/v22) and v23 (Bybit, data/v23).
@@ -82,11 +83,11 @@ def exit_only(c, btc, fc, fb, entry):
     return max(max(-r, -1.0) + (btc[exit_t] / btc[entry] - 1) + window_sum(fc, entry, exit_t) - window_sum(fb, entry, exit_t) - COST, -1.0)
 
 
-def one_event(sym, c, btc, fc, fb):
+def one_event(sym, c, btc, fc, fb, first=FIRST, last=LAST):
     if c.empty:
         return None
     listed = c.index[0]
-    if not (FIRST <= listed <= LAST):
+    if not (first <= listed <= last):
         return None
     base_entry = listed + 2 * DAY
     if sim(c, btc, fc, fb, base_entry) is None:
@@ -109,14 +110,14 @@ def bybit_candles(sym):
                         index=pd.DatetimeIndex([pd.Timestamp(int(k[0]), unit="ms", tz="UTC") for k in x])).sort_index()
 
 
-def bybit(log=print):
+def bybit(log=print, first=FIRST, last=LAST):
     syms = v23.universe()
-    btc, fb = v23.btc_opens(), v23.btc_funding()
+    btc, fb = v23.btc_opens(first, last), v23.btc_funding(first, last)
     out = []
     for k, s in enumerate(syms):
         c = bybit_candles(s)
-        if not c.empty and FIRST <= c.index[0] <= LAST:
-            e = one_event(s, c, btc, v23.funding(s, c.index[0], c.index[0] + pd.Timedelta(days=37)), fb)
+        if not c.empty and first <= c.index[0] <= last:
+            e = one_event(s, c, btc, v23.funding(s, c.index[0], c.index[0] + pd.Timedelta(days=37)), fb, first, last)
             if e:
                 out.append(e)
         if k % 100 == 0:
@@ -133,17 +134,18 @@ def binance_candles(sym, months):
     return d[~d.index.duplicated()].sort_index()
 
 
-def binance(log=print):
+def binance(log=print, first=FIRST, last=LAST):
     syms = v22.universe()
-    btc = v22.opens("BTCUSDT", [m for m in v22.months_of("BTCUSDT", "klines") if m >= "2020-12"])
-    fb = v22.funding("BTCUSDT", [m for m in v22.months_of("BTCUSDT", "fundingRate") if m >= "2020-12"])
+    m0 = str(pd.Period(first.strftime("%Y-%m"), "M") - 1)
+    btc = v22.opens("BTCUSDT", [m for m in v22.months_of("BTCUSDT", "klines") if m >= m0])
+    fb = v22.funding("BTCUSDT", [m for m in v22.months_of("BTCUSDT", "fundingRate") if m >= m0])
     out = []
     for k, s in enumerate(syms):
         km = v22.months_of(s, "klines")
-        if km and "2021-01" <= km[0] <= "2026-10":
+        if km and first.strftime("%Y-%m") <= km[0] <= last.strftime("%Y-%m"):
             c = binance_candles(s, [m for m in v22.next_months(km[0]) if m in km])
             fm = set(v22.months_of(s, "fundingRate"))
-            e = one_event(s, c, btc, v22.funding(s, [m for m in v22.next_months(km[0]) if m in fm]), fb)
+            e = one_event(s, c, btc, v22.funding(s, [m for m in v22.next_months(km[0]) if m in fm]), fb, first, last)
             if e:
                 out.append(e)
         if k % 100 == 0:
@@ -198,6 +200,71 @@ def storico(confirm=False, log=print):
     return res
 
 
+# ---- forward test of the stop at +50% (amendment in docs/PREREGISTRAZIONE_v24.md)
+
+FWD_CONFIG = BASE / "config" / "setups_v24_futuro.json"
+FWD_START = v22.FWD_START
+
+
+def fwd_results(look):
+    return BASE / "config" / f"validation_v24_futuro_{look}.json"
+
+
+def check_frozen_fwd():
+    if sha(FWD_CONFIG) not in DOC.read_text():
+        raise SystemExit("lo SHA della prova sui dati futuri non è nella pre-registrazione: niente test")
+
+
+def fresh_binance_lists():
+    """v22's symbol lists must be read fresh at each look."""
+    for f in v22.data_dir().glob("list*"):
+        if f.is_dir():
+            for g in f.glob("*"):
+                g.unlink()
+        else:
+            f.unlink()
+    (v22.data_dir() / "exchangeInfo.json").unlink(missing_ok=True)
+
+
+def fwd_week(d):
+    w = d.groupby(pd.to_datetime(d.listed).dt.strftime("%G-W%V")).s50.mean().dropna()
+    t, p = one_sided(w) if len(w) > 2 else (float("nan"), 1.0)
+    return w, t, p
+
+
+def fwd_describe(d):
+    s = d[d.s50.notna()]
+    return {"events": int(len(s)), "mean_s50": float(s.s50.mean()), "share_profit": float((s.s50 > 0).mean()), "stops": int((s.s50_end == "stop").sum()),
+            "liquidations": int((s.s50_end == "liquidata").sum()), "s50_minus_base": float((s.s50 - s.base).mean()), "exit_only": float(s.exit_only.mean())} if len(s) else {"events": 0}
+
+
+def giudizio(confirm=False, log=print):
+    check_frozen_fwd()
+    first_done = fwd_results("first").exists()
+    if fwd_results("final").exists() or (first_done and json.loads(fwd_results("first").read_text())["outcome"] == "supportata"):
+        raise SystemExit("la prova v24 è già stata giudicata")
+    look = "final" if first_done else "first"
+    on, until, alpha = v22.LOOKS[look]
+    if pd.Timestamp.now(tz="UTC") < pd.Timestamp(on, tz="UTC"):
+        raise SystemExit(f"lo sguardo «{look}» si fa dal {on}")
+    if not confirm:
+        raise SystemExit("aggiungi --confirm: ogni sguardo si fa una volta sola")
+    last = pd.Timestamp(until, tz="UTC")
+    v23.CACHE = f"futuro_v24_{look}"
+    fresh_binance_lists()
+    parts = [x.assign(exchange=ex) for ex, x in (("bybit", bybit(log, FWD_START, last)), ("binance", binance(log, FWD_START, last))) if len(x)]
+    d = pd.concat(parts, ignore_index=True) if parts else pd.DataFrame(columns=["listed", "s50", "base", "exit_only", "s50_end", "exchange"])
+    w, t, p = fwd_week(d) if len(d) else (pd.Series(dtype=float), float("nan"), 1.0)
+    outcome = "non informativa" if len(w) < v22.MIN_WEEKS else ("supportata" if p <= alpha else ("non supportata" if look == "final" else "non ancora: si aspetta lo sguardo finale"))
+    res = {"config_sha256": sha(FWD_CONFIG), "run_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "look": look, "alpha": alpha,
+           "listings_until": until, "events": int(d.s50.notna().sum()) if len(d) else 0, "weeks": int(len(w)), "mean_week": float(w.mean()) if len(w) else None,
+           "t": t, "p": p, "outcome": outcome, **({ex: fwd_describe(d[d.exchange == ex]) for ex in ("bybit", "binance")} if len(d) else {})}
+    if len(d):
+        res["mean_event"] = float(d.s50.mean())
+    fwd_results(look).write_text(json.dumps(res, indent=1, ensure_ascii=False))
+    return res
+
+
 def pct(x, d=1):
     return "–" if x is None or x != x else f"{100 * x:+.{d}f}%".replace(".", ",").replace("-", "−")
 
@@ -244,6 +311,9 @@ def main(argv):
     if cmd == "storico":
         r = storico("--confirm" in argv)
         print(json.dumps({k: r[k] for k in ("H1", "H2", "H3", "H4")}, indent=1, ensure_ascii=False))
+        return 0
+    if cmd == "giudizio":
+        print(json.dumps(giudizio("--confirm" in argv), indent=1, ensure_ascii=False))
         return 0
     if cmd == "resoconto":
         REPORT.write_text(report(json.loads(RESULTS.read_text())))
