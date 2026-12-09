@@ -484,6 +484,16 @@ def studies_part():
         out.append({"id": "v12", "title": "Dopo un crollo cripto oltre 3σ", "date": "9 dicembre 2026",
                     "question": "Dopo un giorno in cui una cripto scende più di 3 volte la sua volatilità normale, il prezzo continua a scendere nei 5 giorni dopo? Nata su BTC, provata su ETH e SOL.",
                     "prereg": "docs/PREREGISTRAZIONE_v12.md", "report": "docs/V12_STORICO.md", "rows": rows})
+    v23 = BASE / "config" / "validation_v23_storico.json"
+    if v23.exists():
+        r = json.loads(v23.read_text())
+        rows = [{**study_row(k, {"reading": r[k]["name"], "rule": "short sulla moneta nuova e long su BTC, 30 giorni", "trade": "short coperto", "horizon": "30 giorni"},
+                             {"mean": r[k]["mean_event"], "mean_net": r[k]["mean_month"], "p": r[k]["p"], "clusters": r[k]["months"], "outcome": r[k]["outcome"]}), "id": f"{k} (v23)", "where": "Chi compra"} for k in ("H1", "H2")]
+        rows += [{**study_row(k, {"reading": r[k]["name"], "rule": "un gruppo di monete nuove contro le altre", "trade": "short coperto", "horizon": "30 giorni"},
+                              {"mean": r[k]["diff"], "mean_net": r[k]["diff"], "p": r[k]["p"], "clusters": r[k]["n_a"] + r[k]["n_b"], "outcome": r[k]["outcome"]}), "id": f"{k} (v23)", "where": "Chi compra"} for k in ("H3", "H4", "H5")]
+        out.append({"id": "v23", "title": "Le monete appena quotate su Bybit", "date": "9 dicembre 2026",
+                    "question": "Lo short sulle monete nuove regge su Bybit, anche su quelle che Binance non ha quotato? E scendono di più quelle salite di più all'inizio, con il funding alto o dei programmi Binance?",
+                    "prereg": "docs/PREREGISTRAZIONE_v23.md", "report": "docs/V23_STORICO.md", "rows": rows})
     v22 = BASE / "config" / "validation_v22_storico.json"
     if v22.exists():
         r = json.loads(v22.read_text())

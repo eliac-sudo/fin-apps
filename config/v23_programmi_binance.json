@@ -1,0 +1,560 @@
+{
+ "source": "Binance announcements, catalog 48 'New Cryptocurrency Listing', titles mentioning Launchpool, Launchpad, HODLer Airdrops or Megadrop; first mention per ticker; fetched 2026-12-09 (the API returns announcements from 2023-03-29)",
+ "tokens": [
+  {
+   "ticker": "RDNT",
+   "date": "2023-03-30",
+   "title": "Introducing Radiant Capital (RDNT) on Binance Launchpool! Farm RDNT by Staking BNB and TUSD"
+  },
+  {
+   "ticker": "EDU",
+   "date": "2023-04-21",
+   "title": "Introducing the Open Campus (EDU) Token Sale on Binance Launchpad!"
+  },
+  {
+   "ticker": "SUI",
+   "date": "2023-04-30",
+   "title": "Introducing Sui (SUI) on Binance Launchpool! Farm SUI by Staking BNB and TUSD"
+  },
+  {
+   "ticker": "MAV",
+   "date": "2023-06-13",
+   "title": "Introducing Maverick Protocol (MAV) on Binance Launchpool! Farm MAV by Staking BNB and TUSD"
+  },
+  {
+   "ticker": "PENDLE",
+   "date": "2023-07-03",
+   "title": "Introducing Pendle (PENDLE) on Binance Launchpool! Farm PENDLE by Staking BNB and TUSD"
+  },
+  {
+   "ticker": "ARKM",
+   "date": "2023-07-10",
+   "title": "Introducing the Arkham (ARKM) Token Sale on Binance Launchpad!"
+  },
+  {
+   "ticker": "SEI",
+   "date": "2023-08-01",
+   "title": "Introducing Sei (SEI) on Binance Launchpool! Farm SEI by Staking BNB, TUSD and FDUSD"
+  },
+  {
+   "ticker": "CYBER",
+   "date": "2023-08-01",
+   "title": "Introducing CyberConnect (CYBER) on Binance Launchpool! Farm CYBER by Staking BNB, TUSD and FDUSD"
+  },
+  {
+   "ticker": "NTRN",
+   "date": "2023-10-10",
+   "title": "Introducing Neutron (NTRN) on Binance Launchpool! Farm NTRN by Staking BNB, TUSD and FDUSD"
+  },
+  {
+   "ticker": "MEME",
+   "date": "2023-10-27",
+   "title": "Introducing Memecoin (MEME) on Binance Launchpool! Farm MEME by Staking BNB, TUSD and FDUSD"
+  },
+  {
+   "ticker": "ACE",
+   "date": "2023-12-11",
+   "title": "Introducing Fusionist (ACE) on Binance Launchpool! Farm ACE by Staking BNB and FDUSD"
+  },
+  {
+   "ticker": "NFP",
+   "date": "2023-12-19",
+   "title": "Introducing NFPrompt (NFP) on Binance Launchpool Fair Mode! Farm NFP by Staking BNB, FDUSD and TUSD"
+  },
+  {
+   "ticker": "AI",
+   "date": "2023-12-26",
+   "title": "Introducing Sleepless AI (AI) on Binance Launchpool! Farm AI by Staking BNB, FDUSD and TUSD"
+  },
+  {
+   "ticker": "XAI",
+   "date": "2024-01-03",
+   "title": "Introducing Xai (XAI) on Binance Launchpool! Farm XAI by Staking BNB, FDUSD and TUSD"
+  },
+  {
+   "ticker": "MANTA",
+   "date": "2024-01-15",
+   "title": "Introducing Manta (MANTA) on Binance Launchpool! Farm MANTA by Staking BNB and FDUSD"
+  },
+  {
+   "ticker": "ALT",
+   "date": "2024-01-17",
+   "title": "Introducing AltLayer (ALT) on Binance Launchpool! Farm ALT by Staking BNB and FDUSD"
+  },
+  {
+   "ticker": "PIXEL",
+   "date": "2024-02-08",
+   "title": "Introducing Pixels (PIXEL) on Binance Launchpool! Farm PIXEL by Staking BNB and FDUSD"
+  },
+  {
+   "ticker": "PORTAL",
+   "date": "2024-02-21",
+   "title": "Introducing Portal (PORTAL) on Binance Launchpool! Farm PORTAL by Staking BNB and FDUSD"
+  },
+  {
+   "ticker": "AEVO",
+   "date": "2024-03-06",
+   "title": "Introducing AEVO (AEVO) on Binance Launchpool! Farm AEVO by Staking BNB and FDUSD"
+  },
+  {
+   "ticker": "ETHFI",
+   "date": "2024-03-12",
+   "title": "Introducing ether.fi (ETHFI) on Binance Launchpool! Farm ETHFI by Staking BNB and FDUSD"
+  },
+  {
+   "ticker": "ENA",
+   "date": "2024-03-29",
+   "title": "Introducing Ethena (ENA) on Binance Launchpool! Farm ENA by Staking BNB and FDUSD"
+  },
+  {
+   "ticker": "SAGA",
+   "date": "2024-04-04",
+   "title": "Introducing Saga (SAGA) on Binance Launchpool! Farm SAGA by Staking BNB and FDUSD"
+  },
+  {
+   "ticker": "OMNI",
+   "date": "2024-04-12",
+   "title": "Introducing Omni Network (OMNI) on Binance Launchpool! Farm OMNI by Staking BNB and FDUSD"
+  },
+  {
+   "ticker": "REZ",
+   "date": "2024-04-23",
+   "title": "Introducing Renzo (REZ) on Binance Launchpool! Farm REZ by Staking BNB and FDUSD"
+  },
+  {
+   "ticker": "BB",
+   "date": "2024-04-25",
+   "title": "BounceBit (BB) Megadrop Is Now Open: Subscribe to BNB Locked Products or Complete Web3 Quests to Participate!"
+  },
+  {
+   "ticker": "NOT",
+   "date": "2024-05-09",
+   "title": "Introducing Notcoin (NOT) on Binance Launchpool! Farm NOT by Staking BNB and FDUSD"
+  },
+  {
+   "ticker": "LISTA",
+   "date": "2024-05-23",
+   "title": "Introducing Lista (LISTA) on Binance Megadrop! Lock Your BNB and Complete Web3 Quests for Airdrop"
+  },
+  {
+   "ticker": "IO",
+   "date": "2024-06-06",
+   "title": "Introducing IO.NET (IO) on Binance Launchpool! Farm IO by Staking BNB and FDUSD"
+  },
+  {
+   "ticker": "BANANA",
+   "date": "2024-07-18",
+   "title": "Introducing Banana Gun (BANANA) on Binance HODLer Airdrops! Subscribe your BNB to Simple Earn"
+  },
+  {
+   "ticker": "TON",
+   "date": "2024-08-13",
+   "title": "Introducing Toncoin (TON) on Binance Launchpool and Super Earn! Farm TON by Staking BNB, FDUSD, and TON"
+  },
+  {
+   "ticker": "DOGS",
+   "date": "2024-08-20",
+   "title": "Introducing Dogs (DOGS) on Binance Launchpool! Farm DOGS by Staking BNB and FDUSD"
+  },
+  {
+   "ticker": "HMSTR",
+   "date": "2024-09-12",
+   "title": "Introducing Hamster Kombat (HMSTR) on Binance Launchpool and Super Earn!"
+  },
+  {
+   "ticker": "CATI",
+   "date": "2024-09-13",
+   "title": "Introducing Catizen (CATI) on Binance Launchpool! Farm CATI by Locking BNB and FDUSD"
+  },
+  {
+   "ticker": "SCR",
+   "date": "2024-10-08",
+   "title": "Introducing Scroll (SCR) on Binance Launchpool and Pre-Market!"
+  },
+  {
+   "ticker": "USUAL",
+   "date": "2024-11-14",
+   "title": "Introducing Usual (USUAL) on Binance Launchpool and Pre-Market!"
+  },
+  {
+   "ticker": "THE",
+   "date": "2024-11-26",
+   "title": "Introducing Thena (THE) on Binance HODLer Airdrops! Subscribe your BNB to Simple Earn"
+  },
+  {
+   "ticker": "MOVE",
+   "date": "2024-12-09",
+   "title": "Introducing Movement (MOVE) on Binance HODLer Airdrops! Subscribe your BNB to Simple Earn"
+  },
+  {
+   "ticker": "VANA",
+   "date": "2024-12-13",
+   "title": "Introducing Vana (VANA) on Binance Launchpool! Farm VANA by Locking BNB and FDUSD"
+  },
+  {
+   "ticker": "1000CAT",
+   "date": "2024-12-16",
+   "title": "Introducing Simon's Cat (1000CAT) and Pudgy Penguins (PENGU) on Binance HODLer Airdrops!"
+  },
+  {
+   "ticker": "PENGU",
+   "date": "2024-12-16",
+   "title": "Introducing Simon's Cat (1000CAT) and Pudgy Penguins (PENGU) on Binance HODLer Airdrops!"
+  },
+  {
+   "ticker": "BIO",
+   "date": "2024-12-23",
+   "title": "Introducing BIO Protocol (BIO) on Binance Launchpool! Farm BIO by Locking BNB and FDUSD"
+  },
+  {
+   "ticker": "SOLV",
+   "date": "2024-12-30",
+   "title": "Introducing Solv Protocol (SOLV) on Binance Megadrop! Lock Your BNB and Complete Web3 Quests for Airdrop"
+  },
+  {
+   "ticker": "ANIME",
+   "date": "2025-01-22",
+   "title": "Introducing Animecoin (ANIME) on Binance HODLer Airdrops! Earn ANIME With Retroactive BNB Simple Earn Subscriptions"
+  },
+  {
+   "ticker": "BERA",
+   "date": "2025-02-05",
+   "title": "Introducing Berachain (BERA) on Binance HODLer Airdrops! Earn BERA With Retroactive BNB Simple Earn Subscriptions"
+  },
+  {
+   "ticker": "LAYER",
+   "date": "2025-02-11",
+   "title": "Introducing Solayer (LAYER) on Binance HODLer Airdrops! Subscribe your BNB to Simple Earn"
+  },
+  {
+   "ticker": "KAITO",
+   "date": "2025-02-19",
+   "title": "Introducing KAITO (KAITO) on Binance HODLer Airdrops! Earn KAITO With Retroactive BNB Simple Earn Subscriptions"
+  },
+  {
+   "ticker": "RED",
+   "date": "2025-02-25",
+   "title": "Introducing RedStone (RED) on Binance Launchpool and Price Cap Mechanism for Binance Pre-Market"
+  },
+  {
+   "ticker": "SHELL",
+   "date": "2025-02-27",
+   "title": "Introducing MyShell (SHELL) on Binance HODLer Airdrops! Earn SHELL With Retroactive BNB Simple Earn Subscriptions"
+  },
+  {
+   "ticker": "GPS",
+   "date": "2025-03-04",
+   "title": "Introducing GoPlus Security (GPS) on Binance HODLer Airdrops! Earn GPS With Retroactive BNB Simple Earn Subscriptions"
+  },
+  {
+   "ticker": "BMT",
+   "date": "2025-03-18",
+   "title": "Introducing Bubblemaps (BMT) on Binance HODLer Airdrops! Earn BMT With Retroactive BNB Simple Earn Subscriptions"
+  },
+  {
+   "ticker": "NIL",
+   "date": "2025-03-20",
+   "title": "Introducing Nillion (NIL) on Binance Launchpool! Farm NIL by Locking BNB, FDUSD, and USDC"
+  },
+  {
+   "ticker": "PARTI",
+   "date": "2025-03-24",
+   "title": "Introducing  Particle Network (PARTI) on Binance HODLer Airdrops! Earn PARTI With Retroactive BNB Simple Earn Subscriptions"
+  },
+  {
+   "ticker": "GUN",
+   "date": "2025-03-27",
+   "title": "Introducing GUNZ (GUN) on Binance Launchpool! Farm GUN by Locking BNB, FDUSD and USDC"
+  },
+  {
+   "ticker": "KERNEL",
+   "date": "2025-04-01",
+   "title": "Introducing KernelDAO (KERNEL) on Binance Megadrop! Lock Your BNB and Complete Web3 Quests for Airdrop"
+  },
+  {
+   "ticker": "BABY",
+   "date": "2025-04-09",
+   "title": "Introducing Babylon (BABY) on Binance HODLer Airdrops! Earn BABY With Retroactive BNB Simple Earn Subscriptions"
+  },
+  {
+   "ticker": "WCT",
+   "date": "2025-04-10",
+   "title": "Introducing WalletConnect (WCT) on Binance Launchpool! Farm WCT by Locking BNB, FDUSD and USDC"
+  },
+  {
+   "ticker": "INIT",
+   "date": "2025-04-17",
+   "title": "Introducing Initia (INIT) on Binance Launchpool! Farm INIT by Locking BNB, FDUSD and USDC"
+  },
+  {
+   "ticker": "HYPER",
+   "date": "2025-04-21",
+   "title": "Introducing Hyperlane (HYPER) on Binance HODLer Airdrops! Earn HYPER With Retroactive BNB Simple Earn Subscriptions"
+  },
+  {
+   "ticker": "SIGN",
+   "date": "2025-04-25",
+   "title": "Introducing Sign (SIGN) on Binance HODLer Airdrops! Earn SIGN With Retroactive BNB Simple Earn Subscriptions"
+  },
+  {
+   "ticker": "STO",
+   "date": "2025-05-02",
+   "title": "Introducing StakeStone (STO) on Binance HODLer Airdrops! Earn STO With Retroactive BNB Simple Earn Subscriptions"
+  },
+  {
+   "ticker": "SXT",
+   "date": "2025-05-05",
+   "title": "Introducing Space and Time (SXT) on Binance Launchpool! Farm SXT by Locking BNB, FDUSD and USDC"
+  },
+  {
+   "ticker": "NXPC",
+   "date": "2025-05-15",
+   "title": "Introducing Nexpace (NXPC) on Binance HODLer Airdrops! Earn NXPC With Retroactive BNB Simple Earn Subscriptions"
+  },
+  {
+   "ticker": "HAEDAL",
+   "date": "2025-05-21",
+   "title": "Introducing Haedal Protocol (HAEDAL) on Binance HODLer Airdrops! Earn HAEDAL With Retroactive BNB Simple Earn Subscriptions"
+  },
+  {
+   "ticker": "HUMA",
+   "date": "2025-05-22",
+   "title": "Introducing Huma Finance (HUMA) on Binance Launchpool! Farm HUMA by Locking BNB, FDUSD, and USDC"
+  },
+  {
+   "ticker": "SOPH",
+   "date": "2025-05-28",
+   "title": "Introducing Sophon (SOPH) on Binance HODLer Airdrops! Earn SOPH With Retroactive BNB Simple Earn Subscriptions"
+  },
+  {
+   "ticker": "RESOLV",
+   "date": "2025-06-11",
+   "title": "Introducing Resolv (RESOLV) on Binance HODLer Airdrops! Earn RESOLV With Retroactive BNB Simple Earn Subscriptions"
+  },
+  {
+   "ticker": "HOME",
+   "date": "2025-06-12",
+   "title": "Introducing Defi App (HOME) on Binance HODLer Airdrops! Earn HOME With Retroactive BNB Simple Earn Subscriptions"
+  },
+  {
+   "ticker": "SPK",
+   "date": "2025-06-16",
+   "title": "Introducing Spark (SPK) on Binance HODLer Airdrops! Earn SPK With Retroactive BNB Simple Earn Subscriptions"
+  },
+  {
+   "ticker": "NEWT",
+   "date": "2025-06-23",
+   "title": "Introducing Newton Protocol (NEWT) on Binance HODLer Airdrops! Earn NEWT With Retroactive BNB Simple Earn Subscriptions"
+  },
+  {
+   "ticker": "SAHARA",
+   "date": "2025-06-24",
+   "title": "Introducing Sahara AI (SAHARA) on Binance HODLer Airdrops! Earn SAHARA With Retroactive BNB Simple Earn Subscriptions"
+  },
+  {
+   "ticker": "LA",
+   "date": "2025-07-09",
+   "title": "Introducing Lagrange (LA) on Binance HODLer Airdrops! Earn LA With Retroactive BNB Simple Earn Subscriptions"
+  },
+  {
+   "ticker": "ERA",
+   "date": "2025-07-16",
+   "title": "Introducing Caldera (ERA) on Binance HODLer Airdrops! Earn ERA With Retroactive BNB Simple Earn Subscriptions"
+  },
+  {
+   "ticker": "TREE",
+   "date": "2025-07-28",
+   "title": "Introducing Treehouse (TREE) on Binance HODLer Airdrops! Earn TREE With Retroactive BNB Simple Earn Subscriptions"
+  },
+  {
+   "ticker": "TOWNS",
+   "date": "2025-08-04",
+   "title": "Introducing Towns (TOWNS) on Binance HODLer Airdrops! Earn TOWNS With Retroactive BNB Simple Earn Subscriptions"
+  },
+  {
+   "ticker": "PROVE",
+   "date": "2025-08-05",
+   "title": "Introducing Succinct (PROVE) on Binance HODLer Airdrops! Earn PROVE With Retroactive BNB Simple Earn Subscriptions"
+  },
+  {
+   "ticker": "PLUME",
+   "date": "2025-08-18",
+   "title": "Introducing Plume (PLUME) on Binance HODLer Airdrops! Earn PLUME With Retroactive BNB Simple Earn Subscriptions"
+  },
+  {
+   "ticker": "DOLO",
+   "date": "2025-08-27",
+   "title": "Introducing Dolomite (DOLO) on Binance HODLer Airdrops! Earn DOLO With Retroactive BNB Simple Earn Subscriptions"
+  },
+  {
+   "ticker": "MITO",
+   "date": "2025-08-29",
+   "title": "Introducing Mitosis (MITO) on Binance HODLer Airdrops! Earn MITO With Retroactive BNB Simple Earn Subscriptions"
+  },
+  {
+   "ticker": "SOMI",
+   "date": "2025-09-01",
+   "title": "Introducing Somnia (SOMI) on Binance HODLer Airdrops! Earn SOMI With Retroactive BNB Simple Earn Subscriptions"
+  },
+  {
+   "ticker": "OPEN",
+   "date": "2025-09-05",
+   "title": "Introducing OpenLedger (OPEN) on Binance HODLer Airdrops! Earn OPEN With Retroactive BNB Simple Earn Subscriptions"
+  },
+  {
+   "ticker": "LINEA",
+   "date": "2025-09-08",
+   "title": "Introducing Linea (LINEA) on Binance HODLer Airdrops! Earn LINEA With Retroactive BNB Simple Earn Subscriptions"
+  },
+  {
+   "ticker": "HOLO",
+   "date": "2025-09-10",
+   "title": "Introducing Holoworld AI (HOLO) on Binance HODLer Airdrops! Earn HOLO With Retroactive BNB Simple Earn Subscriptions"
+  },
+  {
+   "ticker": "ZKC",
+   "date": "2025-09-12",
+   "title": "Introducing Boundless (ZKC) on Binance HODLer Airdrops! Earn ZKC With Retroactive BNB Simple Earn Subscriptions"
+  },
+  {
+   "ticker": "BARD",
+   "date": "2025-09-17",
+   "title": "Introducing Lombard (BARD) on Binance HODLer Airdrops! Earn BARD With Retroactive BNB Simple Earn Subscriptions"
+  },
+  {
+   "ticker": "0G",
+   "date": "2025-09-21",
+   "title": "Introducing 0G (0G) on Binance HODLer Airdrops! Earn 0G With Retroactive BNB Simple Earn Subscriptions"
+  },
+  {
+   "ticker": "HEMI",
+   "date": "2025-09-23",
+   "title": "Introducing Hemi (HEMI) on Binance HODLer Airdrops! Earn HEMI With Retroactive BNB Simple Earn Subscriptions"
+  },
+  {
+   "ticker": "XPL",
+   "date": "2025-09-24",
+   "title": "Introducing Plasma (XPL) on Binance HODLer Airdrops! Earn XPL With Retroactive BNB Simple Earn Subscriptions"
+  },
+  {
+   "ticker": "MIRA",
+   "date": "2025-09-25",
+   "title": "Introducing Mira (MIRA) on Binance HODLer Airdrops! Earn MIRA With Retroactive BNB Simple Earn Subscriptions"
+  },
+  {
+   "ticker": "FF",
+   "date": "2025-09-26",
+   "title": "Introducing Falcon Finance (FF) on Binance HODLer Airdrops! Earn FF With Retroactive BNB Simple Earn Subscriptions"
+  },
+  {
+   "ticker": "EDEN",
+   "date": "2025-09-29",
+   "title": "Introducing OpenEden (EDEN) on Binance HODLer Airdrops! Earn EDEN With Retroactive BNB Simple Earn Subscriptions"
+  },
+  {
+   "ticker": "2Z",
+   "date": "2025-10-02",
+   "title": "Introducing DoubleZero (2Z) on Binance HODLer Airdrops! Earn 2Z With Retroactive BNB Simple Earn Subscriptions"
+  },
+  {
+   "ticker": "MORPHO",
+   "date": "2025-10-03",
+   "title": "Introducing Morpho (MORPHO) on Binance HODLer Airdrops! Earn MORPHO With Retroactive BNB Simple Earn Subscriptions"
+  },
+  {
+   "ticker": "WAL",
+   "date": "2025-10-10",
+   "title": "Introducing Walrus (WAL) on Binance HODLer Airdrops! Earn WAL With Retroactive BNB Simple Earn Subscriptions"
+  },
+  {
+   "ticker": "EUL",
+   "date": "2025-10-13",
+   "title": "Introducing Euler (EUL) on Binance HODLer Airdrops! Earn EUL With Retroactive BNB Simple Earn Subscriptions"
+  },
+  {
+   "ticker": "ENSO",
+   "date": "2025-10-14",
+   "title": "Introducing Enso (ENSO) on Binance HODLer Airdrops! Earn ENSO With Retroactive BNB Simple Earn Subscriptions"
+  },
+  {
+   "ticker": "YB",
+   "date": "2025-10-14",
+   "title": "Introducing Yield Basis (YB) on Binance HODLer Airdrops! Earn YB With Retroactive BNB Simple Earn Subscriptions"
+  },
+  {
+   "ticker": "ZBT",
+   "date": "2025-10-17",
+   "title": "Introducing ZEROBASE (ZBT) on Binance HODLer Airdrops! Earn ZBT With Retroactive BNB Simple Earn Subscriptions"
+  },
+  {
+   "ticker": "TURTLE",
+   "date": "2025-10-21",
+   "title": "Introducing Turtle (TURTLE) on Binance HODLer Airdrops! Earn TURTLE With Retroactive BNB Simple Earn Subscriptions"
+  },
+  {
+   "ticker": "KITE",
+   "date": "2025-10-31",
+   "title": "Introducing Kite (KITE) on Binance Launchpool! Farm KITE by Locking BNB, FDUSD and USDC"
+  },
+  {
+   "ticker": "MMT",
+   "date": "2025-11-03",
+   "title": "Introducing Momentum (MMT) on Binance HODLer Airdrops! Earn MMT With Retroactive BNB Simple Earn Subscriptions"
+  },
+  {
+   "ticker": "SAPIEN",
+   "date": "2025-11-06",
+   "title": "Introducing Sapien (SAPIEN) on Binance HODLer Airdrops! Earn SAPIEN With Retroactive BNB Simple Earn Subscriptions"
+  },
+  {
+   "ticker": "ALLO",
+   "date": "2025-11-11",
+   "title": "Introducing Allora (ALLO) on Binance HODLer Airdrops! Earn ALLO With Retroactive BNB Simple Earn Subscriptions"
+  },
+  {
+   "ticker": "AT",
+   "date": "2025-11-27",
+   "title": "Introducing APRO (AT) on Binance HODLer Airdrops! Earn AT With Retroactive BNB Simple Earn Subscriptions"
+  },
+  {
+   "ticker": "BREV",
+   "date": "2026-01-05",
+   "title": "Introducing Brevis (BREV) on Binance HODLer Airdrops! Earn BREV With Retroactive BNB Simple Earn Subscriptions"
+  },
+  {
+   "ticker": "OPN",
+   "date": "2026-03-02",
+   "title": "Introducing Opinion (OPN) on Binance Launchpool! Farm OPN by Locking BNB, USDC, U, and USD1"
+  },
+  {
+   "ticker": "NIGHT",
+   "date": "2026-03-11",
+   "title": "Introducing Midnight (NIGHT) on Binance HODLer Airdrops! Earn NIGHT With Retroactive BNB Simple Earn Subscriptions"
+  },
+  {
+   "ticker": "ROBO",
+   "date": "2026-03-18",
+   "title": "Introducing Fabric Protocol (ROBO) on Binance HODLer Airdrops! Earn ROBO With Retroactive BNB Simple Earn Subscriptions"
+  },
+  {
+   "ticker": "CHIP",
+   "date": "2026-04-28",
+   "title": "Introducing USD.AI (CHIP) on Binance HODLer Airdrops! Earn CHIP With Retroactive BNB Simple Earn Subscriptions"
+  },
+  {
+   "ticker": "AIGENSYN",
+   "date": "2026-05-21",
+   "title": "Introducing Gensyn (AIGENSYN) on Binance HODLer Airdrops! Earn AIGENSYN With Retroactive BNB Simple Earn Subscriptions"
+  },
+  {
+   "ticker": "GENIUS",
+   "date": "2026-05-29",
+   "title": "Introducing Genius Terminal (GENIUS) on Binance HODLer Airdrops! Earn GENIUS With Retroactive BNB Simple Earn Subscriptions"
+  },
+  {
+   "ticker": "OPG",
+   "date": "2026-06-30",
+   "title": "Introducing OpenGradient (OPG) on Binance HODLer Airdrops! Earn OPG With Retroactive BNB Simple Earn Subscriptions"
+  }
+ ]
+}

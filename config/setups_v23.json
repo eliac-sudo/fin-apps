@@ -1,0 +1,23 @@
+{
+  "version": "v23",
+  "frozen_on": "2026-12-09",
+  "question": "Does the new-listing short (v19, v22) hold on Bybit, also on coins Binance did not list, and which new coins fall the most?",
+  "origin": "v19 (Hyperliquid) and v22 (Binance) held. The user asked to test more exchanges and noted that Binance launchpad coins did badly. OKX was dropped: its API does not return delisted instruments, so it would only see survivors. Before freezing only symbol lists, symbol types, the availability of delisted symbols on Bybit's API and the titles of Binance listing announcements were checked; no Bybit price or return was looked at.",
+  "rule": "same as v22: entry at the open of the daily candle two days after the listing day, exit 30 days after entry (or the last candle), short the new perp and long BTCUSDT, same notional, capital = notional, loss capped at -100%, funding of the same exchange settled in (entry, exit], 0.2% costs; skip if fewer than 5 candles after entry or the entry candle is missing",
+  "bybit": {
+    "universe": "every directory ending in USDT in public.bybit.com/trading (delisted symbols included), BTCUSDT excluded; excluded also symbols that Bybit's instruments-info lists today with contractType other than LinearPerpetual or symbolType stock, ETF, commodity or forex, and stablecoin bases USDC, TUSD, BUSD, FDUSD, USDP, USDE, USD1, RLUSD",
+    "listing_day": "the first daily candle returned by /v5/market/kline (category linear, interval D)",
+    "funding": "/v5/market/funding/history",
+    "window": "listing day from 2021-01-01 to 2026-10-31",
+    "cache": "data/v23"
+  },
+  "coin_key": "symbol without USDT and without a leading 1 followed by zeros (1000PEPE and 10000PEPE are both PEPE)",
+  "H1": {"name": "Bybit, tutte le quotazioni", "test": "mean return by listing month, one-sided t-test, H0 <= 0"},
+  "H2": {"name": "Bybit, monete che Binance non ha quotato", "subset": "Bybit events whose coin key had no Binance USDT-M futures listing day (from v22's data) between 30 days before and 30 days after the Bybit listing day", "test": "mean return by listing month, one-sided t-test, H0 <= 0"},
+  "H3": {"name": "Bybit, salita dei primi due giorni", "measure": "entry open / open of the first candle - 1", "test": "events above the median of that move minus events below: difference of mean return, Welch t-test one-sided, H0 <= 0"},
+  "H4": {"name": "Bybit, funding dei primi due giorni", "measure": "sum of the coin's funding settled from the listing day to entry", "test": "events above the median minus events below: difference of mean return, Welch t-test one-sided, H0 <= 0"},
+  "H5": {"name": "Binance, monete dei programmi Binance", "subset": "v22's Binance events (rule and data of config/setups_v22.json) with listing day from 2023-04-01 to 2026-10-31; programme coins are the tickers in config/v23_programmi_binance.json (SHA-256 9da7b457f0d75d446bb1fb0164a12f2bdf1a20bd3595e792d28c13ad563fbeca) matched on coin key", "test": "programme coins minus the other coins: difference of mean return, Welch t-test one-sided, H0 <= 0", "note": "v22's overall result was seen, this split was not; the Bybit data are the clean replication, this is the user's question on the same Binance data"},
+  "multiple": "Holm over H1-H5, alpha 0.05; H1 and H2 with fewer than 12 months, or H3-H5 with fewer than 20 events in a group: not informative",
+  "descriptive": ["share in profit, median, liquidations, mean without the 10 best (H1)", "by year (H1)", "overlap of Bybit and Binance listings", "the H3 and H4 groups' liquidations"],
+  "run": "python -m bzd.v23 storico --confirm, once"
+}
