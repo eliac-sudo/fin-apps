@@ -32,3 +32,5 @@ if [ -n "${BZD_BACKUP_RCLONE:-}" ]; then
   rclone copy data "$BZD_BACKUP_RCLONE/data" --exclude '*.lock' --exclude '*.tmp' --update --transfers 4 --stats-one-line --stats 0
   echo "copied data/ to $BZD_BACKUP_RCLONE/data"
 fi
+# Sundays: a Telegram reminder with the download link (bzd/backup_link.py), so a copy also lives off the server
+if [ "$(date -u +%u)" = 7 ]; then .venv/bin/python -m bzd.backup_link || true; fi
