@@ -484,6 +484,18 @@ def studies_part():
         out.append({"id": "v12", "title": "Dopo un crollo cripto oltre 3σ", "date": "9 dicembre 2026",
                     "question": "Dopo un giorno in cui una cripto scende più di 3 volte la sua volatilità normale, il prezzo continua a scendere nei 5 giorni dopo? Nata su BTC, provata su ETH e SOL.",
                     "prereg": "docs/PREREGISTRAZIONE_v12.md", "report": "docs/V12_STORICO.md", "rows": rows})
+    v14 = BASE / "config" / "validation_v14_storico.json"
+    if v14.exists():
+        res = json.loads(v14.read_text())["results"]
+        cfg14 = json.loads((BASE / "config" / "setups_v14.json").read_text())
+        meta = {"H1": ("long spot e short perpetuo, BTC + ETH, sempre aperto", "carry, neutrale", "mensile"),
+                "H2": ("funding ETH sotto zero e sotto il 10° percentile dei 180 giorni prima", "long", "24 ore")}
+        rows = [{**study_row(k, {"reading": h["name"], "rule": meta[k][0], "trade": meta[k][1], "horizon": meta[k][2]},
+                             {**res[k], "mean_net": res[k].get("excess_year", res[k].get("mean_net")), "clusters": res[k]["events"]}), "id": f"{k} (v14)", "where": "Chi compra"}
+                for k, h in cfg14["hypotheses"].items()]
+        out.append({"id": "v14", "title": "Il funding dei perpetui cripto", "date": "9 dicembre 2026",
+                    "question": "Incassare il funding (long spot, short perpetuo) rende più dei T-bill? E dopo un funding molto negativo il prezzo sale nelle 24 ore?",
+                    "prereg": "docs/PREREGISTRAZIONE_v14.md", "report": "docs/V14_STORICO.md", "rows": rows})
     v13 = BASE / "config" / "validation_v13_storico.json"
     if v13.exists():
         P = json.loads(v13.read_text())["results"]["P"]
