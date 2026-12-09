@@ -30,3 +30,21 @@ Seguire le monete con più funding non rende molto più di BTC + HYPE, e porta r
 - **Corea:** il gregge è più forte nei mercati in calo (Choi e altri 2021); le emozioni nella chat di un grande exchange coreano anticipano il rendimento dell'ora dopo (Chae e altri 2025). Dati che non abbiamo.
 - **BNF (Takashi Kotegawa):** comprava le azioni giapponesi molto sotto la media a 25 giorni (scarto del 20–35% nel 2001–02); lui stesso diceva che la regola da sola non bastava e si era indebolita già nel 2004. Nessun test indipendente pubblicato. È parente di «posizione bassa → long», la lettura che è andata più vicina a reggere in v7.
 - **Fondi asiatici:** l'arbitraggio sul funding è la strategia neutrale più usata e ormai affollata: tra giugno e luglio 2026 il funding medio dei perpetui cripto principali era circa 2,8% l'anno, quello dei perpetui su asset tradizionali circa 12,6% ([1Token](https://blog.1token.tech/crypto-fund-101-funding-fee-arbitrage-strategy/), [BitMEX](https://www.bitmex.com/blog/crypto-carry-trade-death)).
+
+## Chi vince in classifica continua a vincere? (9 dicembre 2026, dati raccolti da noi, non pre-registrata)
+Le fotografie giornaliere della classifica di Hyperliquid (`data/hl_wallets/leaderboard`, conti con almeno 100.000 $) permettono di guardare in avanti: si ordinano i conti per guadagno dell'ultimo mese sul capitale e si misura quanto guadagnano dopo (variazione del guadagno totale, che non conta depositi e prelievi).
+
+| Dal 7 novembre al 9 dicembre | Conti ritrovati | Mediana dopo | In utile |
+|---|---:|---:|---:|
+| 20% peggiore del mese prima | 2.217 | −23% | 20% |
+| 20% centrale | 2.429 | −24% | 2% |
+| 20% migliore del mese prima | 1.159 | +12% | 65% |
+| I 50 che hanno guadagnato di più nel mese | 46 | +21% | 87% |
+| I 150 migliori di sempre | 144 | −24% | 26% |
+
+Dal 23 novembre il quadro è lo stesso, più piccolo (20% migliore +2,8%, gli altri gruppi in perdita). Sembra che i vincenti del mese continuino a vincere, ma non si può concludere:
+- è un mese solo, con BTC giù di circa il 27%: chi aveva vinto nel mese prima era probabilmente short e il mercato ha continuato a scendere. È direzione del mercato, non per forza bravura;
+- il 60% dei conti del gruppo migliore non è più in classifica il 9 dicembre (contro il 16–28% degli altri gruppi): hanno ritirato i soldi, o sono scesi sotto la soglia, e non sappiamo come sono andati;
+- i migliori di sempre hanno perso: vincere a lungo non protegge.
+
+Per separare la bravura dalla direzione servono mesi con il mercato in salita e in discesa. Le fotografie si raccolgono ogni giorno: una prova sui dati futuri si può fissare adesso.

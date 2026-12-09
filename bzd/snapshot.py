@@ -484,6 +484,16 @@ def studies_part():
         out.append({"id": "v12", "title": "Dopo un crollo cripto oltre 3σ", "date": "9 dicembre 2026",
                     "question": "Dopo un giorno in cui una cripto scende più di 3 volte la sua volatilità normale, il prezzo continua a scendere nei 5 giorni dopo? Nata su BTC, provata su ETH e SOL.",
                     "prereg": "docs/PREREGISTRAZIONE_v12.md", "report": "docs/V12_STORICO.md", "rows": rows})
+    v16 = BASE / "config" / "validation_v16_storico.json"
+    if v16.exists():
+        r16 = json.loads(v16.read_text())
+        meta = {"H1": ("short xyz:SP500 e long SPY", "S&P 500"), "H2": ("short sui perpetui xyz e long sul titolo, paniere a peso uguale", "tutte le azioni ed ETF USA")}
+        rows = [{**study_row(k, {"reading": f"funding contro T-bill, {meta[k][1]}", "rule": meta[k][0], "trade": "carry, neutrale", "horizon": "settimanale"},
+                             {"mean": r16[k]["mean_week"], "mean_net": r16[k]["year"], "p": r16[k]["p"], "clusters": r16[k]["weeks"], "outcome": r16[k]["outcome"]}),
+                 "id": f"{k} (v16)", "where": "Chi compra"} for k in ("H1", "H2") if k in r16]
+        out.append({"id": "v16", "title": "Il funding sui perpetui di azioni di Hyperliquid", "date": "9 dicembre 2026",
+                    "question": "Short sui perpetui di azioni del mercato xyz di Hyperliquid e long sullo stesso titolo vero da un broker: il funding incassato rende più dei T-bill?",
+                    "prereg": "docs/PREREGISTRAZIONE_v16.md", "report": "docs/V16_STORICO.md", "rows": rows})
     v15 = BASE / "config" / "validation_v15_storico.json"
     if v15.exists():
         A = json.loads(v15.read_text())["H1"]
