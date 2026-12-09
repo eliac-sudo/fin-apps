@@ -2,6 +2,7 @@
 
 Le modifiche al motore, dalla più recente. Il dettaglio è nella storia di git; com'è il programma adesso sta in `docs/STATO.md`.
 
+- **2026-12-09** · v23 in prova sui dati futuri su Bybit, solo sulla carta, con gli stessi sguardi di v22: 10 luglio 2027 e 10 gennaio 2028 ([[v23]]).
 - **2026-12-09** · Test v23: lo short sulle monete nuove regge anche su Bybit (823 quotazioni, +12,4%), anche sulle monete che Binance non ha quotato (+13,7%); nessun filtro regge: né la salita iniziale, né il funding, né i programmi Binance (+5,5%, p 0,106) ([[v23]]).
 - **2026-12-09** · Test v22: la regola di v19 sui futures di Binance regge: 600 quotazioni dal 2021, +12,5% a operazione, in utile il 74%, t 5,17; nel 2026 più debole (+5,2%). In prova sui dati futuri dal 10 dicembre 2026, sguardi il 10 luglio 2027 e il 10 gennaio 2028 ([[v22]]).
 - **2026-12-09** · v19 in prova sui dati futuri, solo sulla carta: le monete quotate su Hyperliquid dal 10 dicembre 2026, un solo sguardo dal 10 giugno 2027 con almeno 12 mesi di quotazioni ([[v19]]).
