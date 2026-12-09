@@ -12,16 +12,16 @@ Esplorazione del 9 dicembre 2026, **non pre-registrata**: numeri da leggere come
 Dal settembre 2023: **+33% l'anno composto**, il 10% dei periodi in perdita, il peggiore −4,4% (dicembre 2023), calo massimo −5,8%, correlazione con BTC −0,09. Ma cala: 2024 +79%, 2025 +19%, 2026 +9,9%; il rendimento annuo dichiarato oggi è 4,2%. I punti ogni due settimane nascondono i cali dentro il periodo: con JELLY (26 marzo 2025) HLP è arrivato a circa −12 milioni non realizzati, poi i validatori hanno chiuso il mercato a un prezzo che l'ha riportato in utile; il 12 marzo 2025 una liquidazione di una balena è costata circa 4 milioni ([The Block](https://www.theblock.co/news/markets/2025-03-12-hype-drop-hlp-vault-loss-hyperliquid-whale-liquidation-345866), [Cointelegraph](https://cointelegraph.com/news/timeline-jelly-token-exploit-hyperliquid)). Il rischio vero è la piattaforma stessa.
 
 ## Carry sistematico sui perpetui (funding orario dal gennaio 2024, `scripts/research/hl_carry.py`)
-Short sul perpetuo coperto da spot, capitale = nozionale × 1,25, 0,2% di costi a ogni cambio di moneta. Universo: i 21–25 perpetui con più open interest **oggi** (quindi con il vantaggio di chi sa chi è sopravvissuto). Il funding ha memoria: la classifica di una settimana somiglia a quella dopo (correlazione di rango +0,58).
+Short sul perpetuo coperto da spot, capitale = nozionale × 1,25, 0,2% di costi a ogni cambio di moneta. Universo: i 25 perpetui con più open interest **oggi** (quindi con il vantaggio di chi sa chi è sopravvissuto). Il funding ha memoria: la classifica di una settimana somiglia a quella dopo (correlazione di rango +0,58).
 
 | | All'anno | Settimana peggiore | 2024 | 2025 | 2026 |
 |---|---:|---:|---:|---:|---:|
 | BTC sempre | +10,6% | −0,06% | +19% | +8% | +4% |
 | HYPE sempre (da novembre 2024) | +14,8% | −0,14% | | +17% | +7% |
 | **BTC + HYPE, margine di portafoglio** | **+13,3%** | **0,00%** | +20% | +13% | +6% |
-| Tutti, peso uguale | +9,0% | −0,26% | +17% | +5% | +5% |
-| Le 3 con funding più alto | +13,7% | −0,68% | +23% | +8% | +10% |
-| Le 5 con funding più alto | +12,5% | −0,27% | +22% | +8% | +8% |
+| Tutti, peso uguale | +9,3% | −0,22% | +18% | +5% | +5% |
+| Le 3 con funding più alto | +14,7% | −0,61% | +26% | +8% | +10% |
+| Le 5 con funding più alto | +13,3% | −0,27% | +25% | +8% | +7% |
 
 Seguire le monete con più funding non rende molto più di BTC + HYPE, e porta rischi che la tabella non vede: il funding è alto proprio sulle monete che salgono di colpo, lo spot di quelle monete non c'è su Hyperliquid (la copertura sta su un altro exchange, senza compensazione del margine) e lo short può essere liquidato in un rialzo violento. BTC + HYPE è l'unica versione che si può tenere tutta in un conto con margine di portafoglio. HYPE però è la moneta di Hyperliquid: se la piattaforma ha un problema, perdono valore insieme la garanzia e il posto dove è tenuta.
 
