@@ -109,7 +109,32 @@ def parse_tg(body, job):
     return [(parse_time(t), f"https://t.me/s/{channel}/{i}", x) for i, t, x in parse_page(body.decode("utf8", "replace"))]
 
 
+def parse_lemmy(body):
+    return [(parse_time(p["post"].get("published")), p["post"].get("ap_id", ""), (clean(p["post"].get("name")) + ". " + clean(p["post"].get("body"))).strip(". "))
+            for p in json.loads(body).get("posts", [])]
+
+
+def parse_farcaster(body):
+    out = []
+    for c in json.loads(body).get("result", {}).get("casts", []):
+        user = (c.get("author") or {}).get("username", "")
+        out.append((datetime.fromtimestamp(c["timestamp"] / 1000, timezone.utc) if c.get("timestamp") else None,
+                    f"https://warpcast.com/{user}/{c.get('hash', '')[:10]}", clean(c.get("text"))))
+    return out
+
+
+def parse_hn(body):
+    return [(parse_time(h.get("created_at")), h.get("url") or f"https://news.ycombinator.com/item?id={h.get('objectID')}", clean(h.get("title")))
+            for h in json.loads(body).get("hits", [])]
+
+
 def parse_job(job, body):
+    if job.startswith("soc_lemmy"):
+        return parse_lemmy(body)
+    if job.startswith("soc_farcaster"):
+        return parse_farcaster(body)
+    if job.startswith("soc_hn_"):
+        return parse_hn(body)
     if job.startswith("soc_bluesky"):
         return parse_bluesky(body)
     if job.startswith("soc_mastodon"):
