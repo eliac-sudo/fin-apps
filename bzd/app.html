@@ -323,6 +323,7 @@ html[data-theme=kangtao] nav button[aria-selected=true]{box-shadow:0 0 16px -4px
 @keyframes bscan{to{top:100%}}
 .btip{position:absolute;display:none;max-width:270px;padding:8px 10px;background:rgba(10,0,4,.92);border:1px solid #ff2a4a;box-shadow:0 0 14px rgba(255,20,50,.45);font-size:12.5px;color:#ffe;pointer-events:none;z-index:2}.btip b{display:block;color:#ff4d66;font:700 12px "Orbitron",var(--head);letter-spacing:.1em;margin-bottom:3px}.btip .tiny{color:rgba(255,200,205,.7);margin-top:4px}
 @media (prefers-reduced-motion:reduce){.bscan{animation:none}}
+.fams{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px;margin-top:8px}.fam{border:1px solid var(--grid);border-radius:6px;padding:8px 10px}
 /* "Altro": the lab tabs (Test, AIsetups, Piano, Bots, Motore) in a small menu */
 nav{flex-wrap:wrap;align-items:center;row-gap:4px}
 nav .more{position:relative;display:inline-flex}
@@ -555,9 +556,9 @@ function drawLabels(){const box=$("#lbBox");if(!box||!LB)return;if(LB.error){box
     el("div",{class:"chips"},LB.labels.map(l=>el("button",{class:"chip",onclick:()=>sendLabel(t.id,l)},names[l]||l))),LB.failed?el("p",{class:"notice bad"},"Non salvata, riprova."):"")}
 /* everyday tabs first; the lab (tests, model proposals, plan, bots, engine) after a divider, smaller */
 const TABS=[["oggi","Oggi"],["tecnica","Analisi tecnica"],["opzioni","Opzioni"],["sentiment","Sentiment"],["chi","Chi compra"],["previsioni","Previsioni"],["alert","Alert"],
-  ["test","Test"],["aisetups","AIsetups"],["classifiche","Classifiche"],["piano","Piano"],["bots","Bots"],["motore","Motore"]];
+  ["test","Test"],["strategie","Strategie"],["aisetups","AIsetups"],["classifiche","Classifiche"],["piano","Piano"],["bots","Bots"],["motore","Motore"]];
 let NAVMORE=false;addEventListener("click",()=>{if(NAVMORE){NAVMORE=false;render()}});
-const LAB_TABS=new Set(["test","aisetups","classifiche","piano","bots","motore"]);
+const LAB_TABS=new Set(["test","strategie","aisetups","classifiche","piano","bots","motore"]);
 const PARTS={slancio:"Slancio",rsi:"RSI",estensione:"Distanza dalla media",funding:"Funding",oi:"Leva (OI)",posizionamento:"Speculatori",calma:"Calma (volatilità bassa)"};
 const BANDS=[
   {word:"ipervenduto",short:"ipervenduto",range:"0–19",brief:"Venduto forte e in fretta: quasi tutto è ai minimi della sua storia.",long:"Quasi tutti i fattori sono ai minimi rispetto alla storia di questo mercato: è stato venduto forte e in fretta, e chi usava la leva è già in buona parte uscito. Lo spazio per nuove vendite forzate si riduce, ma un mercato così può continuare a scendere: non è un segnale d'acquisto."},
@@ -916,6 +917,29 @@ bots(){
   if(BOTS.data.error)return el("p",{class:"notice bad"},"Non riesco a leggere lo stato dei bot.");
   return [el("p",{class:"hero"},"I bot"),el("p",{class:"sub"},"Qui guardi cosa fanno i bot e li fermi. L'app non ha le chiavi e non manda ordini: scrive un comando che il bot legge entro 10 secondi. Per ora c'è un solo bot, l'unica strategia che ha retto nello storico."),
     BOTS.msg?el("div",{class:"notice"+(BOTS.msgBad?" bad":"")},BOTS.msg):null,...BOTS.data.bots.flatMap(botCard)].filter(Boolean)},
+strategie(){
+  if(!STR.data){loadStr();return el("p",{class:"muted"},"Leggo funding e quotazioni…")}
+  if(STR.data.error)return el("p",{class:"notice bad"},"La pagina non è disponibile: riprova tra poco.");
+  const d=STR.data,F=d.funding,L=d.listings,yr=v=>v==null?el("span",{class:"muted"},"–"):el("span",{class:v>0?"pos":v<0?"neg":"muted"},sgn(v*100,1)+"%");
+  const day=s=>new Date(s+"T00:00:00Z").toLocaleDateString("it-IT",{day:"numeric",month:"short",year:"numeric"});
+  const errs=Object.keys(d.errors||{}).length?el("p",{class:"tiny"},"Fonti con problemi: "+Object.keys(d.errors).join(", ")):null;
+  const fund=F?el("section",{class:"card"},el("h2",null,"Funding adesso (v14, v15, v16)"),
+    el("p",{class:"small",style:"margin:4px 0 8px"},"Quanto pagano gli speculatori long a chi tiene lo short sul perpetuo, in percentuale l'anno. Il carry (comprare la moneta e vendere il perpetuo) incassa questo; con il 25% di margine sul capitale rende circa il funding diviso 1,25. T-bill USA a 3 mesi: ",el("b",null,F.tbill==null?"–":fmt(F.tbill*100,2)+"%"),"."),
+    Table([{k:"name",label:"Moneta"},{k:"venue",label:"Exchange"},{k:"d7",label:"Ultimi 7 giorni",num:true,cell:r=>yr(r.d7)},{k:"d1",label:"Ultime 24 ore",num:true,cell:r=>yr(r.d1)}],F.rows,{}),
+    F.stocks?el("p",{class:"small",style:"margin:8px 0 0"},"Perpetui di azioni ed ETF USA su Hyperliquid (mercato xyz), ultimi 7 giorni: ",el("b",null,F.stocks.n+" mercati"),", media ",yr(F.stocks.mean),", mediana ",yr(F.stocks.median),F.stocks.share_above_tbill==null?"":", sopra i T-bill il "+fmt(F.stocks.share_above_tbill*100,0)+"%","."):null,
+    el("p",{class:"tiny",style:"margin:6px 0 0"},"Storia: il carry BTC/ETH su Binance ha reso +9,8% l'anno dal 2019 ma nel 2025–2026 è sceso sotto i T-bill (v14); il paniere di azioni Hyperliquid +9,9% l'anno da maggio 2026 (v16). Hyperliquid dai snapshot del server, Binance dalla sua API pubblica.")):null;
+  const last=ex=>{const r=(L&&L.rows||[]).find(r=>r.exchange===ex&&!r.upcoming);return r?day(r.date):"nessuna negli ultimi "+(L?L.days:60)+" giorni"};
+  const lst=L?el("section",{class:"card"},el("h2",null,"Monete nuove (v19, v22, v23, v24)"),
+    el("p",{class:"small",style:"margin:4px 0 8px"},"I perpetui di monete quotati negli ultimi "+L.days+" giorni e quelli già annunciati. Solo nomi e date: i prezzi restano fuori finché le prove sui dati futuri non sono giudicate."),
+    el("div",{class:"kv",style:"margin:6px 0 10px"},...["Binance","Bybit","Hyperliquid"].map(ex=>el("div",null,el("b",null,fmt(L.in_test[ex]||0)),el("span",null,ex+": in prova dal 10 dic · ultima "+last(ex))))),
+    L.rows.length?Table([{k:"date",label:"Data",cell:r=>el("span",null,day(r.date),r.upcoming?el("span",{class:"tiny"}," (annunciata)"):null)},{k:"coin",label:"Moneta",cell:r=>el("b",null,r.coin)},{k:"exchange",label:"Exchange"},{k:"in_test",label:"Nella prova",cell:r=>r.in_test?"sì":el("span",{class:"muted"},"prima del 10 dic")}],L.rows,{}):el("p",{class:"small"},"Nessuna quotazione nuova."),
+    el("p",{class:"tiny",style:"margin:6px 0 0"},"Storia: lo short sulle monete nuove ha retto su tre exchange contando solo ingresso e uscita (+12–14% a operazione), ma seguendo i prezzi giorno per giorno a leva 1 scende a +1–3%; con uno stop a +50% circa +5% (v24)."+(L.hl_from?" Hyperliquid: nomi nuovi negli snapshot del server dal "+day(L.hl_from)+".":""))):null;
+  const pr=el("section",{class:"card"},el("h2",null,"Prove sui dati futuri"),
+    el("p",{class:"small",style:"margin:4px 0 8px"},"Regole fissate prima, solo sulla carta. Ognuna si giudica una volta sola, alla data scritta."),
+    Table([{k:"id",label:"Test",cell:r=>el("b",null,r.id)},{k:"name",label:"Cosa",wrap:true},{k:"since",label:"Dal",cell:r=>day(r.since)},{k:"look",label:"Giudizio",wrap:true,cell:r=>el("span",{class:"small"},r.look)}],d.prove,{}));
+  return [el("p",{class:"hero"},"Strategie: quello che ha retto"),
+    el("p",{class:"sub"},"Le due famiglie che hanno retto nei test, funding e monete nuove, con i dati di oggi. È informazione, non un segnale: nessuna strategia è ancora confermata sui dati futuri. Aggiornato il "+new Date(d.at).toLocaleString("it-IT",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})+"."),
+    fund,lst,pr,errs].filter(Boolean)},
 classifiche(){
   if(!CL.data){loadCl();return el("p",{class:"muted"},"Leggo le classifiche…")}
   if(CL.data.error||CL.data.missing)return el("p",{class:"notice bad"},"Le classifiche non sono ancora pronte: il server le aggiorna ogni 4 ore.");
@@ -1064,10 +1088,11 @@ test(){
   const studies=[{id:"B3",title:"I setup degli alert",date:"5 novembre 2026",question:"i setup che mandano gli alert (panico, eccesso, squeeze) fanno meglio di ingressi casuali, sullo stesso mercato e negli stessi anni? Il panico cripto supera la soglia della propria famiglia di test ma non quella più severa su tutti i 15: circa il 22% di probabilità di almeno un falso positivo.",report:"docs/B3_RISULTATI.md"},...SD];
   const past=(D.zone_info||{}).past||{};
   const VD=D.verdicts||{},fl=k=>VD[k]?el("li",null,VD[k].line):null;
-  const news=el("section",{class:"card"},el("h2",null,"Cosa abbiamo scoperto il 24 e il 25 novembre"),
-    el("p",{class:"small",style:"margin:4px 0 6px"},"Tre test nuovi (v6, v7, v8) su liquidità, previsioni, combinazioni di letture e psicologia dei mercati: 495 regole in tutto, nessuna regge sulla storia. Il 25 novembre il v9 sui trader di Hyperliquid: la classifica ha memoria su 19 giorni, e ora si prova sulla carta se copiarla rende. Le più vicine sono ora in prova sui dati che arrivano da qui in avanti ("+running.length+" ipotesi), e si giudicano una volta sola quando avranno abbastanza episodi."),
-    el("ul",{class:"alist small"},fl("COPY"),fl("POS"),fl("LIQ_USD"),fl("LIQ_IMPACT"),fl("LIQ_NET"),fl("FG"),fl("FED_SEP"),fl("LIQ_STABLE")),
-    el("p",{class:"tiny",style:"margin:4px 0 0"},"Nel v7 sono state provate tutte le 484 regole fatte di una o due letture: cercate sul 2008–2018, controllate sul 2019–2022 e giudicate una volta sul 2023–2026. Delle 30 migliori nella ricerca, 26 sono cadute già nel controllo: è quello che fa il caso quando si provano tante regole."));
+  const famOf=Object.fromEntries((D.families||[]).flatMap(f=>f.ids.map(i=>[i,f.name])));
+  const news=el("section",{class:"card"},el("h2",null,"Per famiglia"),
+    el("div",{class:"fams"},(D.families||[]).map(f=>{const rs=all.filter(r=>famOf[r.test]===f.name),c=k=>rs.filter(k).length;
+      return el("div",{class:"fam"},el("div",{class:"selectline"},el("b",null,f.name),el("span",{class:"small",style:"white-space:nowrap"},"✅ "+c(r=>r.outcome==="supportata")+" · ❌ "+c(r=>r.outcome!=="supportata"&&!fwd(r))+(c(fwd)?" · ⏳ "+c(fwd):""))),
+        el("p",{class:"small",style:"margin:3px 0 0"},f.line),el("div",{class:"tiny",style:"margin-top:3px"},f.ids.map((k,n)=>[n?" · ":"",el("button",{class:"linkish",onclick:()=>{TESTF=k;render();const t=$("#study-all");if(t)t.scrollIntoView()}},k)])))})));
   return [el("p",{class:"hero"},"I test: "+passed.length+" ipotesi su "+n+" hanno retto"),news,
     el("p",{class:"sub"},"Tutto quello che è stato messo alla prova, in un'unica tabella. Ogni test è stato scritto prima di guardare i rendimenti ed eseguito una volta sola. «Rispetto al caso» confronta con ingressi a caso sullo stesso mercato; «netto costi» è quanto avrebbe reso davvero l'operazione. Anche dove un'ipotesi ha retto il guadagno netto è piccolo o negativo."),
     el("section",{class:"card",id:"study-all"},
@@ -1403,6 +1428,8 @@ async function loadFc(){try{const r=await fetch("/api/forecasts");FC.data=r.ok?a
 /* AIsetups: the model's proposals and how they went, read-only */
 const AIS={data:null};
 const CL={data:null,sec:"azioni"};
+const STR={data:null};
+async function loadStr(){try{const r=await fetch("/api/strategie");STR.data=r.ok?await r.json():{error:true}}catch(e){STR.data={error:true}}if(tab==="strategie")render()}
 async function loadCl(){try{const r=await fetch("/api/classifiche");CL.data=r.ok?await r.json():{error:true}}catch(e){CL.data={error:true}}if(tab==="classifiche")render()}
 async function loadAis(){try{const r=await fetch("/api/aisetups");AIS.data=r.ok?await r.json():{error:true}}catch(e){AIS.data={error:true}}if(tab==="aisetups")render()}
 /* BOTS: status written by the bot, commands written to its control file */
