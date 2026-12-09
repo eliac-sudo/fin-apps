@@ -2,6 +2,7 @@
 
 Le modifiche al motore, dalla più recente. Il dettaglio è nella storia di git; com'è il programma adesso sta in `docs/STATO.md`.
 
+- **2026-12-09** · Test v13: lo strangle del bot venduto dopo un crollo di BTC oltre 3σ non rende diversamente (+2,22% contro +0,71%, t 0,49); il bot continua a vendere ogni settimana ([[bot-deribit]]).
 - **2026-12-09** · Test v12: dopo un crollo cripto oltre 3σ il prezzo continua a scendere per 5 giorni su ETH e SOL (+6% lo short, t 2,4), ma solo nei crolli di tutto il mercato e su pochi episodi; vale come filtro, non come strategia ([[v12]]). Su BTC il rientro di 1σ dopo uno shock non dà vantaggio.
 - **2026-12-05** · Test v11: copiare gli acquisti dei deputati USA dal giorno in cui sono pubblici non batte SPY, nemmeno con i migliori dell'anno prima o i leader ([[v11]]).
 - **2026-12-05** · Scheda Classifiche: 50 azioni, 20 cripto e 20 altri asset migliori dell'anno, e una sezione on chain con dominance, DeFi, DEX, commissioni, stablecoin e rete Bitcoin ([[classifiche]]).

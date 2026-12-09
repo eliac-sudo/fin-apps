@@ -4,7 +4,7 @@ kind: uscita
 status: sul testnet dal 24 novembre 2026, conto vero spento; giudizio non prima del 24 novembre 2027
 brief: Vende ogni lunedì lo strangle 25 delta su BTC in USDC da maker e ne copre il delta sul perpetuo, l'unica variante che ha retto nello storico.
 code: bzd/bots.py#view, bzd/bots.py#act, bzd/vol_bot.py#choose_strangle, bzd/vol_bot.py#entry_amount, bzd/vol_bot.py#hedge_trade, bzd/vol_bot.py#maker_price, bzd/vol_bot.py#Bot
-docs: docs/BOT_DERIBIT.md, docs/BOT_DERIBIT_STORICO.md, config/vol_bot_v2.json
+docs: docs/BOT_DERIBIT.md, docs/BOT_DERIBIT_STORICO.md, config/vol_bot_v2.json, docs/PREREGISTRAZIONE_v13.md, docs/V13_STORICO.md, config/setups_v13.json, config/validation_v13_storico.json
 feeds: app
 tab: bots
 ---

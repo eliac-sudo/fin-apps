@@ -484,6 +484,14 @@ def studies_part():
         out.append({"id": "v12", "title": "Dopo un crollo cripto oltre 3σ", "date": "9 dicembre 2026",
                     "question": "Dopo un giorno in cui una cripto scende più di 3 volte la sua volatilità normale, il prezzo continua a scendere nei 5 giorni dopo? Nata su BTC, provata su ETH e SOL.",
                     "prereg": "docs/PREREGISTRAZIONE_v12.md", "report": "docs/V12_STORICO.md", "rows": rows})
+    v13 = BASE / "config" / "validation_v13_storico.json"
+    if v13.exists():
+        P = json.loads(v13.read_text())["results"]["P"]
+        rows = [{**study_row("P", {"reading": "crollo di BTC oltre 3σ nei 7 giorni prima", "rule": "strangle 25Δ coperto (DH2m) venduto dopo un crollo, contro le altre settimane", "trade": "vendita di strangle", "horizon": "fino a scadenza, ~30 giorni"},
+                             {"mean": P["gap"], "mean_net": P["A"]["mean"], "clusters": P["A"]["n"], "outcome": P["outcome"]}), "id": "P (v13)", "where": "Bots"}]
+        out.append({"id": "v13", "title": "Lo strangle del bot dopo un crollo di BTC", "date": "9 dicembre 2026",
+                    "question": "Lo strangle BTC del bot, venduto nella settimana dopo un crollo oltre 3σ, rende diversamente dalle altre settimane?",
+                    "prereg": "docs/PREREGISTRAZIONE_v13.md", "report": "docs/V13_STORICO.md", "rows": rows})
     v7 = BASE / "config" / "validation_v7_esame.json"
     if v7.exists():
         res = json.loads(v7.read_text())["results"]

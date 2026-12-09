@@ -102,3 +102,14 @@ Lo strangle coperto da maker (DH2m) rifatto sulle barre orarie del perpetuo, con
 | 08:00 + emergenza oltre 0,2 di delta netto | +0,64% | 1,5 | −15,3% | −7,9% | +5,7% | −14% |
 
 La prima riga ridà esattamente il risultato della seconda prova: il motore orario è coerente con quello giornaliero. La copertura d'emergenza scattava in media 3,8 volte per entrata e peggiorava sia la media sia la coda. Chi vende uno strangle perde quando il prezzo va avanti e indietro, e coprire in fretta dopo ogni scossone fissa quelle perdite. Per questo è stata tolta dal bot prima della prima entrata (`config/vol_bot_v2.json`, voce `changed`). Non sono state provate altre soglie, per non scegliere la migliore a posteriori.
+
+## Quinta prova: dopo un crollo di BTC (9 dicembre, pre-registrata come v13)
+
+Le settimane con un crollo di BTC oltre 3σ nei 7 giorni prima del lunedì contro tutte le altre, sullo strangle coperto da maker (DH2m). Regole in `docs/PREREGISTRAZIONE_v13.md`, script `scripts/research/vol_backtest5.py`, resoconto `docs/V13_STORICO.md`.
+
+| BTC | Entrate | Medio | Peggiore |
+|---|---|---|---|
+| Dopo un crollo | 18 | +2,22% | −3,7% |
+| Le altre | 262 | +0,71% | −11,1% |
+
+Differenza +1,50%, t +0,49: nessuna differenza dimostrata, e il bot resta com'è. Il verso è quello di F3: dopo la paura si vende meglio, non peggio.
