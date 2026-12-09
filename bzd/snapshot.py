@@ -484,6 +484,30 @@ def studies_part():
         out.append({"id": "v12", "title": "Dopo un crollo cripto oltre 3σ", "date": "9 dicembre 2026",
                     "question": "Dopo un giorno in cui una cripto scende più di 3 volte la sua volatilità normale, il prezzo continua a scendere nei 5 giorni dopo? Nata su BTC, provata su ETH e SOL.",
                     "prereg": "docs/PREREGISTRAZIONE_v12.md", "report": "docs/V12_STORICO.md", "rows": rows})
+    v21 = BASE / "config" / "validation_v21_storico.json"
+    if v21.exists():
+        r = json.loads(v21.read_text())
+        rows = [{**study_row("P", {"reading": "mossa del perpetuo di un'azione nel fine settimana, almeno 2%", "rule": "dall'apertura alla chiusura del lunedì, nella direzione del fine settimana", "trade": "long o short", "horizon": "1 giorno"},
+                             {"mean": r["mean_event"], "mean_net": r["mean_weekend"], "p": r["p"], "clusters": r["weekends"], "outcome": r["outcome"]}), "id": "P (v21)", "where": "Chi compra"}]
+        out.append({"id": "v21", "title": "Il fine settimana delle azioni su Hyperliquid", "date": "9 dicembre 2026",
+                    "question": "Quando il perpetuo di un'azione si muove nel fine settimana, il lunedì dopo l'apertura il titolo continua o torna indietro?",
+                    "prereg": "docs/PREREGISTRAZIONE_v21.md", "report": "docs/V21_STORICO.md", "rows": rows})
+    v20 = BASE / "config" / "validation_v20_storico.json"
+    if v20.exists():
+        r = json.loads(v20.read_text())
+        rows = [{**study_row("P", {"reading": "funding di Hyperliquid contro Binance, 7 giorni", "rule": "differenza oltre il 10% l'anno: short dove paga di più, long dove paga di meno", "trade": "carry, neutrale", "horizon": "giornaliero"},
+                             {"mean": r["mean_month"], "mean_net": r["year"], "p": r["p"], "clusters": r["months"], "outcome": r["outcome"]}), "id": "P (v20)", "where": "Chi compra"}]
+        out.append({"id": "v20", "title": "Il funding tra Hyperliquid e Binance", "date": "9 dicembre 2026",
+                    "question": "Quando la stessa moneta paga un funding diverso su Hyperliquid e su Binance, prendere la differenza rende più dei T-bill, al netto dei costi?",
+                    "prereg": "docs/PREREGISTRAZIONE_v20.md", "report": "docs/V20_STORICO.md", "rows": rows})
+    v19 = BASE / "config" / "validation_v19_storico.json"
+    if v19.exists():
+        r = json.loads(v19.read_text())
+        rows = [{**study_row("P", {"reading": "perpetuo appena quotato su Hyperliquid", "rule": "due giorni dopo la quotazione short sulla moneta e long su BTC, 30 giorni", "trade": "short coperto", "horizon": "30 giorni"},
+                             {"mean": r["mean_event"], "mean_net": r["mean_month"], "p": r["p"], "clusters": r["months"], "outcome": r["outcome"]}), "id": "P (v19)", "where": "Chi compra"}]
+        out.append({"id": "v19", "title": "Short sulle monete appena quotate", "date": "9 dicembre 2026",
+                    "question": "Le monete appena quotate su Hyperliquid scendono nel primo mese rispetto a BTC, abbastanza da pagare funding e costi?",
+                    "prereg": "docs/PREREGISTRAZIONE_v19.md", "report": "docs/V19_STORICO.md", "rows": rows})
     v18 = BASE / "config" / "validation_v18_storico.json"
     if v18.exists():
         r18 = json.loads(v18.read_text())

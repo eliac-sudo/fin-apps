@@ -1,0 +1,16 @@
+{
+  "version": "v20",
+  "frozen_on": "2026-12-09",
+  "question": "Does collecting the funding difference between Hyperliquid and Binance on the same coin (short where funding is higher, long where it is lower) beat T-bills?",
+  "origin": "Research note docs/RICERCA_MERCATI_NUOVI.md (idea 2). Before freezing only the list of coins and whether Binance lists them was checked; no funding or returns were computed.",
+  "universe": "every perpetual of Hyperliquid's main market (delisted included) whose first daily candle is before 2024-01-01 and whose name + 'USDT' has Binance USD-M funding history reaching back to 2024-01-01; names with Hyperliquid's 'k' thousand prefix are left out",
+  "period": "daily decisions from 2024-01-08 to 2026-11-30",
+  "signal": "each day at 00:00 UTC, for each coin: s = (Hyperliquid funding summed over the previous 7 days - Binance funding summed over the same 7 days) x 365/7",
+  "position": "if s > +10%: short on Hyperliquid and long on Binance, same notional; if s < -10%: the opposite; otherwise flat",
+  "day_return": "per unit of notional, for the side held: funding received minus funding paid over the day on the two venues, plus the price legs (daily opens of each venue, 00:00 to 00:00), minus 0.1% of notional per leg each time a leg opens or closes",
+  "capital": "notional x 0.5 (each leg at 4x, margin 25% of notional on each venue); every coin gets an equal share of capital whether open or flat; idle capital earns nothing",
+  "measure": "monthly portfolio return on capital minus the T-bill (DTB3 / 12)",
+  "test": "one-sided t-test on monthly excess, H0: mean <= 0, alpha 0.05",
+  "descriptive": ["share of coin-days open", "funding part and price part", "by year", "per coin", "worst month"],
+  "run": "python -m bzd.v20 storico --confirm, once"
+}

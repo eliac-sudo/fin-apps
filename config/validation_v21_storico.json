@@ -1,0 +1,21 @@
+{
+ "config_sha256": "04b27b17f04f2ab7702d8442333c3e6974de2b460eb3082ff886523ea9983e85",
+ "run_at": "2026-12-09T16:32:53+00:00",
+ "markets": 93,
+ "market_weekends": 2090,
+ "events": 766,
+ "weekends": 30,
+ "mean_weekend": -0.0011584171130171186,
+ "mean_event": -0.001155488233931862,
+ "t": -0.3178053930987785,
+ "p": 0.7529097272488845,
+ "outcome": "non supportata",
+ "direction": "torna indietro",
+ "share_weekends_continue": 0.6333333333333333,
+ "median_share_of_move_in_open": 1.0247583111895608,
+ "corr_gap_w": 0.9548418392748339,
+ "big_events": 240,
+ "big_mean": -4.1402960723057695e-05,
+ "first": "2026-05-18",
+ "last": "2026-12-07"
+}
