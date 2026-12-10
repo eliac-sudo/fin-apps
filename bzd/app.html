@@ -324,6 +324,10 @@ html[data-theme=kangtao] nav button[aria-selected=true]{box-shadow:0 0 16px -4px
 .btip{position:absolute;display:none;max-width:270px;padding:8px 10px;background:rgba(10,0,4,.92);border:1px solid #ff2a4a;box-shadow:0 0 14px rgba(255,20,50,.45);font-size:12.5px;color:#ffe;pointer-events:none;z-index:2}.btip b{display:block;color:#ff4d66;font:700 12px "Orbitron",var(--head);letter-spacing:.1em;margin-bottom:3px}.btip .tiny{color:rgba(255,200,205,.7);margin-top:4px}
 @media (prefers-reduced-motion:reduce){.bscan{animation:none}}
 .fams{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px;margin-top:8px}.fam{border:1px solid var(--grid);border-radius:6px;padding:8px 10px}
+.byzmini{padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;cursor:pointer}.byzhead{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.byzhead b{font-size:13px}
+.byzlamps{display:flex;flex-wrap:wrap;gap:4px 10px;flex:1}.byzlamp{display:inline-flex;gap:4px;align-items:center;font-size:11.5px;padding:2px 6px;border-radius:var(--radius);background:var(--surface2)}
+.byzlamp .dots{display:inline-flex;gap:2px}.byzlamp i{width:7px;height:7px;border-radius:50%;background:var(--axis);opacity:.45}.byzlamp i.ok{background:var(--good);opacity:1;box-shadow:0 0 5px var(--good)}
+.byzlamp.on{outline:1px solid var(--good)}.byzlamp.on i{animation:byzblink 1.6s ease-in-out infinite}@keyframes byzblink{50%{opacity:.5}}
 /* "Altro": the lab tabs (Test, AIsetups, Piano, Bots, Motore) in a small menu */
 nav{flex-wrap:wrap;align-items:center;row-gap:4px}
 nav .more{position:relative;display:inline-flex}
@@ -693,14 +697,23 @@ function liqCard(){const L=D.liquidity;if(!L||!L.macro)return null;const M=L.mac
     el("h3",{style:"margin-top:12px"},"Mercato per mercato"),
     el("p",{class:"tiny",style:"margin:2px 0 6px"},"Volumi e impatto dalle sedute giornaliere (per i futures il volume in contratti; le coppie forex non hanno volumi). Spread e profondità dal book di Hyperliquid, un'istantanea all'ora"+(since?" dal "+short(since)+": storico ancora breve, il confronto è con la mediana di questi giorni":"")+". Clicca un mercato per la sua pagina. Impatto alto: ",tb("LIQ_IMPACT")),
     Table(cols,rows,{sort:"score",dir:1,onRow:m=>openAsset(m.market),maxH:260}))}
-function byzCard(){const rows=D.markets.filter(m=>m.byz&&hit(m)).sort((a,b)=>(b.byz.fired-a.byz.fired)||(b.byz.met-a.byz.met)||(b.byz.fall_pct-a.byz.fall_pct)),fired=rows.filter(m=>m.byz.fired);if(!rows.length)return null;
+function byzRows(all){return D.markets.filter(m=>m.byz&&(all||hit(m))).sort((a,b)=>(b.byz.fired-a.byz.fired)||(b.byz.met-a.byz.met)||(b.byz.fall_pct-a.byz.fall_pct))}
+function byzCard(){const rows=byzRows(false),fired=rows.filter(m=>m.byz.fired);if(!rows.length)return null;
+  const lights=m=>el("span",{class:"byzlamp"+(m.byz.fired?" on":""),title:m.label+": "+m.byz.conditions.map(c=>(c.ok?"✓ ":"✗ ")+c.short).join(" · ")},el("span",{class:"byzname"},m.label),el("span",{class:"dots"},m.byz.conditions.map(c=>el("i",{class:c.ok?"ok":""}))));
+  const open=()=>byzDetail();
+  return el("section",{class:"card link byzmini",role:"button",tabindex:"0",title:"Clicca per la tabella completa",onclick:open,onkeydown:e=>{if(e.key==="Enter")open()}},
+    el("div",{class:"byzhead"},el("b",null,"🟢 BZD, la capitolazione"),el("span",{class:"tiny"},fired.length?"scatta su "+fired.map(m=>m.label).join(", "):"non scatta: più vicino "+rows[0].label+" ("+rows[0].byz.met+" su 4)"),el("span",{class:"tag",title:"Regola scelta il 7 novembre 2026 guardando la storia: non è mai stata provata su dati nuovi"},"non testata")),
+    el("div",{class:"byzlamps"},rows.map(lights)),
+    el("span",{class:"tiny muted"},"4 luci: asset forte · prezzo · volatilità · tempo. Apri →"))}
+function byzDetail(){const d=$("#dlg");hideTip();const rows=byzRows(true),fired=rows.filter(m=>m.byz.fired);
   const cell=c=>el("div",{class:"ccell"+(c.ok?" ok":""),title:c.label+": "+c.detail},el("b",null,c.ok?"✓":"✗"),el("span",null,c.short));
-  return el("section",{class:"card"},el("div",{class:"selectline"},el("h2",null,"🟢 BZD: la capitolazione"),el("span",{class:"tag",title:"Regola scelta il 7 novembre 2026 guardando la storia: non è mai stata provata su dati nuovi"},"regola nuova, non testata")),
+  d.replaceChildren(el("div",{style:"display:flex;justify-content:space-between;align-items:baseline;gap:10px"},el("div",{class:"mid"},"🟢 BZD: la capitolazione"),closeBtn(d)),el("div",{class:"selectline"},el("span",null),el("span",{class:"tag",title:"Regola scelta il 7 novembre 2026 guardando la storia: non è mai stata provata su dati nuovi"},"regola nuova, non testata")),
     el("p",{class:"sub",style:"margin:2px 0 8px;max-width:900px"},"Scatta solo quando ci sono tutte e quattro: un ",el("b",null,"asset forte")," (cripto grandi, indici USA, metalli) ",el("b",null,"è sceso moltissimo")," (capitolazione di prezzo), poi ",el("b",null,"la volatilità si è spenta")," e ",el("b",null,"il prezzo va di lato da settimane")," senza nuovi minimi (capitolazione di tempo). È raro: nella storia è scattato su BTC tra agosto 2022 e gennaio 2023 e sull'S&P 500 a giugno 2009, ma anche sull'argento nel 2012-13, che poi è sceso ancora."),
     fired.length?el("div",{class:"notice"},"🟢 BZD adesso su "+fired.map(m=>m.label).join(", ")+"."):el("p",{class:"small",style:"margin:0 0 8px"},el("b",null,"Adesso non scatta su nessun asset. "),"Il più vicino è "+rows[0].label+", con "+rows[0].byz.met+" condizioni su 4."),
     el("div",{class:"tw"},el("div",{class:"byzgrid"},el("span",{class:"tiny"},"Asset"),...["1 · Asset forte","2 · Prezzo","3 · Volatilità","4 · Tempo"].map(t=>el("span",{class:"tiny"},t)),
-      ...rows.flatMap(m=>[el("button",{class:"linkish",style:"text-align:left",onclick:()=>openAsset(m.market)},m.label+(m.byz.fired?" 🟢":"")),...m.byz.conditions.map(cell)]))),
-    el("p",{class:"tiny",style:"margin:6px 2px 0"},"1: il massimo da cui è sceso era il più alto dei 3 anni prima. 2: almeno −20% e tra il 10% dei cali più profondi della sua storia. 3: volatilità a 20 sedute dimezzata rispetto al picco del calo e nel terzo più basso di 2 anni. 4: nessun nuovo minimo da 40 sedute, con un'oscillazione non oltre un terzo del calo. Passa sopra una casella per i numeri."))}
+      ...rows.flatMap(m=>[el("button",{class:"linkish",style:"text-align:left",onclick:()=>{d.close();openAsset(m.market)}},m.label+(m.byz.fired?" 🟢":"")),...m.byz.conditions.map(cell)]))),
+    el("p",{class:"tiny",style:"margin:6px 2px 0"},"1: il massimo da cui è sceso era il più alto dei 3 anni prima. 2: almeno −20% e tra il 10% dei cali più profondi della sua storia. 3: volatilità a 20 sedute dimezzata rispetto al picco del calo e nel terzo più basso di 2 anni. 4: nessun nuovo minimo da 40 sedute, con un'oscillazione non oltre un terzo del calo. Passa sopra una casella per i numeri. Clicca un asset per la sua scheda."));d.showModal()}
+
 const CLASS_ICON={crypto:"🪙",equities:"📊",bonds:"🏛️",commodities:"🛢️",fx:"💱",world:"🌍",bonds_eu:"🇪🇺",credit:"💳"};
 const heatColor=h=>{const n=bin(h);return n===2?"var(--muted)":`var(--h${n})`};
 const heatTint=h=>h==null?null:h>=60?"background:var(--down)":h<40?"background:var(--cold)":null;
@@ -749,7 +762,7 @@ oggi(){
     el("div",{class:"chipv",style:`background:var(--h${n});color:var(--i${n});margin-top:3px`},bandWord(c.band)),
     spark(c.history,col),el("div",{class:"tiny"},"▲ "+c.hottest.label+" "+fmt(c.hottest.heat)+"  ▼ "+c.coldest.label+" "+fmt(c.coldest.heat)),el("div",{class:"tiny",style:"margin-top:1px;color:var(--ink2)"},c.why))})),
   el("p",{class:"tiny",style:"margin:5px 2px 0"},"La forza va da 0 a 100 e confronta ogni mercato con la sua storia: 50 è la sua norma, sotto 20 è ipervenduto, sopra 80 ipercomprato. Nei riquadri la curva mostra gli ultimi 4 mesi, con la fascia della norma in grigio. Clicca un gruppo per capire cosa lo muove. Descrive la situazione e non prevede il futuro."),
-  zoneTable(),byzCard(),liqCard(),
+  zoneTable(),byzCard(),
   el("section",{class:"grid",style:"grid-template-columns:minmax(0,5fr) minmax(0,6fr)"},
     el("div",{class:"card"},el("div",{style:"display:flex;justify-content:space-between;gap:8px;align-items:center"},el("h2",null,"Chi si è mosso di più"),el("div",{class:"seg"},["1g","7g","30g"].map(p=>el("button",{"aria-pressed":String(p===moverWindow),onclick:()=>{moverWindow=p;render()}},p)))),el("div",{style:"margin-top:6px"},movers(D.markets.filter(hit),moverWindow))),
     el("div",{class:"card"},el("h2",null,"Forza e prezzo a confronto"),el("p",{class:"sub",style:"margin:2px 0 2px"},"In basso a sinistra i mercati deboli e vicini ai minimi dell'anno, in alto a destra quelli forti e vicini ai massimi. Clicca un punto per aprirlo."),scatter(D.markets.filter(m=>m.position&&m.heat!=null&&hit(m))))),
@@ -763,7 +776,8 @@ oggi(){
         return el("button",{class:"tile",style:`background:var(--h${n});color:var(--i${n})`,onclick:()=>detail(m),onpointermove:e=>showTip(e,el("strong",null,m.label+": "+BANDS[n].word),"Forza "+fmt(m.heat)+", "+sgn(m.heat_change_7d)+" in 7 giorni",el("div",{class:"muted"},"Pesano di più: "+mainDrivers(m).join(" e ")),el("div",{class:"muted"},"Clicca per la spiegazione")),onpointerleave:hideTip},el("span",null,m.label),el("div",{style:"white-space:nowrap"},el("strong",null,fmt(m.heat)),el("em",null,BANDS[n].short)))}))):null}),heatLegend()),
   el("section",{class:"card"},el("div",{class:"selectline"},el("h2",null,"Cosa è caro e cosa è economico"),el("span",{class:"tiny"},"Comprare in basso nell'anno: ",tb("POS"))),el("p",{class:"sub"},"Dove si trova il prezzo rispetto al suo ultimo anno: a sinistra, in verde, vicino ai minimi; a destra, in rosso, vicino ai massimi. Non dice quanto vale davvero un mercato, e un prezzo basso può scendere ancora."),
     el("div",{class:"grid g2",style:"gap:26px"},el("div",null,el("h3",{style:"margin-bottom:3px"},"💚 Vicini ai minimi dell'anno"),pos.slice(0,5).map(strip)),el("div",null,el("h3",{style:"margin-bottom:3px"},"❤️ Vicini ai massimi dell'anno"),pos.slice(-5).reverse().map(strip))),
-    )
+    ),
+  liqCard()
   ]},
 opzioni(){
   const lab=(D.lab||[]).filter(b=>!b.error);if(!lab.length)return el("p",{class:"notice bad"},"Dati sulle opzioni non disponibili.");
