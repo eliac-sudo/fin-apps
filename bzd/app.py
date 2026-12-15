@@ -52,18 +52,30 @@ def strategie_view():
     return _st["data"]
 
 
-_map = {"at": 0, "data": None}
+_map = {"at": 0, "data": None, "busy": False}
 
 
-def mappa_view():
-    """PortWatch moves once a day and lags 4 days: 3 hours of cache. A part that fails keeps what the last good read had."""
+def _map_refresh():
     from . import mappa as MP
-    if time.time() - _map["at"] > 3 * 3600 or _map["data"] is None:
+    try:
         new, old = MP.view(), _map["data"] or {}
         for k in ("ports", "chokepoints", "disruptions"):
             if new.get(k) is None and old.get(k) is not None:
                 new[k] = old[k]
         _map["data"], _map["at"] = new, time.time()
+    finally:
+        _map["busy"] = False
+
+
+def mappa_view():
+    """PortWatch moves once a day and lags 4 days: 3 hours of cache. It can take a minute or two, so a stale view is served while a
+    thread reads the new one; a part that fails keeps what the last good read had."""
+    if _map["data"] is None:
+        _map["busy"] = True
+        _map_refresh()
+    elif time.time() - _map["at"] > 3 * 3600 and not _map["busy"]:
+        _map["busy"] = True
+        threading.Thread(target=_map_refresh, daemon=True).start()
     return _map["data"]
 
 
