@@ -337,6 +337,12 @@ nav .morehead{padding:2px 8px 4px;color:var(--muted);text-transform:uppercase;le
 html[data-theme=militech] nav .more{flex:1}html[data-theme=militech] nav .morebtn{flex:1;text-align:center}
 html[data-theme=kangtao] nav .morepop{position:static;box-shadow:none;margin-top:4px}
 @media (max-width:600px){nav .morepop{right:auto;left:0}}
+.worldmap .cty{cursor:pointer}.worldmap path.cty:hover{stroke:var(--ink);stroke-width:1}.worldmap .route{pointer-events:stroke}
+.worldmap .evt{animation:evtpulse 1.6s ease-in-out infinite}@keyframes evtpulse{50%{fill-opacity:.25}}
+.mapwrap{overflow-x:auto}.mapwrap svg{min-width:640px;display:block}
+.maplegend{display:flex;flex-wrap:wrap;gap:4px 12px;margin:6px 0}.maplegend i{display:inline-block;width:12px;height:10px;margin-right:4px;vertical-align:middle}
+.mapdetail{margin-top:8px;padding:8px 10px;background:var(--surface2)}.mapdetail h3{margin:0 0 4px}
+.maptiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}.maptile{display:flex;flex-direction:column;gap:2px;padding:6px 8px;background:var(--surface2)}
 </style>
 </head>
 <body>
@@ -560,9 +566,9 @@ function drawLabels(){const box=$("#lbBox");if(!box||!LB)return;if(LB.error){box
     el("div",{class:"chips"},LB.labels.map(l=>el("button",{class:"chip",onclick:()=>sendLabel(t.id,l)},names[l]||l))),LB.failed?el("p",{class:"notice bad"},"Non salvata, riprova."):"")}
 /* everyday tabs first; the lab (tests, model proposals, plan, bots, engine) after a divider, smaller */
 const TABS=[["oggi","Oggi"],["tecnica","Analisi tecnica"],["opzioni","Opzioni"],["sentiment","Sentiment"],["chi","Chi compra"],["previsioni","Previsioni"],["alert","Alert"],
-  ["test","Test"],["strategie","Strategie"],["aisetups","AIsetups"],["classifiche","Classifiche"],["piano","Piano"],["bots","Bots"],["motore","Motore"]];
+  ["test","Test"],["strategie","Strategie"],["mappa","MAP"],["aisetups","AIsetups"],["classifiche","Classifiche"],["piano","Piano"],["bots","Bots"],["motore","Motore"]];
 let NAVMORE=false;addEventListener("click",()=>{if(NAVMORE){NAVMORE=false;render()}});
-const LAB_TABS=new Set(["test","strategie","aisetups","classifiche","piano","bots","motore"]);
+const LAB_TABS=new Set(["test","strategie","mappa","aisetups","classifiche","piano","bots","motore"]);
 const PARTS={slancio:"Slancio",rsi:"RSI",estensione:"Distanza dalla media",funding:"Funding",oi:"Leva (OI)",posizionamento:"Speculatori",calma:"Calma (volatilità bassa)"};
 const BANDS=[
   {word:"ipervenduto",short:"ipervenduto",range:"0–19",brief:"Venduto forte e in fretta: quasi tutto è ai minimi della sua storia.",long:"Quasi tutti i fattori sono ai minimi rispetto alla storia di questo mercato: è stato venduto forte e in fretta, e chi usava la leva è già in buona parte uscito. Lo spazio per nuove vendite forzate si riduce, ma un mercato così può continuare a scendere: non è un segnale d'acquisto."},
@@ -956,6 +962,59 @@ strategie(){
   return [el("p",{class:"hero"},"Strategie: quello che ha retto"),
     el("p",{class:"sub"},"Le due famiglie che hanno retto nei test, funding e monete nuove, con i dati di oggi. È informazione, non un segnale: nessuna strategia è ancora confermata sui dati futuri. Aggiornato il "+new Date(d.at).toLocaleString("it-IT",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})+"."),
     fund,lst,pr,errs].filter(Boolean)},
+mappa(){
+  if(!MP.data||!MP.world){loadMap();return el("p",{class:"muted"},"Leggo porti, stretti e noli…")}
+  if(MP.data.error)return el("p",{class:"notice bad"},"La pagina non è disponibile: riprova tra poco.");
+  const d=MP.data,P=d.ports,K=MP.kind,kname=MAP_KINDS.find(k=>k[0]===K)[1].toLowerCase();
+  const day=s=>s?new Date(s+"T00:00:00Z").toLocaleDateString("it-IT",{day:"numeric",month:"short"}):"–";
+  const pc=v=>v==null?el("span",{class:"muted"},"–"):el("span",{class:v>0?"pos":v<0?"neg":"muted"},sgn(v*100,1)+"%");
+  const mt=t=>t==null?"–":t>=1e9?fmt(t/1e9,2)+" mld t":t>=1e6?fmt(t/1e6,1)+" mln t":fmt(t/1e3,0)+" mila t";
+  const nameOf=iso=>(MP.world.find(c=>c.iso===iso)||{}).name;
+  const tools=el("div",{class:"chips",style:"margin:6px 0 8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center"},
+    ...MAP_KINDS.map(([k,t])=>el("button",{class:"chip","aria-pressed":String(k===K),onclick:()=>{MP.kind=k;render()}},t)),
+    el("span",{class:"seg",style:"margin-left:auto"},...[["rotte","Rotte"],["stretti","Stretti"],["eventi","Eventi"]].map(([k,t])=>el("button",{"aria-pressed":String(MP.layers[k]),onclick:()=>{MP.layers[k]=!MP.layers[k];render()}},t))));
+  const T=P&&P.total&&P.total[K];
+  const legend=el("div",{class:"maplegend tiny"},
+    el("span",null,el("i",{style:"background:color-mix(in srgb,var(--crit) 85%,var(--surface2))"}),"−30% o meno"),el("span",null,el("i",{style:"background:color-mix(in srgb,var(--crit) 30%,var(--surface2))"}),"in calo"),
+    el("span",null,el("i",{style:"background:color-mix(in srgb,var(--good) 30%,var(--surface2))"}),"in crescita"),el("span",null,el("i",{style:"background:color-mix(in srgb,var(--good) 85%,var(--surface2))"}),"+30% o più"),
+    el("span",null,el("i",{style:"background:var(--surface2)"}),"pochi dati"),
+    ...Object.entries(ROUTE_COL).map(([k,c])=>el("span",null,el("i",{style:`background:${c};height:3px`}),"rotta "+k)),
+    el("span",null,el("i",{style:"background:var(--y);border-radius:50%"}),"stretto"),el("span",null,el("i",{style:"background:var(--crit);border-radius:50%"}),"evento"));
+  const mapCard=el("section",{class:"card"},
+    el("h2",null,"Tonnellate nei porti, "+kname+": ultimi "+(P?P.window:30)+" giorni contro un anno fa"),
+    P?el("p",{class:"small",style:"margin:2px 0 6px"},"Dal "+day(P.first)+" al "+day(P.last)+". Mondo: ",el("b",null,T?mt(T.tons):"–")," caricate e scaricate, ",T?pc(T.change):"–"," rispetto agli stessi giorni dell'anno prima. Tocca un paese o uno stretto per i dettagli."):el("p",{class:"notice bad"},"Dati dei porti non disponibili."),
+    tools,el("div",{class:"mapwrap"},mapSvg()),legend,mapDetail(pc,mt));
+  let movers=null;
+  if(P){const big=P.countries.filter(c=>c[K].change!=null).sort((a,b)=>b[K].tons_before-a[K].tons_before).slice(0,30);
+    const cols=[{k:"name",label:"Paese",cell:r=>nameOf(r.iso)||r.name},{k:"tons",label:"Tonnellate",num:true,cell:r=>mt(r[K].tons)},{k:"ch",label:"Un anno fa",num:true,cell:r=>pc(r[K].change)}];
+    const by=f=>[...big].sort((a,b)=>f*(a[K].change-b[K].change)).slice(0,5);
+    movers=el("section",{class:"card"},el("h2",null,"Tra i 30 paesi più grandi"),
+      el("div",{class:"grid g2"},el("div",null,el("h3",null,"Più in calo"),Table(cols,by(1),{onRow:r=>{MP.sel={type:"paese",iso:r.iso};render();scrollTo(0,0)}})),
+        el("div",null,el("h3",null,"Più in crescita"),Table(cols,by(-1),{onRow:r=>{MP.sel={type:"paese",iso:r.iso};render();scrollTo(0,0)}}))),
+      el("p",{class:"tiny",style:"margin:6px 0 0"},"Grandi = più tonnellate di "+kname+" un anno fa. Le stime vengono dalle posizioni AIS delle navi e dal loro pescaggio: sono indicative, non dati doganali."))}
+  let world=null;
+  if(P&&P.world){const W=P.world,roll=v=>v.map((_,i)=>{if(i<6)return null;const s=v.slice(i-6,i+1);return s.some(x=>x==null)?null:s.reduce((a,b)=>a+b,0)/7/1e6});
+    const a=roll(W[K].now).slice(6),b=roll(W[K].before).slice(6),dates=W.dates.slice(6);
+    world=el("section",{class:"card"},el("h2",null,"Mondo, "+kname+": milioni di tonnellate al giorno"),
+      lineChart([{name:"Quest'anno",dates,values:a,color:"var(--s1)"},{name:"Un anno prima",dates,values:b,color:"var(--muted)"}],{height:170,W:640,digits:0}),
+      el("p",{class:"tiny",style:"margin:4px 0 0"},"Media di 7 giorni. L'anno prima è allineato sugli stessi giorni della settimana."))}
+  const tr=d.transport&&d.transport.length?el("section",{class:"card"},el("h2",null,"Quanto costa trasportare"),
+    el("p",{class:"small",style:"margin:2px 0 8px"},"I prezzi di mercato del trasporto via mare: salgono quando le navi scarseggiano o fanno giri più lunghi."),
+    el("div",{class:"maptiles"},...d.transport.map(t=>el("div",{class:"maptile",title:t.what},el("b",null,t.name),el("span",{class:"tiny muted"},t.symbol+" · "+fmt(t.price,t.price<100?2:0)+" "+(t.currency||"")),
+      miniLine(t.values,(t.m3||0)>=0?"var(--good)":"var(--crit)"),el("span",{class:"tiny"},"1 mese ",pc(t.m1)," · 3 mesi ",pc(t.m3)," · 1 anno ",pc(t.y1))))),
+    el("p",{class:"tiny",style:"margin:6px 0 0"},"BDRY e BWET seguono i future sui noli delle rinfuse secche e delle petroliere; ZIM, Maersk e Hapag-Lloyd sono compagnie di container. Fonte: Yahoo.")):null;
+  const ev=(d.disruptions||[]);
+  const evCard=el("section",{class:"card"},el("h2",null,"Eventi che hanno toccato i porti"),
+    ev.length?Table([{k:"from",label:"Dal",cell:r=>day(r.from)},{k:"name",label:"Evento",wrap:true,cell:r=>el("span",null,el("b",null,EV_TYPE[r.type]||r.type)," ",r.country||"")},{k:"level",label:"Allerta",cell:r=>el("span",{class:r.level==="RED"?"neg":null},LEVEL[r.level]||r.level)},{k:"ports",label:"Porti",num:true},{k:"severity",label:"Intensità",wrap:true,cell:r=>el("span",{class:"tiny"},r.severity||"")}],ev,{maxH:240}):el("p",{class:"small muted"},"Nessun evento negli ultimi sei mesi."),
+    el("p",{class:"tiny",style:"margin:6px 0 0"},"Terremoti, cicloni, alluvioni e altri eventi naturali vicino ai porti, dal database di PortWatch (allerte GDACS). Non ci sono guerre, attacchi o scioperi."));
+  const ck=d.chokepoints||[];
+  const ckCard=ck.length?el("section",{class:"card"},el("h2",null,"Gli stretti"),
+    Table([{k:"name",label:"Stretto",cell:r=>el("b",null,CK_IT[r.name]||r.name)},{k:"ships",label:"Navi l'anno",num:true,cell:r=>fmt(r.ships)},{k:"tank",label:"Petroliere",num:true,cell:r=>fmt(100*r.mix.petroliere/r.ships,0)+"%"},{k:"cont",label:"Container",num:true,cell:r=>fmt(100*r.mix.container/r.ships,0)+"%"},{k:"goods",label:"Merci principali",wrap:true,cell:r=>el("span",{class:"tiny"},r.goods.map(g=>GOODS_IT[g]||g).join(", "))}],[...ck].sort((a,b)=>b.ships-a.ships),{maxH:260,onRow:r=>{MP.sel={type:"stretto",name:r.name};render();scrollTo(0,0)}}),
+    el("p",{class:"tiny",style:"margin:6px 0 0"},"Medie annue di PortWatch. Il FMI ha chiuso i passaggi giorno per giorno dietro un token: per ora la mappa non dice se uno stretto è rallentato oggi.")):null;
+  const errs=Object.keys(d.errors||{}).length?el("p",{class:"tiny"},"Fonti con problemi: "+Object.keys(d.errors).join(", ")):null;
+  return [el("p",{class:"hero"},"MAP: il commercio via mare"),
+    el("p",{class:"sub"},"Dove passano le merci e dove rallentano: navi e tonnellate nei porti di ogni paese (IMF PortWatch, circa 4 giorni di ritardo), le rotte principali, gli stretti e quanto costa il trasporto. È informazione, non un segnale: nessuno di questi dati è stato testato. Aggiornato il "+new Date(d.at).toLocaleString("it-IT",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})+"."),
+    mapCard,el("div",{class:"grid g2"},movers,world),tr,el("div",{class:"grid g2"},evCard,ckCard),errs].filter(Boolean)},
 classifiche(){
   if(!CL.data){loadCl();return el("p",{class:"muted"},"Leggo le classifiche…")}
   if(CL.data.error||CL.data.missing)return el("p",{class:"notice bad"},"Le classifiche non sono ancora pronte: il server le aggiorna ogni 4 ore.");
@@ -1444,6 +1503,43 @@ async function loadFc(){try{const r=await fetch("/api/forecasts");FC.data=r.ok?a
 /* AIsetups: the model's proposals and how they went, read-only */
 const AIS={data:null};
 const CL={data:null,sec:"azioni"};
+/* MAP: sea trade on a world map, read-only */
+const MP={data:null,world:null,kind:"tutto",layers:{rotte:true,stretti:true,eventi:true},sel:null};
+async function loadMap(){if(MP.loading)return;MP.loading=true;try{const [a,b]=await Promise.all([fetch("/api/mappa"),MP.world?null:fetch("/api/mappa/mondo")]);MP.data=a.ok?await a.json():{error:true};if(b)MP.world=b.ok?await b.json():[]}catch(e){MP.data={error:true};MP.world=MP.world||[]}MP.loading=false;if(tab==="mappa")render()}
+const MAP_KINDS=[["tutto","Tutte le navi"],["container","Container"],["rinfuse","Rinfuse secche"],["petroliere","Petroliere"]];
+const ROUTE_COL={container:"var(--s1)",petrolio:"var(--s2)",rinfuse:"var(--s4)"};
+const EV_TYPE={EQ:"Terremoto",TC:"Ciclone",FL:"Alluvione",VO:"Eruzione",WF:"Incendi",DR:"Siccità",TS:"Tsunami"};
+const LEVEL={RED:"rossa",ORANGE:"arancione",GREEN:"verde"};
+const GOODS_IT={"Mineral Products":"petrolio, gas e minerali","Vegetable Products":"cereali e vegetali","Chemical & Allied Industries":"chimica","Machinery & Electrical":"macchinari ed elettronica","Metals":"metalli","Transportation":"mezzi di trasporto","Plastics / Rubbers":"plastica e gomma","Foodstuffs":"alimentari","Textiles":"tessili","Animal & Animal Products":"prodotti animali","Stone / Glass":"pietra e vetro","Wood & Wood Products":"legno e carta","Raw Hides, Skins, Leather, & Furs":"pelli","Footwear / Headgear":"calzature","Miscellaneous":"varie"};
+const CK_IT={"Suez Canal":"Canale di Suez","Panama Canal":"Canale di Panama","Bosporus Strait":"Bosforo","Bab el-Mandeb Strait":"Bab el-Mandeb","Malacca Strait":"Stretto di Malacca","Strait of Hormuz":"Stretto di Hormuz","Cape of Good Hope":"Capo di Buona Speranza","Gibraltar Strait":"Stretto di Gibilterra","Dover Strait":"Stretto di Dover","Oresund Strait":"Øresund","Taiwan Strait":"Stretto di Taiwan","Korea Strait":"Stretto di Corea","Tsugaru Strait":"Stretto di Tsugaru","Luzon Strait":"Stretto di Luzon","Lombok Strait":"Stretto di Lombok","Ombai Strait":"Stretto di Ombai","Bohai Strait":"Stretto di Bohai","Torres Strait":"Stretto di Torres","Sunda Strait":"Stretto della Sonda","Makassar Strait":"Stretto di Makassar","Magellan Strait":"Stretto di Magellano","Yucatan Channel":"Canale dello Yucatán","Windward Passage":"Passaggio Sopravento","Mona Passage":"Canale della Mona","Balabac Strait":"Stretto di Balabac","Bering Strait":"Stretto di Bering","Mindoro Strait":"Stretto di Mindoro","Kerch Strait":"Stretto di Kerč"};
+function mapSvg(){const W=1000,N=80,S=-58,H=Math.round(W*(N-S)/360),X=lo=>(lo+180)/360*W,Y=la=>(N-la)/360*W,K=MP.kind;
+  const P=MP.data.ports,by={};(P&&P.countries||[]).forEach(c=>by[c.iso]=c);
+  const g=svg("svg",{viewBox:`0 0 ${W} ${H}`,width:"100%",role:"img","aria-label":"Mappa del commercio via mare",class:"worldmap"});
+  g.append(svg("rect",{x:0,y:0,width:W,height:H,fill:"var(--page)"}));
+  const fill=ch=>ch==null?"var(--surface2)":`color-mix(in srgb, ${ch<0?"var(--crit)":"var(--good)"} ${Math.round(18+67*Math.min(1,Math.abs(ch)/.3))}%, var(--surface2))`;
+  for(const c of MP.world){const r=by[c.iso],k=r&&r[K],sel=MP.sel&&MP.sel.type==="paese"&&MP.sel.iso===c.iso;
+    const p=svg("path",{d:c.rings.map(rg=>"M"+rg.map(([lo,la])=>X(lo).toFixed(1)+" "+Y(la).toFixed(1)).join("L")+"Z").join(""),fill:fill(k&&k.change),stroke:sel?"var(--ink)":"var(--page)","stroke-width":sel?1.5:.5,class:"cty"},
+      svg("title",null,c.name+": "+(!k?"nessun dato":k.change==null?"pochi dati":sgn(k.change*100,1)+"% rispetto a un anno fa")));
+    p.addEventListener("click",()=>{MP.sel={type:"paese",iso:c.iso};render()});g.append(p)}
+  if(MP.layers.rotte)for(const r of MP.data.routes||[])for(const ln of r.lines)
+    g.append(svg("polyline",{points:ln.map(([lo,la])=>X(lo).toFixed(1)+","+Y(la).toFixed(1)).join(" "),fill:"none",stroke:ROUTE_COL[r.kind]||"var(--ink2)","stroke-width":1.6,"stroke-dasharray":"5 3","stroke-opacity":.85,class:"route"},svg("title",null,r.name+" (via "+r.via+")")));
+  if(MP.layers.stretti)for(const c of MP.data.chokepoints||[]){const sel=MP.sel&&MP.sel.type==="stretto"&&MP.sel.name===c.name;
+    const e=svg("circle",{cx:X(c.lon).toFixed(1),cy:Y(c.lat).toFixed(1),r:(2+Math.sqrt(c.ships)/40).toFixed(1),fill:"var(--y)","fill-opacity":.85,stroke:sel?"var(--ink)":"var(--page)","stroke-width":sel?2:1,class:"cty"},svg("title",null,(CK_IT[c.name]||c.name)+": "+fmt(c.ships)+" navi l'anno"));
+    e.addEventListener("click",()=>{MP.sel={type:"stretto",name:c.name};render()});g.append(e)}
+  if(MP.layers.eventi){const cut=new Date(Date.now()-30*864e5).toISOString().slice(0,10);
+    for(const e of MP.data.disruptions||[])if(e.lat!=null){const recent=(e.to||e.from)>=cut;
+      g.append(svg("circle",{cx:X(e.lon).toFixed(1),cy:Y(e.lat).toFixed(1),r:recent?6:4,fill:"var(--crit)","fill-opacity":recent?.9:.45,class:recent?"evt":null},svg("title",null,(EV_TYPE[e.type]||e.type)+" "+(e.country||"")+", dal "+e.from+(e.ports?" · "+e.ports+" porti":""))))}}
+  return g}
+function mapDetail(pc,mt){const s=MP.sel;if(!s)return null;const close=el("button",{class:"ghost",style:"float:right",onclick:()=>{MP.sel=null;render()}},"✕");
+  if(s.type==="paese"){const c=(MP.data.ports&&MP.data.ports.countries||[]).find(c=>c.iso===s.iso),name=(MP.world.find(w=>w.iso===s.iso)||{}).name||(c&&c.name)||s.iso;
+    return el("div",{class:"mapdetail"},close,el("h3",null,name),c?Table([{k:"k",label:"Navi",cell:r=>r[1]},{k:"calls",label:"Arrivi",num:true,cell:r=>fmt(c[r[0]].calls)},{k:"cb",label:"Un anno fa",num:true,cell:r=>fmt(c[r[0]].calls_before)},{k:"tons",label:"Tonnellate",num:true,cell:r=>mt(c[r[0]].tons)},{k:"ch",label:"Variazione",num:true,cell:r=>pc(c[r[0]].change)}],MAP_KINDS,{}):el("p",{class:"small muted"},"PortWatch non ha dati per questo paese (senza porti o troppo piccolo)."))}
+  const c=(MP.data.chokepoints||[]).find(c=>c.name===s.name);if(!c)return null;
+  return el("div",{class:"mapdetail"},close,el("h3",null,CK_IT[c.name]||c.name),
+    el("p",{class:"small",style:"margin:2px 0"},fmt(c.ships)+" navi l'anno: "+[["petroliere","petroliere"],["container","container"],["rinfuse","rinfuse secche"],["altro","altro"]].map(([k,t])=>fmt(100*c.mix[k]/c.ships,0)+"% "+t).join(", ")+"."),
+    c.goods.length?el("p",{class:"small",style:"margin:2px 0"},"Merci principali: "+c.goods.map(g=>GOODS_IT[g]||g).join(", ")+"."):null,
+    el("p",{class:"small",style:"margin:2px 0"},"Rotte che ci passano: "+((MP.data.routes||[]).filter(r=>r.via.toLowerCase().includes((CK_IT[c.name]||c.name).replace(/^(Stretto di |Canale di |Stretto della )/,"").toLowerCase().slice(0,6))).map(r=>r.name).join(", ")||"nessuna di quelle disegnate")+"."))}
+function miniLine(v,color){const W=200,H=40;if(!v||v.length<2)return el("div",{style:"height:40px"});const lo=Math.min(...v),hi=Math.max(...v),x=i=>W*i/(v.length-1),y=q=>2+(H-4)*(1-(q-lo)/(hi-lo||1));
+  return svg("svg",{viewBox:`0 0 ${W} ${H}`,width:"100%",height:H,preserveAspectRatio:"none",role:"img","aria-label":"Ultimo anno"},svg("path",{d:v.map((q,i)=>(i?"L":"M")+x(i).toFixed(1)+" "+y(q).toFixed(1)).join(""),fill:"none",stroke:color,"stroke-width":1.5,"vector-effect":"non-scaling-stroke"}))}
 const STR={data:null};
 async function loadStr(){try{const r=await fetch("/api/strategie");STR.data=r.ok?await r.json():{error:true}}catch(e){STR.data={error:true}}if(tab==="strategie")render()}
 async function loadCl(){try{const r=await fetch("/api/classifiche");CL.data=r.ok?await r.json():{error:true}}catch(e){CL.data={error:true}}if(tab==="classifiche")render()}

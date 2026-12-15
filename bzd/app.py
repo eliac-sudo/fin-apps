@@ -50,6 +50,21 @@ def strategie_view():
     return _st["data"]
 
 
+_map = {"at": 0, "data": None}
+
+
+def mappa_view():
+    """PortWatch moves once a day and lags 4 days: 3 hours of cache. A part that fails keeps what the last good read had."""
+    from . import mappa as MP
+    if time.time() - _map["at"] > 3 * 3600 or _map["data"] is None:
+        new, old = MP.view(), _map["data"] or {}
+        for k in ("ports", "chokepoints", "disruptions"):
+            if new.get(k) is None and old.get(k) is not None:
+                new[k] = old[k]
+        _map["data"], _map["at"] = new, time.time()
+    return _map["data"]
+
+
 def refresh():
     try:
         data = json.dumps(S.build()).encode()
@@ -203,6 +218,11 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_backup()
             elif url.path == "/api/strategie":
                 self.send(200, json.dumps(S.clean(strategie_view())).encode())
+            elif url.path == "/api/mappa":
+                self.send(200, json.dumps(S.clean(mappa_view())).encode())
+            elif url.path == "/api/mappa/mondo":
+                from . import mappa as MP
+                self.send(200, MP.world())
             elif url.path == "/api/classifiche":
                 from . import classifiche as CLF
                 self.send(200, json.dumps(S.clean(CLF.view())).encode())
