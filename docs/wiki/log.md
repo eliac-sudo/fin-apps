@@ -2,6 +2,7 @@
 
 Le modifiche al motore, dalla più recente. Il dettaglio è nella storia di git; com'è il programma adesso sta in `docs/STATO.md`.
 
+- **2026-12-15** · L'[[analista]] tecnico AI fa da solo un giro ogni sabato alle 07:00 UTC sui 10 mercati principali, su 4 ore (cripto), giorno, 3 giorni e settimana: 33 letture, circa 7 centesimi. Nuovo timeframe a 3 giorni in Analisi tecnica, senza toccare i livelli degli altri ([[tecnica]]).
 - **2026-12-15** · Analisi tecnica: 40 indicatori classici per timeframe con la lettura in parole e una tabella a gruppi che ordina i mercati per indicatore; l'[[analista]] tecnico AI (Haiku, a richiesta, circa 0,2 centesimi a lettura, tetto 1 $ al mese) disegna trendline, supporti, resistenze e figure sul grafico, ricontrollati dal codice. Letteratura: 5 temi sull'analisi tecnica, catalogo a 1.772 lavori ([[tecnica]], [[letteratura]]).
 - **2026-12-15** · MAP legge le notizie sul commercio dai feed dell'app più 4 siti di shipping e 5 ricerche Google News nuove: titoli con tema e luogo per parole chiave, cerchi viola sulla mappa, elenco filtrabile; fuori dal sentiment e dal lettore Haiku, nessun costo. La mappa parte vista dall'alto e centrata ([[mappa]]).
 - **2026-12-15** · Scheda MAP nel Laboratorio: tonnellate nei porti di ogni paese contro un anno fa (IMF PortWatch), rotte principali, 28 stretti, eventi naturali vicino ai porti, noli e compagnie di trasporto ([[mappa]]). AIsetups riceve i prezzi a 6 cifre significative; il grafico orario dei conti Hyperliquid è in ora italiana.

@@ -16,20 +16,21 @@ from . import verdicts as V
 from .events import daily, read
 from .history import CRYPTO, MARKETS, WATCH, safe
 
-FRAMES = {"4h": {"bars": 360, "swing": 5}, "1d": {"bars": 400, "swing": 5}, "1w": {"bars": 200, "swing": 3}, "1M": {"bars": 120, "swing": 2}}
+FRAMES = {"4h": {"bars": 360, "swing": 5}, "1d": {"bars": 400, "swing": 5}, "3d": {"bars": 300, "swing": 4}, "1w": {"bars": 200, "swing": 3}, "1M": {"bars": 120, "swing": 2}}
 LEVEL_WIDTH_ATR = .25  # swings closer than this are one level
 SWING_SIZE_ATR = 1.0  # a swing smaller than this is noise
-FRAME_ORDER = ("4h", "1d", "1w", "1M")
+FRAME_ORDER = ("4h", "1d", "3d", "1w", "1M")
+SIDE_FRAMES = ("3d",)  # added 15 Dec 2026 for the AI analyst: it takes the slower levels but gives none, so the others' levels don't move
 LEVELS_PER_SIDE, LEVEL_CANDIDATES = 3, 6
 CHART_BARS = 140
 TREND_BARS = 10
 RESET_RSI = {"1M": 40, "1w": 40, "1d": 30}  # about 1.3 alerts a week across 30 markets; 30 on weekly and monthly would almost never fire. Chosen for frequency, not tested
-APP_RESET_RSI = {**RESET_RSI, "4h": 30}
+APP_RESET_RSI = {**RESET_RSI, "4h": 30, "3d": 30}
 MAX_STALE_DAYS = 4
 TREND_IT = {"rialzo": "in rialzo", "ribasso": "in ribasso", "laterale": "laterale"}
-BARS_PER_YEAR = {"4h": 6 * 365, "1d": 252, "1w": 52, "1M": 12}  # crypto days are 365, but 252 keeps one scale across markets
+BARS_PER_YEAR = {"4h": 6 * 365, "1d": 252, "3d": 122, "1w": 52, "1M": 12}  # crypto days are 365, but 252 keeps one scale across markets
 _EXTENDED = {}  # (timeframe, bars, last bar) -> the wider indicator set, so it is computed again only when a bar changes
-FRAME_IT = {"4h": "4 ore", "1d": "giornaliero", "1w": "settimanale", "1M": "mensile"}
+FRAME_IT = {"4h": "4 ore", "1d": "giornaliero", "3d": "3 giorni", "1w": "settimanale", "1M": "mensile"}
 
 
 def daily_ohlc(market):
@@ -64,7 +65,7 @@ def frames(market):
     d = daily_ohlc(market)
     if d is None or d.empty:
         return {}
-    out = {"1d": d, "1w": resample(d, "W-SUN"), "1M": resample(d, "MS")}
+    out = {"1d": d, "3d": resample(d, "3D"), "1w": resample(d, "W-SUN"), "1M": resample(d, "MS")}
     if market in CRYPTO:
         out["4h"] = four_hour(market)
     return {k: out[k] for k in FRAMES if k in out}
@@ -180,7 +181,7 @@ def frames_from(daily, four_h=None):
     """The same timeframes as `frames`, from bars fetched elsewhere, such as a searched ticker."""
     if daily is None or daily.empty:
         return {}
-    out = {"1d": daily, "1w": resample(daily, "W-SUN"), "1M": resample(daily, "MS")}
+    out = {"1d": daily, "3d": resample(daily, "3D"), "1w": resample(daily, "W-SUN"), "1M": resample(daily, "MS")}
     if four_h is not None and not four_h.empty:
         out["4h"] = four_h
     return {k: out[k] for k in FRAMES if k in out}
@@ -189,7 +190,12 @@ def frames_from(daily, four_h=None):
 def analyze(market, f=None):
     f = frames(market) if f is None else f
     pool = swing_pool(f)
-    return {tf: read_frame(d, tf, pool) for tf, d in f.items() if len(d) >= 30}
+    return {tf: read_frame(d, tf, pool_for(pool, tf)) for tf, d in f.items() if len(d) >= 30}
+
+
+def pool_for(pool, tf):
+    """The swings a timeframe may use: a side frame (3d) only its own and the slower ones; the others never see the side frames."""
+    return {k: v for k, v in pool.items() if k == tf or k not in SIDE_FRAMES}
 
 
 def summary(market, full=None):

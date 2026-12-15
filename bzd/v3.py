@@ -129,7 +129,7 @@ def level_flags(d, cfg):
     lo, hi, cl = d.low.values, d.high.values, d.close.values
     for i in range(300, len(d) - 1, every):
         f = K.frames_from(d.iloc[max(0, i + 1 - keep):i + 1])
-        pool = K.swing_pool(f)
+        pool = K.pool_for(K.swing_pool(f), "1d")
         if "1d" not in pool:
             continue
         below, above = K.pick_levels(K.shared_levels(pool, "1d"), float(cl[i]), "1d")
