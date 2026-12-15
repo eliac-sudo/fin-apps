@@ -28,6 +28,8 @@ LIVE_SECONDS = 300
 PAGE = Path(__file__).with_name("app.html")
 FONT_DIR = Path(__file__).resolve().parent / "fonts"
 FONTS = {"Orbitron.ttf", "Rajdhani-Medium.ttf", "Rajdhani-SemiBold.ttf", "ShareTechMono.ttf"}  # free fonts (OFL), served from here because the page only loads its own files
+VENDOR_DIR = Path(__file__).resolve().parent / "vendor"
+VENDOR = {"maplibre-gl-csp.js": "text/javascript", "maplibre-gl-csp-worker.js": "text/javascript", "maplibre-gl.css": "text/css"}  # MapLibre GL 5.24.1 (BSD), for MAP
 _cache, _lock, _live = {"at": 0, "data": None}, threading.Lock(), {}
 _fc = {"at": 0, "data": None}
 
@@ -171,6 +173,8 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if url.path == "/":
                 self.send(200, PAGE.read_bytes(), "text/html; charset=utf-8")
+            elif url.path.startswith("/vendor/") and url.path[8:] in VENDOR:
+                self.send(200, (VENDOR_DIR / url.path[8:]).read_bytes(), VENDOR[url.path[8:]] + "; charset=utf-8")
             elif url.path.startswith("/fonts/") and url.path[7:] in FONTS:
                 self.send(200, (FONT_DIR / url.path[7:]).read_bytes(), "font/ttf")
             elif url.path == "/api/snapshot":

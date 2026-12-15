@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'none'; font-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline' 'self'; script-src 'unsafe-inline' 'self'; worker-src 'self'; img-src data:; font-src 'self'">
 <title>BZD // quadro dei mercati</title>
 <script>document.documentElement.dataset.theme=new URLSearchParams(location.search).get("tema")||localStorage.getItem("bzd-theme")||"bzd"</script>
 <style>
@@ -343,6 +343,9 @@ html[data-theme=kangtao] nav .morepop{position:static;box-shadow:none;margin-top
 .maplegend{display:flex;flex-wrap:wrap;gap:4px 12px;margin:6px 0}.maplegend i{display:inline-block;width:12px;height:10px;margin-right:4px;vertical-align:middle}
 .mapdetail{margin-top:8px;padding:8px 10px;background:var(--surface2)}.mapdetail h3{margin:0 0 4px}
 .maptiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}.maptile{display:flex;flex-direction:column;gap:2px;padding:6px 8px;background:var(--surface2)}
+.glmap{position:relative;height:min(68vh,600px);min-height:380px;background:var(--page);border:1px solid var(--border);overflow:hidden;box-shadow:inset 0 0 60px rgba(0,229,255,.08)}
+.glmap .maplibregl-canvas{outline:none}.glpop .maplibregl-popup-content{background:var(--surface);color:var(--ink);font:600 12px var(--head);letter-spacing:.03em;padding:5px 9px;border:1px solid var(--ui2);border-radius:0;box-shadow:0 0 12px rgba(0,229,255,.35)}
+.glpop .maplibregl-popup-tip{display:none}.glmap .maplibregl-ctrl-group{background:var(--surface2);border-radius:0}.glmap .maplibregl-ctrl-group button{filter:invert(.85)}
 </style>
 </head>
 <body>
@@ -972,7 +975,8 @@ mappa(){
   const nameOf=iso=>(MP.world.find(c=>c.iso===iso)||{}).name;
   const tools=el("div",{class:"chips",style:"margin:6px 0 8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center"},
     ...MAP_KINDS.map(([k,t])=>el("button",{class:"chip","aria-pressed":String(k===K),onclick:()=>{MP.kind=k;render()}},t)),
-    el("span",{class:"seg",style:"margin-left:auto"},...[["rotte","Rotte"],["stretti","Stretti"],["eventi","Eventi"]].map(([k,t])=>el("button",{"aria-pressed":String(MP.layers[k]),onclick:()=>{MP.layers[k]=!MP.layers[k];render()}},t))));
+    el("span",{class:"seg",style:"margin-left:auto"},...[["piatta","2D"],["rilievo","Rilievo"],["globo","Globo"]].map(([k,x])=>el("button",{"aria-pressed":String((MP.view||"rilievo")===k),onclick:()=>{glView(k);render()}},x))),
+    el("span",{class:"seg"},...[["rotte","Rotte"],["stretti","Stretti"],["eventi","Eventi"]].map(([k,t])=>el("button",{"aria-pressed":String(MP.layers[k]),onclick:()=>{MP.layers[k]=!MP.layers[k];render()}},t))));
   const T=P&&P.total&&P.total[K];
   const legend=el("div",{class:"maplegend tiny"},
     el("span",null,el("i",{style:"background:color-mix(in srgb,var(--crit) 85%,var(--surface2))"}),"−30% o meno"),el("span",null,el("i",{style:"background:color-mix(in srgb,var(--crit) 30%,var(--surface2))"}),"in calo"),
@@ -983,7 +987,7 @@ mappa(){
   const mapCard=el("section",{class:"card"},
     el("h2",null,"Tonnellate nei porti, "+kname+": ultimi "+(P?P.window:30)+" giorni contro un anno fa"),
     P?el("p",{class:"small",style:"margin:2px 0 6px"},"Dal "+day(P.first)+" al "+day(P.last)+". Mondo: ",el("b",null,T?mt(T.tons):"–")," caricate e scaricate, ",T?pc(T.change):"–"," rispetto agli stessi giorni dell'anno prima. Tocca un paese o uno stretto per i dettagli."):el("p",{class:"notice bad"},"Dati dei porti non disponibili."),
-    tools,el("div",{class:"mapwrap"},mapSvg()),legend,mapDetail(pc,mt));
+    tools,glMap(),legend,mapDetail(pc,mt));
   let movers=null;
   if(P){const big=P.countries.filter(c=>c[K].change!=null).sort((a,b)=>b[K].tons_before-a[K].tons_before).slice(0,30);
     const cols=[{k:"name",label:"Paese",cell:r=>nameOf(r.iso)||r.name},{k:"tons",label:"Tonnellate",num:true,cell:r=>mt(r[K].tons)},{k:"ch",label:"Un anno fa",num:true,cell:r=>pc(r[K].change)}];
@@ -1530,6 +1534,82 @@ function mapSvg(){const W=1000,N=80,S=-58,H=Math.round(W*(N-S)/360),X=lo=>(lo+18
     for(const e of MP.data.disruptions||[])if(e.lat!=null){const recent=(e.to||e.from)>=cut;
       g.append(svg("circle",{cx:X(e.lon).toFixed(1),cy:Y(e.lat).toFixed(1),r:recent?6:4,fill:"var(--crit)","fill-opacity":recent?.9:.45,class:recent?"evt":null},svg("title",null,(EV_TYPE[e.type]||e.type)+" "+(e.country||"")+", dal "+e.from+(e.ports?" · "+e.ports+" porti":""))))}}
   return g}
+/* MAP in WebGL (MapLibre GL, served from /vendor): countries raised by traffic, glowing routes, pulsing straits and events. Falls back to the SVG map. */
+function loadGL(){if(window.maplibregl)return Promise.resolve();if(MP.glp)return MP.glp;
+  MP.glp=new Promise((ok,ko)=>{const l=document.createElement("link");l.rel="stylesheet";l.href="/vendor/maplibre-gl.css";document.head.append(l);
+    const s=document.createElement("script");s.src="/vendor/maplibre-gl-csp.js";s.onload=()=>{try{maplibregl.setWorkerUrl("/vendor/maplibre-gl-csp-worker.js");ok()}catch(e){ko(e)}};s.onerror=ko;document.head.append(s)});return MP.glp}
+const cssv=(n,f)=>getComputedStyle(document.documentElement).getPropertyValue(n).trim()||f;
+function glGeo(){const by={},K=MP.kind;(MP.data.ports&&MP.data.ports.countries||[]).forEach(c=>by[c.iso]=c);
+  const mx=Math.max(1,...Object.values(by).map(c=>c[K].tons));
+  const close=r=>{const a=r[0],b=r[r.length-1];return a[0]===b[0]&&a[1]===b[1]?r:[...r,a]};
+  const countries={type:"FeatureCollection",features:MP.world.map(c=>{const k=by[c.iso]&&by[c.iso][K];
+    return{type:"Feature",properties:{iso:c.iso,name:c.name,ch:k&&k.change!=null?k.change:-99,h:k?Math.sqrt(k.tons/mx):0},geometry:{type:"MultiPolygon",coordinates:c.rings.map(r=>[close(r)])}}})};
+  const routes={type:"FeatureCollection",features:(MP.data.routes||[]).flatMap(r=>r.lines.map(ln=>({type:"Feature",properties:{kind:r.kind,name:r.name,via:r.via},geometry:{type:"LineString",coordinates:ln}})))};
+  const chokes={type:"FeatureCollection",features:(MP.data.chokepoints||[]).map(c=>({type:"Feature",properties:{name:c.name,ships:c.ships,r:2+Math.sqrt(c.ships)/45},geometry:{type:"Point",coordinates:[c.lon,c.lat]}}))};
+  const cut=new Date(Date.now()-30*864e5).toISOString().slice(0,10);
+  const events={type:"FeatureCollection",features:(MP.data.disruptions||[]).filter(e=>e.lat!=null).map(e=>({type:"Feature",properties:{name:(EV_TYPE[e.type]||e.type)+" "+(e.country||""),from:e.from,ports:e.ports,recent:(e.to||e.from)>=cut?1:0},geometry:{type:"Point",coordinates:[e.lon,e.lat]}}))};
+  const grid={type:"FeatureCollection",features:[]};
+  for(let lo=-180;lo<=180;lo+=20)grid.features.push({type:"Feature",properties:{},geometry:{type:"LineString",coordinates:Array.from({length:35},(_,i)=>[lo,-85+i*5])}});
+  for(let la=-60;la<=80;la+=20)grid.features.push({type:"Feature",properties:{},geometry:{type:"LineString",coordinates:Array.from({length:73},(_,i)=>[-180+i*5,la])}});
+  return{countries,routes,chokes,events,grid}}
+function glColors(){const m=MP.map;if(!m||!m.getLayer("cty3d"))return;
+  const C={page:cssv("--page","#05070d"),bad:cssv("--crit","#ff2a55"),good:cssv("--good","#00ff9c"),mid:cssv("--surface2","#1e2230"),line:cssv("--s1","#00e5ff"),y:cssv("--y","#fcee0a"),ink:cssv("--ink","#fff"),
+    c:cssv("--s1","#00e5ff"),o:cssv("--s2","#ff2bd6"),b:cssv("--s4","#fcee0a")};
+  m.setPaintProperty("bg","background-color",C.page);
+  m.setPaintProperty("cty3d","fill-extrusion-color",["case",["==",["get","ch"],-99],C.mid,["interpolate",["linear"],["get","ch"],-.3,C.bad,-.03,C.mid,.03,C.mid,.3,C.good]]);
+  m.setPaintProperty("cty3d","fill-extrusion-height",["*",["get","h"],!MP.relief?0:MP.view==="globo"?450000:1300000]);
+  m.setPaintProperty("grid","line-color",C.line);m.setPaintProperty("edges","line-color",C.line);m.setPaintProperty("hover","line-color",C.ink);
+  const rc=["match",["get","kind"],"container",C.c,"petrolio",C.o,C.b];m.setPaintProperty("rglow","line-color",rc);m.setPaintProperty("route","line-color",rc);
+  m.setPaintProperty("choke","circle-color",C.y);m.setPaintProperty("chalo","circle-color",C.y);m.setPaintProperty("ev","circle-color",C.bad);m.setPaintProperty("evhalo","circle-color",C.bad);
+  for(const[id,k]of[["rglow","rotte"],["route","rotte"],["choke","stretti"],["chalo","stretti"],["ev","eventi"],["evhalo","eventi"]])m.setLayoutProperty(id,"visibility",MP.layers[k]?"visible":"none");
+  const s=MP.sel;m.setFilter("selcty",["==",["get","iso"],s&&s.type==="paese"?s.iso:""])}
+function glView(v,fly=true){const m=MP.map;MP.view=v;MP.relief=v!=="piatta";if(!m)return;
+  try{m.setProjection({type:v==="globo"?"globe":"mercator"})}catch(e){}
+  const cam=v==="piatta"?{center:[30,20],zoom:1.2,pitch:0,bearing:0}:v==="globo"?{center:[40,20],zoom:2,pitch:0,bearing:0}:{center:[40,12],zoom:1.45,pitch:52,bearing:-12};
+  fly?m.flyTo({...cam,duration:1400,essential:true}):m.jumpTo(cam);glColors()}
+function glMap(){
+  if(MP.gl===false)return el("div",{class:"mapwrap"},mapSvg());
+  if(!window.maplibregl){loadGL().then(()=>{if(tab==="mappa")render()},()=>{MP.gl=false;if(tab==="mappa")render()});return el("div",{class:"glmap"},el("p",{class:"muted",style:"padding:12px"},"Accendo la mappa…"))}
+  if(MP.map){const g=glGeo();for(const k of["countries","routes","chokes","events"])MP.map.getSource(k)&&MP.map.getSource(k).setData(g[k]);glColors();requestAnimationFrame(()=>MP.map&&MP.map.resize());return MP.mapEl}
+  const box=el("div",{class:"glmap"});MP.mapEl=box;const g=glGeo();
+  let m;try{m=new maplibregl.Map({container:box,style:{version:8,sources:{},layers:[{id:"bg",type:"background",paint:{"background-color":"#05070d"}}],sky:{"sky-color":"#05070d","horizon-color":"#0b3b52","fog-color":"#05070d","atmosphere-blend":["interpolate",["linear"],["zoom"],0,1,4,.6,7,0]}},center:[40,12],zoom:1.45,pitch:52,bearing:-12,maxPitch:70,minZoom:.6,maxZoom:7,attributionControl:false,renderWorldCopies:false,dragRotate:true})}
+  catch(e){MP.gl=false;return el("div",{class:"mapwrap"},mapSvg())}
+  MP.map=m;MP.view="rilievo";MP.relief=true;
+  try{new ResizeObserver(()=>MP.map&&box.isConnected&&MP.map.resize()).observe(box)}catch(e){}requestAnimationFrame(()=>m.resize());
+  m.on("error",e=>{if(!MP.glOk){MP.gl=false;MP.map=null;if(tab==="mappa")render()}});
+  m.addControl(new maplibregl.NavigationControl({visualizePitch:true}),"top-right");
+  m.on("load",()=>{MP.glOk=true;
+    for(const k of["countries","routes","chokes","events","grid"])m.addSource(k,{type:"geojson",data:g[k],...(k==="countries"?{promoteId:"iso"}:{})});
+    m.addLayer({id:"grid",type:"line",source:"grid",paint:{"line-width":.5,"line-opacity":.12}});
+    m.addLayer({id:"cty3d",type:"fill-extrusion",source:"countries",paint:{"fill-extrusion-opacity":.92,"fill-extrusion-base":0,"fill-extrusion-vertical-gradient":true,"fill-extrusion-height-transition":{duration:900}}});
+    m.addLayer({id:"edges",type:"line",source:"countries",paint:{"line-width":.6,"line-opacity":.45}});
+    m.addLayer({id:"hover",type:"line",source:"countries",paint:{"line-width":2,"line-opacity":["case",["boolean",["feature-state","hover"],false],.95,0]}});
+    m.addLayer({id:"selcty",type:"line",source:"countries",filter:["==",["get","iso"],""],paint:{"line-width":2.5,"line-color":"#fff"}});
+    m.addLayer({id:"rglow",type:"line",source:"routes",layout:{"line-cap":"round","line-join":"round"},paint:{"line-width":7,"line-blur":5,"line-opacity":.35}});
+    m.addLayer({id:"route",type:"line",source:"routes",layout:{"line-cap":"round","line-join":"round"},paint:{"line-width":1.8,"line-dasharray":[0,4,3]}});
+    m.addLayer({id:"chalo",type:"circle",source:"chokes",paint:{"circle-radius":["*",["get","r"],2.2],"circle-blur":1,"circle-opacity":.35}});
+    m.addLayer({id:"choke",type:"circle",source:"chokes",paint:{"circle-radius":["get","r"],"circle-opacity":.95,"circle-stroke-width":1,"circle-stroke-color":"#000"}});
+    m.addLayer({id:"evhalo",type:"circle",source:"events",paint:{"circle-radius":["case",["==",["get","recent"],1],16,9],"circle-blur":1,"circle-opacity":.5}});
+    m.addLayer({id:"ev",type:"circle",source:"events",paint:{"circle-radius":["case",["==",["get","recent"],1],5,3.5],"circle-opacity":["case",["==",["get","recent"],1],.95,.55]}});
+    glColors();
+    const pop=new maplibregl.Popup({closeButton:false,closeOnClick:false,className:"glpop",offset:10});let hov=null;
+    const setHov=id=>{if(hov!==null)m.setFeatureState({source:"countries",id:hov},{hover:false});hov=id;if(id!==null)m.setFeatureState({source:"countries",id},{hover:true})};
+    const tip=f=>{const p=f.properties,L=f.layer.id;if(L==="choke")return(CK_IT[p.name]||p.name)+" · "+fmt(p.ships)+" navi l'anno";if(L==="ev")return p.name+" · dal "+p.from+(p.ports?" · "+p.ports+" porti":"");if(L==="route")return p.name+" · via "+p.via;
+      return p.name+" · "+(p.ch===-99?"pochi dati":sgn(p.ch*100,1)+"% rispetto a un anno fa")};
+    const hit=["choke","ev","route","cty3d"];
+    m.on("mousemove",e=>{const f=m.queryRenderedFeatures(e.point,{layers:hit.filter(l=>m.getLayoutProperty(l,"visibility")!=="none")})[0];
+      m.getCanvas().style.cursor=f?"pointer":"";setHov(f&&f.layer.id==="cty3d"?f.properties.iso:null);
+      if(f)pop.setLngLat(e.lngLat).setText(tip(f)).addTo(m);else pop.remove()});
+    m.on("mouseout",()=>{pop.remove();setHov(null)});
+    m.on("click",e=>{const f=m.queryRenderedFeatures(e.point,{layers:["choke","cty3d"]})[0];if(!f)return;
+      MP.sel=f.layer.id==="choke"?{type:"stretto",name:f.properties.name}:{type:"paese",iso:f.properties.iso};render()});
+    let t0=performance.now(),last=0;const dash=[[0,4,3],[.5,4,2.5],[1,4,2],[1.5,4,1.5],[2,4,1],[2.5,4,.5],[3,4,0],[0,.5,3,3.5],[0,1,3,3],[0,1.5,3,2.5],[0,2,3,2],[0,2.5,3,1.5],[0,3,3,1],[0,3.5,3,.5]];
+    const tick=now=>{if(!MP.map)return;if(tab==="mappa"&&!document.hidden&&now-last>70){last=now;const k=Math.floor((now-t0)/70)%dash.length,ph=(Math.sin((now-t0)/450)+1)/2;
+        if(MP.layers.rotte)m.setPaintProperty("route","line-dasharray",dash[k]);
+        if(MP.layers.stretti)m.setPaintProperty("chalo","circle-opacity",.15+.35*ph);
+        if(MP.layers.eventi)m.setPaintProperty("evhalo","circle-opacity",.15+.55*(1-ph))}
+      requestAnimationFrame(tick)};requestAnimationFrame(tick)});
+  return box}
 function mapDetail(pc,mt){const s=MP.sel;if(!s)return null;const close=el("button",{class:"ghost",style:"float:right",onclick:()=>{MP.sel=null;render()}},"✕");
   if(s.type==="paese"){const c=(MP.data.ports&&MP.data.ports.countries||[]).find(c=>c.iso===s.iso),name=(MP.world.find(w=>w.iso===s.iso)||{}).name||(c&&c.name)||s.iso;
     return el("div",{class:"mapdetail"},close,el("h3",null,name),c?Table([{k:"k",label:"Navi",cell:r=>r[1]},{k:"calls",label:"Arrivi",num:true,cell:r=>fmt(c[r[0]].calls)},{k:"cb",label:"Un anno fa",num:true,cell:r=>fmt(c[r[0]].calls_before)},{k:"tons",label:"Tonnellate",num:true,cell:r=>mt(c[r[0]].tons)},{k:"ch",label:"Variazione",num:true,cell:r=>pc(c[r[0]].change)}],MAP_KINDS,{}):el("p",{class:"small muted"},"PortWatch non ha dati per questo paese (senza porti o troppo piccolo)."))}
