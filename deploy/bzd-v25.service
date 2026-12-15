@@ -1,0 +1,16 @@
+[Unit]
+Description=BZD v25 on paper: resting orders below fair on Kraken's thin books, on live public trades (read-only)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=bzd
+WorkingDirectory=/opt/bzd
+ExecStart=/opt/bzd/.venv/bin/python -u -m bzd.v25 futuro
+Restart=always
+RestartSec=60
+StandardOutput=append:/opt/bzd/data/v25.log
+StandardError=append:/opt/bzd/data/v25.log
+
+[Install]
+WantedBy=multi-user.target
