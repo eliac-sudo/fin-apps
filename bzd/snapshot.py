@@ -685,7 +685,9 @@ def briefing(markets, classes, lab, tech, alerts):
     by_tag = lambda tag: [m["label"] for m in markets if (m.get("zones") or {}).get("1d", {}).get("tag") == tag]
     down, up = by_tag("GIU"), by_tag("SU")
     if down or up:
-        out.append({"tone": "zone", "text": "Momentum sul giornaliero: " + "; ".join(([f"in calo su {', '.join(down)}"] if down else []) + ([f"in salita su {', '.join(up)}"] if up else [])) + ".", "test": "momentum"})
+        parts = [f"{len(v)} in {w}" for v, w in ((down, "calo"), (up, "salita")) if v]
+        parts[0] = parts[0].replace(" in ", " mercato in " if parts[0].startswith("1 ") else " mercati in ", 1)
+        out.append({"tone": "zone", "text": "Momentum giornaliero forte: " + ", ".join(parts) + "; l'elenco è nella mappa della forza.", "test": "momentum"})
     moved = [m for m in markets if (m.get("returns") or {}).get("7g") is not None]
     if moved:
         up, down = max(moved, key=lambda m: m["returns"]["7g"]), min(moved, key=lambda m: m["returns"]["7g"])
