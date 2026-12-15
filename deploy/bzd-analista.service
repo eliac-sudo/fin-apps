@@ -1,0 +1,12 @@
+[Unit]
+Description=BZD analista tecnico AI: weekly round on the main markets
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=bzd
+WorkingDirectory=/opt/bzd
+ExecStart=/opt/bzd/.venv/bin/python -u -m bzd.analista giro --paga
+StandardOutput=append:/opt/bzd/data/analista.log
+StandardError=append:/opt/bzd/data/analista.log

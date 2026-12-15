@@ -285,7 +285,8 @@ def extended(d, bars_per_year):
     # Volatility
     mid, sd20 = c.rolling(20).mean(), c.rolling(20).std()
     out["bbwidth"] = last(100 * 4 * sd20 / mid)
-    out["bbwidth_pct"] = last((4 * sd20 / mid).rolling(min(len(d), 250), min_periods=60).rank(pct=True) * 100)
+    win = min(len(d), 250)
+    out["bbwidth_pct"] = last((4 * sd20 / mid).rolling(win, min_periods=min(60, win)).rank(pct=True) * 100)
     katr = _wilder(tr, 20)
     kmid = c.ewm(span=20, adjust=False).mean()
     out["keltner"] = last((c - kmid) / (2 * katr).replace(0, np.nan))

@@ -6,9 +6,11 @@ It describes; it is not a signal. Research on chart reading is mixed (see STUDIE
 drawing against the bars: bar numbers must exist, prices must sit near the range, and a line's touches are counted again by the code
 (`touches`), so a line the model invents shows 0 touches or is dropped.
 
-One reading per market, timeframe and bar, only when asked from the app; kept on disk. Haiku, about a fifth of a cent a reading,
-with its own monthly cap (MONTH_CAP) under the app's LLM budget.
+One reading per market, timeframe and bar, kept on disk. Every Saturday the timer reads the main markets (MAIN) on 4h, 1d, 3d and
+1w (`giro`, asked by the user on 15 Dec 2026); any other reading only when asked from the app. Haiku, about a fifth of a cent a
+reading, with its own monthly cap (MONTH_CAP) under the app's LLM budget.
 
+    python -m bzd.analista giro --paga            the weekly round (the server's timer runs it on Saturday at 07:00 UTC)
     python -m bzd.analista leggi BTC 1d --paga    one reading (paid)
     python -m bzd.analista prompt BTC 1d          print the prompt, free
 """
@@ -23,7 +25,9 @@ from .recorder import BASE, load_env
 
 PURPOSE = "analista"
 MONTH_CAP = 1.0  # USD a month for this reader; about 500 readings
-FRAMES = ("4h", "1d", "1w", "1M")
+FRAMES = ("4h", "1d", "3d", "1w", "1M")
+MAIN = ("BTC", "ETH", "SOL", "ES=F", "NQ=F", "GC=F", "CL=F", "EURUSD=X", "USDJPY=X", "ZN=F")  # the weekly round; 4h exists for crypto only
+ROUND_FRAMES = ("4h", "1d", "3d", "1w")
 STUDIES = [  # what research says about reading charts; shown in the app and given to the model so it says how far to trust itself
     "Brock, Lakonishok e LeBaron (1992, Journal of Finance): medie mobili e rotture di range sul Dow Jones 1897–1986 avevano potere previsivo; studi successivi lo trovano svanito dopo gli anni '80.",
     "Lo, Mamaysky e Wang (2000, Journal of Finance): riconoscendo le figure con un algoritmo, alcune (testa e spalle, doppi minimi) aggiungono un po' di informazione sui rendimenti, poca.",
@@ -83,7 +87,7 @@ def bars_of(market, tf):
     d = f.get(tf)
     if d is None or len(d) < 60:
         return None, None
-    frame = K.read_frame(d, tf, K.swing_pool(f))
+    frame = K.read_frame(d, tf, K.pool_for(K.swing_pool(f), tf))
     return frame, d.tail(K.CHART_BARS)
 
 
@@ -202,11 +206,36 @@ def read(market, tf, client=None, force=False):
     return rec
 
 
+def giro(log=print):
+    """The weekly round: every main market on every round timeframe it has. A failed reading only loses itself."""
+    done = failed = 0
+    for m in MAIN:
+        for tf in ROUND_FRAMES:
+            if tf == "4h" and m not in K.CRYPTO:
+                continue
+            rec = read(m, tf)
+            if "error" in rec:
+                failed += 1
+                log(f"{m} {tf}: {rec['error']}")
+                if "tetto" in rec["error"] or "budget" in rec["error"] or "chiave" in rec["error"]:
+                    return done, failed
+            else:
+                done += 1
+    log(f"{datetime.now(timezone.utc):%Y-%m-%d %H:%M} giro: {done} letture, {failed} non riuscite, spesa del mese {month_spent():.4f} $")
+    return done, failed
+
+
 def status():
     return {"month_spent": round(month_spent(), 4), "month_cap": MONTH_CAP, "studies": STUDIES}
 
 
 def main(argv):
+    if argv[:1] == ["giro"]:
+        if "--paga" not in argv:
+            print(f"aggiungi --paga: il giro fa {sum(1 for m in MAIN for tf in ROUND_FRAMES if tf != '4h' or m in K.CRYPTO)} letture, circa 0,2 centesimi l'una")
+            return 2
+        giro()
+        return 0
     if len(argv) >= 3 and argv[0] in ("leggi", "prompt"):
         market, tf = argv[1], argv[2]
         if argv[0] == "prompt":

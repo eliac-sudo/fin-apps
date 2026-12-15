@@ -45,3 +45,20 @@ def test_screen_keeps_lines_on_the_bars_and_drops_invented_ones():
 
 def test_reading_needs_a_known_timeframe():
     assert "error" in A.read("BTC", "5m")
+
+
+def test_three_day_frame_leaves_the_other_levels_alone():
+    from bzd import technicals as K
+    f = K.frames_from(bars(900, seed=3, trend=.0005))
+    assert "3d" in f
+    with_3d = K.analyze(None, f)
+    without = K.analyze(None, {k: v for k, v in f.items() if k != "3d"})
+    for tf in ("1d", "1w"):
+        assert [x["price"] for x in with_3d[tf]["supports"] + with_3d[tf]["resistances"]] == [x["price"] for x in without[tf]["supports"] + without[tf]["resistances"]]
+    assert with_3d["3d"]["supports"] or with_3d["3d"]["resistances"]
+
+
+def test_weekly_round_covers_4h_only_on_crypto():
+    from bzd import technicals as K
+    jobs = [(m, tf) for m in A.MAIN for tf in A.ROUND_FRAMES if tf != "4h" or m in K.CRYPTO]
+    assert len(jobs) == 33 and ("BTC", "4h") in jobs and ("GC=F", "4h") not in jobs

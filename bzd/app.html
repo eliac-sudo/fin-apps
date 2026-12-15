@@ -853,7 +853,7 @@ tecnica(){
     el("div",{class:"card",style:"padding:8px 6px;position:sticky;top:var(--sticky)"},lookupBox(),Table(list,rows,{onRow:r=>{TA.searched=false;openTA(r.market)},on:r=>r.market===TA.market,maxH:window.innerHeight-160}),el("p",{class:"tiny",style:"margin:6px 8px 0"},"↗ sale · → laterale · ↘ scende · ↺ reset in corso. G giornaliero, S settimanale, M mensile.")),
     el("div",{class:"card",id:"ta"})),
   el("section",{class:"card",id:"matrix"},el("div",{style:"display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"},el("div",null,el("h2",null,"Indicatori a confronto"),el("p",{class:"sub",style:"margin:2px 0 0"},"Clicca un'intestazione per ordinare, una riga per aprire il mercato.")),
-      el("div",{class:"seg"},["4h","1d","1w","1M"].map(k=>el("button",{"aria-pressed":String(k===TA.matrix),onclick:()=>{TA.matrix=k;render()}},TF[k])))),
+      el("div",{class:"seg"},["4h","1d","3d","1w","1M"].map(k=>el("button",{"aria-pressed":String(k===TA.matrix),onclick:()=>{TA.matrix=k;render()}},TF[k])))),
     el("div",{class:"seg",style:"margin-top:8px;flex-wrap:wrap"},IND_GROUPS.map(([k,t])=>el("button",{"aria-pressed":String(k===TA.group),onclick:()=>{TA.group=k;render()}},t))),
     el("div",{style:"margin-top:8px;overflow-x:auto"},Table(gcols||cols,rows.filter(r=>r.metrics&&r.metrics[TA.matrix]),{sort:TA.group==="base"?"rsi":(IND.find(i=>i[1]===TA.group)||[])[0],dir:1,onRow:r=>{openTA(r.market);scrollTo({top:0,behavior:"smooth"})},on:r=>r.market===TA.market})),
     el("p",{class:"tiny",style:"margin:8px 0 0"},"Verde: ipervenduto, o prezzo sotto la banda o il canale. Rosso: ipercomprato, o sopra. Passa sopra un'intestazione per sapere cosa misura; clicca per ordinare i mercati su quell'indicatore. I mercati non cripto non hanno lo storico a 4 ore; le valute non hanno volumi."))]},
@@ -1419,7 +1419,7 @@ function optionGuide(r){const n=r.near||{},g=r.gex||{},c=(r.cheap||[])[0]||(r.de
     ["Il limite di tutto questo","Nessuno sa davvero chi detiene cosa. Qui si assume la convenzione più diffusa: dealer lunghi sulle call e corti sulle put.","Con un'altra ipotesi il segno può cambiare: è un indizio, non un dato certo.",null]]]];
   return el("section",{class:"card"},el("h2",null,"Impara a leggere le opzioni"),el("p",{class:"sub",style:"margin-bottom:0"},"Tutti i termini di questa pagina, con il perché contano. L'ultima riga di ogni scheda usa i numeri veri di "+nm+": cambiano quando scegli un altro mercato."),
     groups.map(([t,items],i)=>el("details",{style:"display:block",...(i===0?{open:"open"}:{})},el("summary",{class:"gtitle"},t),el("div",{class:"terms"},items.map(([a,b,why,now])=>el("div",{class:"term"},el("b",null,a),el("p",null,b),el("p",{class:"why"},why),now?el("div",{class:"now"},now):null))))))}
-const TF={"4h":"4 ore","1d":"Giorno","1w":"Settimana","1M":"Mese"};
+const TF={"4h":"4 ore","1d":"Giorno","3d":"3 giorni","1w":"Settimana","1M":"Mese"};
 const FRAME_WORD={"4h":"4 ore","1d":"giornaliero","1w":"settimanale","1M":"mensile"};
 function logTicks(lo,hi){const out=[];for(let e=Math.floor(Math.log10(lo));e<=Math.ceil(Math.log10(hi));e++)for(const m of [1,1.5,2,3,5,7])out.push(m*10**e);const v=out.filter(t=>t>=lo&&t<=hi);if(v.length<=7)return v;const every=Math.ceil(v.length/6);return v.filter((_,i)=>i%every===0)}
 let clipSeq=0;
@@ -1543,7 +1543,7 @@ async function aiPanel(slot,m,f){const key=m+"|"+f.tf;
       (r.candele||[]).length||(r.divergenze||[]).length?el("p",{class:"small",style:"margin:2px 0"},[...(r.candele||[]).map(x=>"Candela: "+x.nome+" — "+x.nota),...(r.divergenze||[]).map(x=>"Divergenza "+x.tipo+": "+x.nota)].join(" · ")):null,
       el("p",{class:"tiny muted",style:"margin:6px 0 0"},(fresh?"Letta sull'ultima barra":"Letta sulla barra del "+String(r.bar).slice(0,10)+": è arrivata una barra nuova")+" · "+r.model+" · "+fmt((r.cost_usd||0)*100,2)+" cent"+(r.scartati?" · "+r.scartati+" disegni scartati dal controllo del codice (fuori dai dati o senza tocchi)":"")),
       el("p",{class:"tiny",style:"margin:4px 0 0"},el("b",null,"Cautela: "),r.cautela))}
-    else if(!s.busy)body.push(el("p",{class:"small muted",style:"margin:4px 0"},"Un modello AI (Haiku) legge le ultime 140 barre come un analista tecnico classico (Edwards e Magee, Murphy, Bulkowski) e disegna trendline, canali, supporti, resistenze e figure, con un commento. Il codice ricontrolla ogni linea sui prezzi veri."));
+    else if(!s.busy)body.push(el("p",{class:"small muted",style:"margin:4px 0"},"Un modello AI (Haiku) legge le ultime 140 barre come un analista tecnico classico (Edwards e Magee, Murphy, Bulkowski) e disegna trendline, canali, supporti, resistenze e figure, con un commento. Il codice ricontrolla ogni linea sui prezzi veri. Ogni sabato legge da solo i 10 mercati principali su 4 ore, giorno, 3 giorni e settimana; gli altri a richiesta."));
     body.push(el("details",{class:"tiny",style:"margin-top:4px"},el("summary",null,"Cosa dicono gli studi sull'analisi tecnica"),el("ul",{class:"plain"},(s.studies||[]).map(x=>el("li",null,x))),
       el("p",{class:"muted"},"Spesa del mese per l'analista: "+fmt((s.month_spent||0)*100,1)+" cent su un tetto di "+fmt((s.month_cap||1)*100,0)+". Descrive, non è un segnale: niente di questo è testato.")));
     slot.replaceChildren(el("section",{class:"aipanel"},head,...body))};
