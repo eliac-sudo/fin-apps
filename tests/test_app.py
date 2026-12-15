@@ -162,4 +162,4 @@ class TestBriefingZones(unittest.TestCase):
     def test_briefing_names_the_tags(self):
         rows = [{"label": "Oro", "zones": {"1d": {"tag": "GIU"}}}, {"label": "BTC", "zones": {"1d": {"tag": "SU"}}}, {"label": "ETH", "zones": {"1d": {"tag": "NTR"}}}]
         t = S.briefing(rows, {}, [], [], {})[0]["text"]
-        self.assertEqual(t, "Momentum sul giornaliero: in calo su Oro; in salita su BTC.")
+        self.assertEqual(t, "Momentum giornaliero forte: 1 mercato in calo, 1 in salita; l'elenco è nella mappa della forza.")
