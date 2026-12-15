@@ -27,20 +27,52 @@ def test_extended_skips_volume_when_there_is_none():
     assert "mfi" not in e and "obv" not in e and "rsi" not in e  # RSI comes from read_frame, not from here
 
 
-def test_screen_keeps_lines_on_the_bars_and_drops_invented_ones():
-    d = bars(140, trend=0)
-    lo_i = int(np.argmin(d.low.values[:70])); lo_j = 70 + int(np.argmin(d.low.values[70:]))
-    out = {"linee": [
-        {"tipo": "supporto", "da": lo_i, "prezzo_da": float(d.low.iloc[lo_i]), "a": lo_j, "prezzo_a": 1.0, "nota": ""},
-        {"tipo": "resistenza", "da": 10, "prezzo_da": float(d.high.max()) * 3, "a": 20, "prezzo_a": 0, "nota": ""},
-        {"tipo": "trendline rialzista", "da": 5, "prezzo_da": 100.0, "a": 500, "prezzo_a": 101.0, "nota": ""}],
-        "figure": [{"nome": "doppio minimo", "da": 3, "a": 300, "stato": "completata", "livello": 100.0, "nota": ""}],
-        "candele": [{"barra": 139, "nome": "doji", "nota": ""}, {"barra": 10, "nome": "martello", "nota": ""}],
-        "divergenze": [], "da_guardare": [{"livello": float(d.close.iloc[-1]), "perche": ""}, {"livello": -5.0, "perche": ""}]}
-    s = A.screen(out, d)
-    assert len(s["linee"]) == 1 and s["linee"][0]["prezzo_a"] == s["linee"][0]["prezzo_da"] and s["linee"][0]["tocchi"] >= 2
-    assert s["figure"] == [] and [c["barra"] for c in s["candele"]] == [139] and len(s["da_guardare"]) == 1
-    assert s["scartati"] == 2 + 1 + 1 + 1
+def zigzag_bars(points, per=8, seed=0):
+    """Bars that walk straight between the given closes, with a little noise, so the pivots are known."""
+    r = np.random.default_rng(seed)
+    c = np.concatenate([np.linspace(a, b, per, endpoint=False) for a, b in zip(points[:-1], points[1:])] + [[points[-1]]])
+    c = c + r.normal(0, .05, len(c))
+    o = np.r_[c[0], c[:-1]]
+    return pd.DataFrame({"open": o, "high": np.maximum(o, c) + .1, "low": np.minimum(o, c) - .1, "close": c},
+                        index=pd.date_range("2026-01-01", periods=len(c), freq="D", tz="UTC"))
+
+
+def test_code_finds_a_double_top_and_its_objective():
+    from bzd import disegni as D
+    d = zigzag_bars([80, 100, 90, 100.5, 85, 84])
+    out = D.draw(d.open.values, d.high.values, d.low.values, d.close.values)
+    tops = [x for x in out["items"] if x["tipo"] == "doppio massimo"]
+    assert tops and tops[0]["state"] == "confermata"
+    assert abs(tops[0]["target"] - (90 - (100.6 - 90))) < 1.5  # valley minus the height
+
+
+def test_code_finds_a_rising_trendline_through_real_lows():
+    from bzd import disegni as D
+    d = zigzag_bars([80, 90, 84, 95, 89, 100, 94, 105])
+    out = D.draw(d.open.values, d.high.values, d.low.values, d.close.values)
+    up = [x for x in out["items"] if x["tipo"] == "trendline rialzista"]
+    assert up and up[0]["touches"] >= 3 and up[0]["state"] == "valida"
+    lows = {p["id"]: p for p in out["pivots"] if p["kind"] == "L"}
+    assert all(pid in lows for pid in up[0]["pivots"])
+
+
+def test_apply_keeps_only_known_drawings_and_checks_extra_lines():
+    from bzd import disegni as D
+    d = zigzag_bars([80, 90, 84, 95, 89, 100, 94, 105])
+    dr = D.draw(d.open.values, d.high.values, d.low.values, d.close.values)
+    lows = [p["id"] for p in dr["pivots"] if p["kind"] == "L" and not p.get("open")]
+    highs = [p["id"] for p in dr["pivots"] if p["kind"] == "H"]
+    first = dr["items"][0]["id"]
+    out = {"tendenza": {"primaria": "rialzo", "secondaria": "rialzo", "fase": "Sale (barra 3)."}, "principale": "D99",
+           "scelti": [{"id": first, "nota": f"La linea {first} tiene (P1, P3)."}, {"id": "D99", "nota": "inventato"}],
+           "linee_extra": [{"tipo": "trendline rialzista", "da": lows[0], "a": lows[-1], "nota": ""}, {"tipo": "supporto", "da": highs[0], "a": highs[-1], "nota": ""}],
+           "da_guardare": [{"id": first, "perche": "conta"}, {"id": "D77", "perche": "no"}], "commento": f"Vedi {first}.", "cautela": "poco"}
+    r = A.apply(out, dr, d)
+    ids = [x["id"] for x in r["disegni"]]
+    assert ids[0] == first and "D99" not in ids and r["principale"] == first
+    assert "X1" in ids and r["scartati"] == 2  # the unknown id and the 'support' through highs
+    assert "D" not in r["commento"].replace("Vedi", "") and "P1" not in r["disegni"][0]["nota"] and r["disegni"][0]["nota"].startswith("La linea (n. 1)")
+    assert [w["id"] for w in r["da_guardare"]] == [first]
 
 
 def test_reading_needs_a_known_timeframe():
