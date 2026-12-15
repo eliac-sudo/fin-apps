@@ -245,9 +245,45 @@ NEWS_COUNTRIES = [  # (iso, English pattern); the place is the country's middle 
     ("NOR", r"norw"), ("TUR", r"turkey|türkiye|turkish"), ("EGY", r"egypt"), ("ISR", r"israel"), ("IRQ", r"\biraq"), ("KWT", r"kuwait"),
     ("OMN", r"\boman\b"), ("YEM", r"yemen"), ("LBY", r"libya"), ("NGA", r"nigeria"), ("ZAF", r"south africa"), ("BRA", r"brazil"), ("ARG", r"argentin"),
     ("CHL", r"chile"), ("PER", r"\bperu"), ("MEX", r"mexic"), ("CAN", r"canad"), ("VEN", r"venezuel"), ("AUS", r"australia"), ("IDN", r"indonesia"),
-    ("MYS", r"malaysia"), ("VNM", r"vietnam"), ("THA", r"thailand|thai\b"), ("PHL", r"philippin"), ("PAK", r"pakistan"), ("BGD", r"bangladesh"),
+    ("MYS", r"malaysia"), ("VNM", r"vietnam"), ("THA", r"thailand|thai\b"), ("PHL", r"philippin"), ("PAK", r"pakistan"), ("BGD", r"bangladesh"), ("CYP", r"cypr"), ("GHA", r"ghana|\btema\b"),
     ("KAZ", r"kazakh"),
 ]
+# How much a headline matters to trade. Grave: war, attacks, closures, bans, port strikes. Rilevante: tariffs in force, sanctions, queues,
+# weather on a route. Contesto: deals and talks, rates. Noise (company news, market moves, awards, opinion) is dropped.
+NEWS_NOISE = re.compile(r"newbuild|orderbook|award|appoint|takes the helm|\bceo\b|chief executive|webinar|conference|summit agenda|podcast|"
+                        r"weekly (?:market )?report|market report|broker.s insight|snapshot|bunker (?:fuel|premium|supply)|bunkering|"
+                        r"\bshares?\b|stocks?\b|rupee|\bwon\b|yen\b|investors|futures rise|earnings|quarterly|q[1-4] 20|guidance|private placement|"
+                        r"acquisition|acquires|merger|sweetens|secures (?:new|charter|future)|locks in|charters|partnership|milestone|"
+                        r"decarboni|emission|green ammonia|fueleu|poseidon principles|cyber|bravery|seafarers? (?:day|welfare)|"
+                        r"christmas lights|offshore wind|takes delivery|expansion|steps up|\blands\b|launches|valuations?|\btug\b|recycling|press feature|platform|stealth|teams|seismic|sextet|\bpair\b|\bpicks\b|arrests|trafficking|\bdrug\b(?! price)|tracking exposes|voyage optimi|resilience|net-zero|recognized|contributions|friendship|shipbreaking|auction market|cruise|newsletter|outlook:|opinion|why |how |what.s|takeaways|explainer|watch:|watch ", re.I)
+NEWS_HARD_NOISE = re.compile(r"cyber|^why |^how |^who |^what|watch:|^watch |opinion|podcast|quiz", re.I)
+# Market, court and recovery headlines mention a war but report no new event: at most rilevante
+NEWS_SOFT = re.compile(r"\brates?\b|\bindex\b|prices?\b|oil (?:rebounds|slips|falls|rises|edges)|shrugged|lows?\b|confidence|\bcourt\b|\bcase\b|judge|lease|"
+                       r"\bgrows\b|returns?\b|resum|recover|eases?\b|reopen|outlook|deadlock|adapts", re.I)
+NEWS_GRAVE = re.compile(r"attack|struck|missile|drone|\bmines?\b|naval mine|seiz|hijack|ablaze|explosion|projectile|boarded|pirat|"
+                        r"blockade|blacklist|closed|closure|shut|halt|suspend|nears? halt|(?:export|import)s? ban|bans? (?:on )?\w* ?exports?|embargo|"
+                        r"walkout|port strike|dockworkers?.{0,40}strike|strike at (?:the )?ports?|conflict zone|fuel crisis|pounding|exports? stall|\bincident\b|strike range|strikes on ships|torch|force majeure|"
+                        r"draft (?:limit|restriction)|transits? (?:cut|limit)|crossings? (?:could )?drop|sells? out|drought", re.I)
+NEWS_RILEVANTE = re.compile(r"tariffs? (?:take effect|hike|of \d+|on )|\d+% tariff|sanction|export control|curbs?\b|retaliat|"
+                            r"congest|backlog|divert|reroute|around the cape|bottleneck|delay|typhoon|hurricane|cyclone|storm|flood|low water|"
+                            r"rates? (?:surge|soar|spike|jump)|record (?:high|rates)|risk|threat|warn|traffic (?:slows|falls|drops)|slows?\b", re.I)
+# Goods a headline touches: its own words first, else what goes through the place it names.
+NEWS_GOODS = [
+    ("petrolio", "Petrolio", r"\bcrude|\boil\b|tanker|vlcc|supertanker|diesel|gasoline|fuel|refin|product tanker"),
+    ("gas", "Gas e GNL", r"\blng\b|\blpg\b|natural gas|\bgas\b"),
+    ("cereali", "Cereali e soia", r"grain|wheat|\bcorn\b|maize|soy|barley|rice\b|palm oil|sugar|fertili[sz]"),
+    ("container", "Container e manufatti", r"container|box ?ship|\bteu\b|apparel|textile|footwear|retail|consumer goods|auto(?:mobile|s)?\b|\bcars?\b"),
+    ("chip", "Chip e tecnologia", r"chip|semiconductor|quantum|\bai\b|electronics|rare earth"),
+    ("metalli", "Metalli e minerali", r"iron ore|steel|copper|alumin|nickel|lithium|cobalt|metal|mining|coal|bulker|bulk carrier|dry bulk"),
+    ("farmaci", "Farmaci", r"pharma|drug"),
+]
+NEWS_PLACE_GOODS = {"hormuz": ["petrolio", "gas"], "redsea": ["container", "petrolio"], "suez": ["container", "petrolio"], "panama": ["container", "gas", "cereali"],
+                    "malacca": ["container", "petrolio"], "bosforo": ["cereali", "petrolio"], "marnero": ["cereali", "petrolio"], "taiwan": ["chip", "container"],
+                    "capo": ["container", "petrolio"], "baltico": ["petrolio"], "mcinese": ["container", "petrolio"], "mississippi": ["cereali"], "reno": ["metalli", "petrolio"],
+                    "QAT": ["gas"], "IRN": ["petrolio"], "SAU": ["petrolio"], "IRQ": ["petrolio"], "KWT": ["petrolio"], "ARE": ["petrolio"], "RUS": ["petrolio", "gas", "cereali"],
+                    "UKR": ["cereali"], "TWN": ["chip"], "AUS": ["metalli"], "BRA": ["cereali", "metalli"], "CHL": ["metalli"]}
+NEWS_LEVELS = {3: "grave", 2: "rilevante", 1: "contesto"}
+_STOP = set("the a an of in on at to for and or with as by from after amid over says say said is are be will its it into new us u s".split())
 NEWS_HOURS = 96
 _FILES = {}  # raw file -> its trade rows
 
@@ -324,19 +360,97 @@ def news(root=None, now=None, hours=NEWS_HOURS):
                     if iso in middles and p.search(title):
                         where.append((iso, *middles[iso]))
                 theme = next((k for k, p in themes if p.search(title)), "altro")
+                lvl = level(title)
+                if not lvl:
+                    continue
+                keys = [w[0] for w in where[:4]]
                 items.append({"time": t.isoformat(timespec="minutes"), "title": title[:240], "pub": pub or SOURCE_NAMES.get(job, job.removeprefix("news_")),
-                              "url": url if url.startswith(("https://", "http://")) else None, "theme": theme, "places": [w[0] for w in where[:4]]})
+                              "url": url if url.startswith(("https://", "http://")) else None, "theme": theme, "places": keys,
+                              "level": lvl, "goods": goods(title, keys)})
     for path in set(_FILES) - used:
         del _FILES[path]
     items.sort(key=lambda x: x["time"], reverse=True)
-    counts = {}
-    for it in items:
-        for k in it["places"]:
-            counts[k] = counts.get(k, 0) + 1
+    stories = group(items)
+    # On the map only places with a grave story; the size is how many grave stories, not how many headlines
+    counts, total = {}, {}
+    specific = {k for k, *_ in NEWS_PLACES}
+    for st in stories:
+        own = [k for k in st["places"] if k in specific]
+        for k in own or st["places"][:2]:
+            total[k] = total.get(k, 0) + 1
+            if st["level"] == 3:
+                counts.setdefault(k, []).append(st)
     where = {**{k: (n, lon, lat) for k, n, lon, lat, _ in NEWS_PLACES}, **middles}
-    pts = sorted(({"key": k, "name": where[k][0], "lon": where[k][1], "lat": where[k][2], "n": n,
-                   "themes": sorted({it["theme"] for it in items if k in it["places"]})} for k, n in counts.items()), key=lambda p: -p["n"])
-    return {"items": items[:300], "places": pts, "hours": hours, "themes": [[k, n] for k, n, _ in NEWS_THEMES] + [["altro", "Altro"]]}
+    pts = sorted(({"key": k, "name": where[k][0], "lon": where[k][1], "lat": where[k][2], "n": len(v), "all": total[k],
+                   "sources": sum(s["n"] for s in v), "goods": [g for g, _, _ in NEWS_GOODS if any(g in s["goods"] for s in v)],
+                   "top": v[0]["title"], "themes": sorted({s["theme"] for s in v})} for k, v in counts.items()), key=lambda p: (-p["n"], -p["sources"]))
+    used_keys = {k for st in stories[:200] for k in st["places"]}
+    return {"items": stories[:200], "places": pts, "hours": hours, "headlines": len(items), "names": [[k, where[k][0]] for k in sorted(used_keys) if k in where],
+            "themes": [[k, n] for k, n, _ in NEWS_THEMES] + [["altro", "Altro"]], "goods": [[k, n] for k, n, _ in NEWS_GOODS],
+            "levels": [[v, k] for v, k in NEWS_LEVELS.items()]}
+
+
+def level(title):
+    """3 grave, 2 rilevante, 1 contesto, 0 noise."""
+    if NEWS_HARD_NOISE.search(title):
+        return 0
+    grave = NEWS_GRAVE.search(title)
+    if NEWS_NOISE.search(title) and not grave:
+        return 0
+    if grave:
+        return 2 if NEWS_SOFT.search(title) else 3
+    if NEWS_RILEVANTE.search(title):
+        return 2
+    return 1 if TRADE.search(title) or re.search(r"trade|tariff|export|import|shipping", title, re.I) else 0
+
+
+def goods(title, places=()):
+    own = [k for k, _, p in NEWS_GOODS if re.search(p, title, re.I)]
+    if own:
+        return own
+    out = []
+    for k in places:
+        out += [g for g in NEWS_PLACE_GOODS.get(k, []) if g not in out]
+    return out[:3]
+
+
+def _words(title):
+    return {w[:6] for w in re.findall(r"[a-z0-9]+", title.lower()) if w not in _STOP and len(w) > 2}
+
+
+def group(items, link=.38):
+    """Headlines on the same fact become one story: the newest title, the highest level, all places, goods and sources.
+    Two headlines are the same fact when their words overlap enough (Jaccard), within 48 hours."""
+    out = []
+    for it in items:  # newest first
+        w, t = _words(it["title"]), datetime.fromisoformat(it["time"])
+        best = None
+        for st in out[-120:]:
+            if abs((st["_t0"] - t).total_seconds()) > 48 * 3600:
+                continue
+            j = len(w & st["_w"]) / max(1, len(w | st["_w"]))
+            same_place = bool(set(it["places"]) & set(st["places"]))
+            if j >= link or (same_place and j >= link * .7):
+                best = st
+                break
+        if best is None:
+            out.append({**it, "n": 1, "pubs": [it["pub"]], "_w": w, "_t0": t})
+            continue
+        best["n"] += 1
+        best["level"] = max(best["level"], it["level"])
+        if it["pub"] not in best["pubs"]:
+            best["pubs"].append(it["pub"])
+        for k in it["places"]:
+            if k not in best["places"] and len(best["places"]) < 5:
+                best["places"].append(k)
+        for g in it["goods"]:
+            if g not in best["goods"]:
+                best["goods"].append(g)
+        best["_w"] = best["_w"] | w
+    for st in out:
+        del st["_w"], st["_t0"]
+        st["pubs"] = st["pubs"][:6]
+    return out
 
 
 SOURCE_NAMES = {"news_gcaptain": "gCaptain", "news_splash247": "Splash247", "news_hellenicshipping": "Hellenic Shipping News", "news_loadstar": "The Loadstar",

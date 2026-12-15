@@ -354,6 +354,10 @@ html[data-theme=kangtao] nav .morepop{position:static;box-shadow:none;margin-top
 .newslist .ntitle{min-width:0;overflow-wrap:anywhere}.newslist .ntime{white-space:nowrap}
 .nth{font-size:11px;padding:1px 6px;border-radius:4px;white-space:nowrap;border:1px solid currentColor}
 .nth-attacchi{color:#ff3d6e}.nth-dazi{color:#ffb020}.nth-scioperi{color:#ff7a1a}.nth-meteo{color:#2db7ff}.nth-ritardi{color:#c77dff}.nth-noli{color:#19c9a3}.nth-altro{color:var(--muted)}
+.nlv{font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:4px;white-space:nowrap;text-transform:uppercase;letter-spacing:.03em}
+.nlv-3{background:#ff3d6e;color:#fff}.nlv-2{border:1px solid #ffb020;color:#ffb020}.nlv-1{border:1px solid var(--line);color:var(--muted)}
+.ngood{font-size:11px;padding:0 6px;border-radius:9px;background:color-mix(in srgb,var(--fg) 8%,transparent);white-space:nowrap;margin-left:4px}
+.newslist .nrow.l3 .ntitle{font-weight:600}
 @media (max-width:600px){.newslist .nrow{grid-template-columns:auto 1fr}.newslist .ntitle{grid-column:1/-1}}.mapdetail h3{margin:0 0 4px}
 .maptiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}.maptile{display:flex;flex-direction:column;gap:2px;padding:6px 8px;background:var(--surface2)}
 .glmap{position:relative;height:min(70vh,620px);min-height:380px;background:#03040b;border:1px solid rgba(45,226,230,.35);overflow:hidden;box-shadow:0 0 0 1px rgba(255,43,214,.15),0 0 28px rgba(45,226,230,.18),inset 0 0 80px rgba(45,226,230,.07)}
@@ -1003,11 +1007,11 @@ mappa(){
   const tools=el("div",{class:"chips",style:"margin:6px 0 8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center"},
     ...MAP_KINDS.map(([k,t])=>el("button",{class:"chip","aria-pressed":String(k===K),onclick:()=>{MP.kind=k;render()}},t)),
     el("span",{class:"seg",style:"margin-left:auto"},...[["piatta","2D"],["rilievo","Rilievo"],["globo","Globo"]].map(([k,x])=>el("button",{"aria-pressed":String((MP.view||"piatta")===k),onclick:()=>{glView(k);render()}},x))),
-    el("span",{class:"seg"},...[["rotte","Rotte"],["stretti","Stretti"],["eventi","Eventi"],["notizie","Notizie"]].map(([k,t])=>el("button",{"aria-pressed":String(MP.layers[k]),onclick:()=>{MP.layers[k]=!MP.layers[k];render()}},t))));
+    el("span",{class:"seg"},...[["rotte","Rotte"],["stretti","Stretti"],["eventi","Eventi"],["notizie","Crisi"]].map(([k,t])=>el("button",{"aria-pressed":String(MP.layers[k]),onclick:()=>{MP.layers[k]=!MP.layers[k];render()}},t))));
   const T=P&&P.total&&P.total[K];
   const sw=(c,txt,round)=>el("span",null,el("i",{style:`background:${c};box-shadow:0 0 6px ${c};${round?"border-radius:50%":""}`}),txt);
   const legend=el("div",{class:"maplegend tiny"},sw(NEON.dn2,"−30% o meno"),sw(NEON.dn1,"in calo"),sw(NEON.mid,"stabile"),sw(NEON.up1,"in crescita"),sw(NEON.up2,"+30% o più"),sw(NEON.none,"pochi dati"),
-    sw(NEON.container,"rotta container"),sw(NEON.petrolio,"rotta petrolio"),sw(NEON.rinfuse,"rotta rinfuse"),sw(NEON.choke,"stretto",1),sw(NEON.ev,"evento",1),sw(NEON.news,"notizie",1),
+    sw(NEON.container,"rotta container"),sw(NEON.petrolio,"rotta petrolio"),sw(NEON.rinfuse,"rotta rinfuse"),sw(NEON.choke,"stretto",1),sw(NEON.ev,"evento",1),sw(NEON.news,"crisi (notizie gravi)",1),
     el("span",{class:"muted"},"· altezza = tonnellate · trascina, rotella per lo zoom, tasto destro per ruotare"));
   const mapCard=el("section",{class:"card"},
     el("h2",null,"Tonnellate nei porti, "+kname+": ultimi "+(P?P.window:30)+" giorni contro un anno fa"),
@@ -1038,15 +1042,20 @@ mappa(){
     el("p",{class:"tiny",style:"margin:6px 0 0"},"Terremoti, cicloni, alluvioni e altri eventi naturali vicino ai porti, dal database di PortWatch (allerte GDACS). Guerre, attacchi e scioperi sono nelle notizie."));
   const NW=d.news;let newsCard;
   if(!NW)newsCard=el("section",{class:"card"},el("h2",null,"Notizie sul commercio"),el("p",{class:"small muted"},"Leggo le notizie…"));
-  else{const its=NW.items.filter(i=>(!MP.nt||i.theme===MP.nt)&&(!MP.np||i.places.includes(MP.np))),cnt=k=>NW.items.filter(i=>i.theme===k&&(!MP.np||i.places.includes(MP.np))).length;
-    const top=NW.places.slice(0,10);
-    newsCard=el("section",{class:"card"},el("h2",null,"Notizie sul commercio: ultimi "+Math.round(NW.hours/24)+" giorni"),
-      el("div",{class:"chips",style:"display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px"},el("button",{class:"chip","aria-pressed":String(!MP.nt),onclick:()=>{MP.nt="";render()}},"Tutte ("+NW.items.filter(i=>!MP.np||i.places.includes(MP.np)).length+")"),
-        ...NW.themes.filter(([k])=>cnt(k)).map(([k,t])=>el("button",{class:"chip","aria-pressed":String(MP.nt===k),onclick:()=>{MP.nt=MP.nt===k?"":k;render()}},el("i",{class:"nth nth-"+k,style:"padding:0 4px;margin-right:4px"}," "),t+" ("+cnt(k)+")"))),
-      el("div",{class:"tiny",style:"display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;margin-bottom:6px"},el("span",{class:"muted"},"Dove se ne parla di più:"),
-        ...top.map(p=>el("button",{class:"chip","aria-pressed":String(MP.np===p.key),onclick:()=>{MP.np=MP.np===p.key?"":p.key;render()}},p.name+" "+p.n))),
-      its.length?el("div",{style:"max-height:420px;overflow:auto"},newsList(its,120)):el("p",{class:"small muted"},"Nessuna notizia con questo filtro."),
-      el("p",{class:"tiny",style:"margin:6px 0 0"},"Titoli in inglese di gCaptain, Splash247, Hellenic Shipping News, The Loadstar, Google News (ricerche su stretti, porti, scioperi, dazi e noli) e dei feed generali dell'app, solo quelli che parlano di commercio. Il tema e il luogo vengono da parole chiave nel titolo, quindi a volte sbagliano. Sono testi di terzi: informazione, non segnali."))}
+  else{const inP=i=>!MP.np||i.places.includes(MP.np),inG=i=>!MP.ng||(i.goods||[]).includes(MP.ng),inL=i=>(i.level||1)>=MP.nl,inT=i=>!MP.nt||i.theme===MP.nt;
+    const its=NW.items.filter(i=>inP(i)&&inG(i)&&inL(i)&&inT(i)),GD=Object.fromEntries(NW.goods||[]);
+    const cntL=v=>NW.items.filter(i=>inP(i)&&inG(i)&&inT(i)&&(i.level||1)>=v).length,cntG=k=>NW.items.filter(i=>inP(i)&&inL(i)&&inT(i)&&(i.goods||[]).includes(k)).length,cnt=k=>NW.items.filter(i=>inP(i)&&inG(i)&&inL(i)&&i.theme===k).length;
+    const chip=(on,txt,fn)=>el("button",{class:"chip","aria-pressed":String(on),onclick:()=>{fn();render()}},txt),row=(lab,...xs)=>el("div",{class:"tiny",style:"display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;margin:0 0 6px"},el("span",{class:"muted",style:"min-width:62px"},lab),...xs);
+    const grave=NW.items.filter(i=>i.level===3);
+    newsCard=el("section",{class:"card"},el("h2",null,"Notizie che contano per il commercio: ultimi "+Math.round(NW.hours/24)+" giorni"),
+      el("p",{class:"small",style:"margin:0 0 8px"},grave.length?el("span",null,el("b",null,grave.length+" fatti gravi")," (attacchi, blocchi, chiusure, divieti, scioperi nei porti)"+(NW.places.length?", soprattutto qui: "+NW.places.slice(0,4).map(p=>p.name+" "+p.n).join(", "):"")+". Sulla mappa ci sono solo questi."):"Nessun fatto grave negli ultimi giorni.",
+        el("span",{class:"muted"}," Da "+NW.headlines+" titoli sul commercio, raggruppati per fatto e senza notizie aziendali, di borsa o d'opinione.")),
+      row("Peso",chip(MP.nl===3,"Gravi ("+cntL(3)+")",()=>MP.nl=3),chip(MP.nl===2,"Gravi e rilevanti ("+cntL(2)+")",()=>MP.nl=2),chip(MP.nl===1,"Anche il contesto ("+cntL(1)+")",()=>MP.nl=1)),
+      row("Merci",chip(!MP.ng,"Tutte",()=>MP.ng=""),...(NW.goods||[]).filter(([k])=>cntG(k)).map(([k,t])=>chip(MP.ng===k,t+" ("+cntG(k)+")",()=>MP.ng=MP.ng===k?"":k))),
+      row("Tema",chip(!MP.nt,"Tutti",()=>MP.nt=""),...NW.themes.filter(([k])=>cnt(k)).map(([k,t])=>el("button",{class:"chip","aria-pressed":String(MP.nt===k),onclick:()=>{MP.nt=MP.nt===k?"":k;render()}},el("i",{class:"nth nth-"+k,style:"padding:0 4px;margin-right:4px"}," "),t+" ("+cnt(k)+")"))),
+      NW.places.length?row("Dove",...NW.places.slice(0,10).map(p=>chip(MP.np===p.key,p.name+" "+p.n,()=>MP.np=MP.np===p.key?"":p.key))):null,
+      its.length?el("div",{style:"max-height:460px;overflow:auto"},newsList(its,120)):el("p",{class:"small muted"},"Nessuna notizia con questo filtro."),
+      el("p",{class:"tiny",style:"margin:6px 0 0"},"Titoli in inglese di gCaptain, Splash247, Hellenic Shipping News, The Loadstar, Google News e dei feed generali dell'app. Peso, merci e luogo vengono da regole sulle parole del titolo (le merci, se il titolo non le nomina, sono quelle che passano dal luogo), quindi a volte sbagliano. Titoli quasi uguali entro 48 ore contano come un fatto solo. Sono testi di terzi: informazione, non segnali."))}
   const ck=d.chokepoints||[];
   const ckCard=ck.length?el("section",{class:"card"},el("h2",null,"Gli stretti"),
     Table([{k:"name",label:"Stretto",cell:r=>el("b",null,CK_IT[r.name]||r.name)},{k:"ships",label:"Navi l'anno",num:true,cell:r=>fmt(r.ships)},{k:"tank",label:"Petroliere",num:true,cell:r=>fmt(100*r.mix.petroliere/r.ships,0)+"%"},{k:"cont",label:"Container",num:true,cell:r=>fmt(100*r.mix.container/r.ships,0)+"%"},{k:"goods",label:"Merci principali",wrap:true,cell:r=>el("span",{class:"tiny"},r.goods.map(g=>GOODS_IT[g]||g).join(", "))}],[...ck].sort((a,b)=>b.ships-a.ships),{maxH:260,onRow:r=>{MP.sel={type:"stretto",name:r.name};render();scrollTo(0,0)}}),
@@ -1686,20 +1695,22 @@ async function loadFc(){try{const r=await fetch("/api/forecasts");FC.data=r.ok?a
 const AIS={data:null};
 const CL={data:null,sec:"azioni"};
 /* MAP: sea trade on a world map, read-only */
-const MP={data:null,world:null,kind:"tutto",layers:{rotte:true,stretti:true,eventi:true,notizie:true},sel:null,nt:"",np:""};
+const MP={data:null,world:null,kind:"tutto",layers:{rotte:true,stretti:true,eventi:true,notizie:true},sel:null,nt:"",np:"",nl:2,ng:""};
 async function loadMap(){if(MP.loading)return;MP.loading=true;try{const [a,b]=await Promise.all([fetch("/api/mappa"),MP.world?null:fetch("/api/mappa/mondo")]);MP.data=a.ok?await a.json():{error:true};if(b)MP.world=b.ok?await b.json():[]}catch(e){MP.data={error:true};MP.world=MP.world||[]}MP.loading=false;
   if(MP.data&&!MP.data.error&&MP.data.news==null&&!MP.newsRetry){MP.newsRetry=true;setTimeout(()=>{MP.newsRetry=false;if(tab==="mappa")loadMap()},12000)}
   if(tab==="mappa")render()}
 const MAP_KINDS=[["tutto","Tutte le navi"],["container","Container"],["rinfuse","Rinfuse secche"],["petroliere","Petroliere"]];
 const ROUTE_COL={container:"var(--s1)",petrolio:"var(--s2)",rinfuse:"var(--s4)"};
 const CK_NEWS={"Strait of Hormuz":"hormuz","Bab el-Mandeb Strait":"redsea","Suez Canal":"suez","Panama Canal":"panama","Malacca Strait":"malacca","Bosporus Strait":"bosforo","Taiwan Strait":"taiwan","Cape of Good Hope":"capo","Gibraltar Strait":"gibilterra","Dover Strait":"manica"};
-const newsOf=key=>{const N=MP.data&&MP.data.news;return N?N.items.filter(i=>i.places.includes(key)&&(!MP.nt||i.theme===MP.nt)):[]};
-function newsList(items,max){const N=MP.data.news,TH=Object.fromEntries(N.themes),PL=Object.fromEntries(N.places.map(p=>[p.key,p.name]));
+const newsOf=(key,lv)=>{const N=MP.data&&MP.data.news;return N?N.items.filter(i=>i.places.includes(key)&&(i.level||1)>=(lv||2)&&(!MP.nt||i.theme===MP.nt)&&(!MP.ng||(i.goods||[]).includes(MP.ng))):[]};
+const NLV={3:"grave",2:"rilevante",1:"contesto"};
+function newsList(items,max){const N=MP.data.news,TH=Object.fromEntries(N.themes),GD=Object.fromEntries(N.goods||[]),PL=Object.fromEntries([...(N.names||[]),...N.places.map(p=>[p.key,p.name])]);
   const t=s=>new Date(s).toLocaleString("it-IT",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
   return el("div",{class:"newslist"},...items.slice(0,max).map(i=>el("div",{class:"nrow"},
-    el("span",{class:"ntime tiny muted"},t(i.time)),el("span",{class:"nth nth-"+i.theme},TH[i.theme]||i.theme),
+    el("span",{class:"ntime tiny muted"},t(i.time)),el("span",{class:"nlv nlv-"+(i.level||1),title:TH[i.theme]||i.theme},NLV[i.level||1]),
     el("span",{class:"ntitle"},i.url?el("a",{href:i.url,target:"_blank",rel:"noopener noreferrer"},i.title):i.title,
-      el("span",{class:"tiny muted"}," · "+i.pub+(i.places.length?" · "+i.places.map(k=>PL[k]||k).join(", "):""))))),
+      ...(i.goods||[]).map(g=>el("span",{class:"ngood"},GD[g]||g)),
+      el("span",{class:"tiny muted"}," · "+(i.pubs?i.pubs.slice(0,3).join(", ")+(i.pubs.length>3?" e altri":""):i.pub)+(i.n>1?" · "+i.n+" titoli":"")+(i.places.length?" · "+i.places.map(k=>PL[k]||k).join(", "):""))))),
     items.length>max?el("p",{class:"tiny muted",style:"margin:4px 0 0"},"…e altre "+(items.length-max)+"."):null)}
 const EV_TYPE={EQ:"Terremoto",TC:"Ciclone",FL:"Alluvione",VO:"Eruzione",WF:"Incendi",DR:"Siccità",TS:"Tsunami"};
 const LEVEL={RED:"rossa",ORANGE:"arancione",GREEN:"verde"};
@@ -1742,11 +1753,11 @@ function glGeo(){const by={},K=MP.kind;(MP.data.ports&&MP.data.ports.countries||
   for(let la=-60;la<=80;la+=20)grid.features.push({type:"Feature",properties:{},geometry:{type:"LineString",coordinates:Array.from({length:73},(_,i)=>[-180+i*5,la])}});
   const dots={type:"FeatureCollection",features:[]};
   for(let la=-56;la<=78;la+=4)for(let lo=-178;lo<=178;lo+=4)dots.features.push({type:"Feature",properties:{},geometry:{type:"Point",coordinates:[lo+(la/4%2?2:0),la]}});
-  const N=MP.data.news,pl=N?N.places.filter(p=>!MP.nt||newsOf(p.key).length):[];
-  const news={type:"FeatureCollection",features:pl.map(p=>{const n=MP.nt?newsOf(p.key).length:p.n;return{type:"Feature",properties:{key:p.key,name:p.name,n,r:3+Math.sqrt(n)*1.6},geometry:{type:"Point",coordinates:[p.lon,p.lat]}}})};
+  const N=MP.data.news,pl=N?N.places.filter(p=>!(MP.nt||MP.ng)||newsOf(p.key,3).length):[];
+  const news={type:"FeatureCollection",features:pl.map(p=>{const n=MP.nt||MP.ng?newsOf(p.key,3).length:p.n;return{type:"Feature",properties:{key:p.key,name:p.name,n,r:4+Math.sqrt(n)*2.2},geometry:{type:"Point",coordinates:[p.lon,p.lat]}}})};
   return{countries,routes,chokes,events,grid,dots,news}}
 const NEON={space:"#03040b",dot:"#2de2e6",none:"#0a0e22",mid:"#161b45",dn2:"#ff124f",dn1:"#8a1253",up1:"#0d7f86",up2:"#00ffc8",edge:"#2de2e6",
-  container:"#00e5ff",petrolio:"#ff2bd6",rinfuse:"#ffd319",choke:"#ffd319",ev:"#ff124f",news:"#b98cff",sel:"#ffffff"};
+  container:"#00e5ff",petrolio:"#ff2bd6",rinfuse:"#ffd319",choke:"#ffd319",ev:"#ff124f",news:"#c86bff",sel:"#ffffff"};
 const RKINDS=["container","petrolio","rinfuse"];
 function comet(p,col){const a=Math.max(.001,p-.12),b=Math.min(.999,p),c=Math.min(.9995,b+.0004);
   return["interpolate",["linear"],["line-progress"],0,"rgba(0,0,0,0)",a,"rgba(0,0,0,0)",b,col,c,"rgba(0,0,0,0)",1,"rgba(0,0,0,0)"]}
@@ -1799,12 +1810,12 @@ function glMap(){
     m.addLayer({id:"choke",type:"circle",source:"chokes",paint:{"circle-radius":["get","r"],"circle-opacity":.95,"circle-color":N.space,"circle-stroke-width":2,"circle-stroke-color":N.choke}});
     m.addLayer({id:"evhalo",type:"circle",source:"events",paint:{"circle-radius":["case",["==",["get","recent"],1],18,10],"circle-blur":1,"circle-opacity":.5,"circle-color":N.ev}});
     m.addLayer({id:"ev",type:"circle",source:"events",paint:{"circle-radius":["case",["==",["get","recent"],1],5,3.5],"circle-color":N.ev,"circle-stroke-width":1,"circle-stroke-color":"#fff","circle-opacity":["case",["==",["get","recent"],1],1,.6]}});
-    m.addLayer({id:"nhalo",type:"circle",source:"news",paint:{"circle-radius":["*",["get","r"],2.4],"circle-blur":1,"circle-opacity":.4,"circle-color":N.news}});
-    m.addLayer({id:"news",type:"circle",source:"news",paint:{"circle-radius":["get","r"],"circle-color":N.news,"circle-opacity":.35,"circle-stroke-width":1.5,"circle-stroke-color":N.news}});
+    m.addLayer({id:"nhalo",type:"circle",source:"news",paint:{"circle-radius":["*",["get","r"],2.6],"circle-blur":1,"circle-opacity":.65,"circle-color":N.news}});
+    m.addLayer({id:"news",type:"circle",source:"news",paint:{"circle-radius":["get","r"],"circle-color":N.news,"circle-opacity":.8,"circle-stroke-width":2,"circle-stroke-color":"#ffffff"}});
     glColors();
     const pop=new maplibregl.Popup({closeButton:false,closeOnClick:false,className:"glpop",offset:12});let hov=null;
     const setHov=id=>{if(hov!==null)m.setFeatureState({source:"countries",id:hov},{hover:false});hov=id;if(id!==null)m.setFeatureState({source:"countries",id},{hover:true})};
-    const tip=f=>{const p=f.properties,L=f.layer.id;if(L==="choke")return(CK_IT[p.name]||p.name)+" · "+fmt(p.ships)+" navi l'anno";if(L==="ev")return p.name+" · dal "+p.from+(p.ports?" · "+p.ports+" porti":"");if(L==="rbase")return p.name+" · via "+p.via;if(L==="news"){const it=newsOf(p.key)[0];return p.name+" · "+p.n+(p.n===1?" notizia":" notizie")+(it?": «"+it.title.slice(0,90)+(it.title.length>90?"…":"")+"»":"")}
+    const tip=f=>{const p=f.properties,L=f.layer.id;if(L==="choke")return(CK_IT[p.name]||p.name)+" · "+fmt(p.ships)+" navi l'anno";if(L==="ev")return p.name+" · dal "+p.from+(p.ports?" · "+p.ports+" porti":"");if(L==="rbase")return p.name+" · via "+p.via;if(L==="news"){const it=newsOf(p.key,3)[0],P=(MP.data.news.places.find(x=>x.key===p.key)||{}),GD=Object.fromEntries(MP.data.news.goods||[]);return p.name+" · "+p.n+(p.n===1?" fatto grave":" fatti gravi")+(P.goods&&P.goods.length?" · merci: "+P.goods.map(g=>(GD[g]||g).toLowerCase()).join(", "):"")+(it?" · «"+it.title.slice(0,90)+(it.title.length>90?"…":"")+"»":"")}
       return p.name+" · "+(p.ch===-99?"pochi dati":sgn(p.ch*100,1)+"% rispetto a un anno fa")};
     const hit=["news","choke","ev","rbase","cty3d"],coord=box.querySelector(".hcoord");
     m.on("mousemove",e=>{const f=m.queryRenderedFeatures(e.point,{layers:hit.filter(l=>m.getLayoutProperty(l,"visibility")!=="none")})[0];
@@ -1824,10 +1835,11 @@ function glMap(){
       requestAnimationFrame(tick)};requestAnimationFrame(tick)});
   return box}
 function mapDetail(pc,mt){const s=MP.sel;if(!s)return null;const close=el("button",{class:"ghost",style:"float:right",onclick:()=>{MP.sel=null;render()}},"✕");
-  const nb=key=>{const v=key&&MP.data.news?newsOf(key):[];return v.length?el("div",{style:"margin-top:6px"},el("b",{class:"small"},"Notizie degli ultimi "+Math.round(MP.data.news.hours/24)+" giorni"),newsList(v,8)):null};
+  const nb=key=>{const v=key&&MP.data.news?newsOf(key):[];return v.length?el("div",{style:"margin-top:6px"},el("b",{class:"small"},"Fatti gravi e rilevanti degli ultimi "+Math.round(MP.data.news.hours/24)+" giorni"),newsList(v,8)):null};
   if(s.type==="notizie"){const p=MP.data.news&&MP.data.news.places.find(p=>p.key===s.key);if(!p)return null;
     const iso=MP.world.some(w=>w.iso===s.key)?s.key:null,ck=Object.keys(CK_NEWS).find(k=>CK_NEWS[k]===s.key);
-    return el("div",{class:"mapdetail"},close,el("h3",null,p.name),
+    const GD=Object.fromEntries(MP.data.news.goods||[]);
+    return el("div",{class:"mapdetail"},close,el("h3",null,p.name),p.goods&&p.goods.length?el("p",{class:"small",style:"margin:2px 0 6px"},"Merci coinvolte: ",...p.goods.map(g=>el("span",{class:"ngood"},GD[g]||g))):null,
       iso||ck?el("button",{class:"ghost tiny",onclick:()=>{MP.sel=iso?{type:"paese",iso}:{type:"stretto",name:ck};render()}},iso?"Dati dei porti di questo paese →":"Dati di questo stretto →"):null,nb(s.key))}
   if(s.type==="paese"){const c=(MP.data.ports&&MP.data.ports.countries||[]).find(c=>c.iso===s.iso),name=(MP.world.find(w=>w.iso===s.iso)||{}).name||(c&&c.name)||s.iso;
     return el("div",{class:"mapdetail"},close,el("h3",null,name),c?Table([{k:"k",label:"Navi",cell:r=>r[1]},{k:"calls",label:"Arrivi",num:true,cell:r=>fmt(c[r[0]].calls)},{k:"cb",label:"Un anno fa",num:true,cell:r=>fmt(c[r[0]].calls_before)},{k:"tons",label:"Tonnellate",num:true,cell:r=>mt(c[r[0]].tons)},{k:"ch",label:"Variazione",num:true,cell:r=>pc(c[r[0]].change)}],MAP_KINDS,{}):el("p",{class:"small muted"},"PortWatch non ha dati per questo paese (senza porti o troppo piccolo)."),nb(s.iso))}
