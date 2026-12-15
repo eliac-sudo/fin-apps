@@ -16,6 +16,28 @@ from pathlib import Path
 
 PW = "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services"
 WORLD = Path(__file__).with_name("world110.json")
+
+
+def cache_file():
+    """The last good view, so a restart doesn't have to ask PortWatch again (it rate-limits)."""
+    from .recorder import BASE
+    import os
+    return Path(os.environ.get("BZD_DATA", BASE / "data")) / "mappa" / "view.json"
+
+
+def load_cached():
+    try:
+        return json.loads(cache_file().read_text())
+    except (OSError, ValueError):
+        return None
+
+
+def save_cached(view):
+    f = cache_file()
+    f.parent.mkdir(parents=True, exist_ok=True)
+    tmp = f.with_suffix(".tmp")
+    tmp.write_text(json.dumps(view, ensure_ascii=False, default=str))
+    tmp.replace(f)
 KINDS = {"tutto": "", "container": "_container", "rinfuse": "_dry_bulk", "petroliere": "_tanker"}
 MIN_CALLS = 60  # a country's kind of ship needs this many calls in the year-before window to get a change, else it's noise
 WINDOW = 30
