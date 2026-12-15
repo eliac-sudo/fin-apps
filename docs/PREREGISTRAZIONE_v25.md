@@ -1,6 +1,6 @@
 # Pre-registrazione v25: ordini fermi sotto il prezzo giusto nei book sottili di Kraken
 
-Scritta il 16 dicembre 2026, prima di calcolare qualsiasi esecuzione o guadagno. Configurazione: `config/setups_v25.json`, SHA-256 `c58de45a2c8dde855041a0ac0f06f3812080876bcef1fe54cc92785ef088bddb`. Il codice (`bzd/v25.py`) si rifiuta di partire se lo SHA non è scritto qui, e la parte storica gira una volta sola.
+Scritta il 15 dicembre 2026 (sera, UTC), prima di calcolare qualsiasi esecuzione o guadagno. Configurazione: `config/setups_v25.json`, SHA-256 `c58de45a2c8dde855041a0ac0f06f3812080876bcef1fe54cc92785ef088bddb`. Il codice (`bzd/v25.py`) si rifiuta di partire se lo SHA non è scritto qui, e la parte storica gira una volta sola.
 
 ## Perché
 Chiesto dall'utente il 15 dicembre 2026, dopo che i book in dollari canadesi di Kraken si sono rotti il 20–21 novembre 2026. L'esplorazione dello stesso giorno (`docs/wiki/arbitraggio.md`) ha mostrato che i book in valuta locale di Kraken vengono a volte spazzati molto sotto il prezzo giusto da una grossa vendita a mercato, quasi sempre per meno di un minuto: chi vede il divario dopo arriva tardi, solo un ordine già fermo nel book può prenderlo.
@@ -21,3 +21,6 @@ La lista dei giorni e delle coppie con il minimo giornaliero lontano dal giusto 
 
 ## La prova sui dati futuri
 La stessa regola sulla carta, letta dal servizio degli arbitraggi con tutte le contrattazioni pubbliche di Kraken. Sguardi: 30 giugno 2027, informativo solo con almeno 10 esecuzioni; giudizio finale il 31 dicembre 2027. Regge se il guadagno netto l'anno sul capitale supera il T-bill con almeno 10 esecuzioni: allora un bot vero diventa una possibilità, solo con una decisione esplicita dell'utente sull'importo.
+
+## Nota sulla data
+Il campo `frozen_on` di `config/setups_v25.json` dice 2026-12-16 per errore: la configurazione è stata scritta e congelata il 15 dicembre 2026, prima della parte storica (fatta la sera stessa). Il campo resta com'è perché cambiarlo cambierebbe lo SHA. La prova sui dati futuri conta dal 16 dicembre 2026, il primo giorno intero dopo l'avvio del servizio.

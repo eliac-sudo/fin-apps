@@ -1,7 +1,7 @@
 ---
 title: Arbitraggi
 kind: fonte
-status: in osservazione dal 15 dicembre 2026; v25 storico regge (esplorativo), prova sui dati futuri sulla carta dal 17 dicembre 2026; nessun ordine
+status: in osservazione dal 15 dicembre 2026; v25 storico regge (esplorativo), prova sui dati futuri sulla carta dal 16 dicembre 2026; nessun ordine
 brief: Ogni minuto misura quanto i book di Kraken in valuta locale (CAD, EUR, GBP, AUD, CHF, JPY) e in stablecoin si allontanano dal prezzo giusto, e i divari di BTC ed ETH tra sei exchange al netto delle commissioni; registra tutto per il test v25 e manda un alert sui casi grandi.
 code: bzd/v25.py#simulate, bzd/v25.py#screen, bzd/v25.py#Forward, bzd/arbitraggio.py#fiat_gaps, bzd/arbitraggio.py#cross_gaps, bzd/arbitraggio.py#step, bzd/arbitraggio.py#size_usd, bzd/arbitraggio.py#text
 data: data/arbitraggio
@@ -19,7 +19,7 @@ Ogni minuto (`bzd/arbitraggio.py#step`): una chiamata al Ticker di Kraken per tu
 ## Alert
 Un divario conta solo se c'è in due letture di fila. Alert su Telegram oltre il 5% sui book in valuta locale (con quanti dollari ci sono nel book oltre il giusto, `bzd/arbitraggio.py#size_usd`) e oltre l'1% fra exchange; una volta ogni 6 ore per coppia. Nessun livello di prezzo nel messaggio. Il servizio legge soltanto: nessuna chiave, nessun ordine. Un bot verrà solo dopo il test e con una decisione esplicita dell'utente sull'importo.
 
-## Test v25 (16 dicembre 2026)
+## Test v25 (15 dicembre 2026)
 Pre-registrazione `docs/PREREGISTRAZIONE_v25.md`, risultati `docs/V25_STORICO.md`. Regola: un acquisto fermo da 1.000 dollari a −5% dal prezzo giusto (Binance al minuto per il cambio vero del giorno prima) su 37 coppie di Kraken in CAD, EUR, GBP, AUD, CHF, JPY, eseguito solo se una contrattazione vera passa sotto, rivenduto subito sul book in dollari, 1,15% di costi (`bzd/v25.py#simulate`).
 
 Storico gennaio 2025 – novembre 2026: 236 esecuzioni in 101 coppie-giorno, +4,0% netto medio, 7.138 dollari di guadagno, di cui 3.418 dal solo crollo CAD del 20–21 novembre 2026. Senza quell'episodio 3.720 dollari in 75 giorni diversi, quasi ogni mese: +5,3% l'anno sul capitale fermo (37.000 dollari), contro circa il 4% del T-bill. H1 e H2 reggono. Quasi tutto viene dai book in CAD e da SOL/AUD.
