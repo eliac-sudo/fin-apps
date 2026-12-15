@@ -15,7 +15,7 @@ A setup on the board stays until it reaches its target, its invalidation or the 
 has changed («superata») and there is a candidate to put in its place, or a new candidate scores at least REPLACE_MARGIN more.
 That record is the only way to learn whether these ideas are worth anything. Nothing here trades.
 """
-import json, os, re, sys
+import json, math, os, re, sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -78,6 +78,11 @@ def r(x, d=2):
     return None if x is None else round(x, d)
 
 
+def sig(x, n=6):
+    """A price with n significant digits, so the model never copies a float's noise (103.35499954223633)."""
+    return round(x, max(0, n - 1 - math.floor(math.log10(abs(x))))) if isinstance(x, float) and x else x
+
+
 def context(snap):
     """What the model reads: the app's numbers, trimmed to what matters for a trade idea."""
     tech = {t["market"]: t for t in snap.get("technical", [])}
@@ -86,7 +91,7 @@ def context(snap):
     for m in snap.get("markets", []):
         t, f = tech.get(m["market"], {}), flows.get(m["market"], {})
         markets.append({
-            "mercato": m["label"], "classe": m.get("class"), "prezzo": m.get("price"),
+            "mercato": m["label"], "classe": m.get("class"), "prezzo": sig(m.get("price")),
             "var_pct": {k: r(v) for k, v in (m.get("returns") or {}).items()},
             "forza_0_100": r(m.get("heat"), 0), "forza": m.get("band"), "forza_var_7g": r(m.get("heat_change_7d"), 0),
             "prezzo_ultimo_anno": {k: (r(v, 1) if isinstance(v, float) else v) for k, v in (m.get("position") or {}).items() if k in ("label", "from_high", "from_low")},
@@ -94,7 +99,7 @@ def context(snap):
             "trend": {k: v for k, v in (t.get("trend") or {}).items() if k in ("1d", "1w", "1M")},
             "rsi": {k: r(v, 0) for k, v in (t.get("rsi") or {}).items() if k in ("1d", "1w", "1M")},
             "reset": {k: v for k, v in (t.get("reset") or {}).items() if v},
-            "supporto": (t.get("support") or {}).get("price"), "resistenza": (t.get("resistance") or {}).get("price"),
+            "supporto": sig((t.get("support") or {}).get("price")), "resistenza": sig((t.get("resistance") or {}).get("price")),
             "retail_percentile": r((f.get("retail") or {}).get("pct"), 0), "grossi_percentile": r((f.get("big") or {}).get("pct"), 0),
             "capitolazione_byz": (m.get("byz") or {}).get("fired")})
     options = [{"nome": o["name"], "costo": (o.get("cost") or {}).get("label"), "livello": (o.get("level") or {}).get("band")} for o in snap.get("options", [])]

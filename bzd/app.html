@@ -414,7 +414,7 @@ function walletView(w){const now=w.now,p=w.profile,v=w.vault,lb=w.leaderboard||{
         stat(p.trips>=5?"operazioni in utile":"chiusure in utile",pctS(p.trips>=5?p.win_rate:p.close_win)),stat("volume al giorno",usdM(p.volume/Math.max(p.days,1/24))),stat("commissioni",usdM(p.fees)),stat("realizzato nel periodo",(p.realized>=0?"+":"")+usdM(p.realized))),
       el("div",{class:"grid g2",style:"margin-top:8px"},
         el("div",null,el("h3",null,"Su cosa opera"),Table([{k:"coin",label:"Mercato",cell:r=>r.coin.replace(/^xyz:/,"")},{k:"share",label:"Volume",num:true,cell:r=>fmt(100*r.share,0)+"%"},{k:"pnl",label:"Realizzato",num:true,cell:r=>el("span",{class:r.pnl>=0?"pos":"neg"},(r.pnl>=0?"+":"")+usdM(r.pnl))}],p.coins,{})),
-        el("div",null,el("h3",null,"Quando opera (ore UTC)"),hourBars(p.hours)))]:[el("p",{class:"muted"},"Nessun fill negli ultimi 30 giorni: il conto tiene le posizioni senza toccarle.")];
+        el("div",null,el("h3",null,"Quando opera (ora italiana)"),hourBars(p.hours)))]:[el("p",{class:"muted"},"Nessun fill negli ultimi 30 giorni: il conto tiene le posizioni senza toccarle.")];
   return[el("div",{class:"selectline"},el("h2",{style:"margin:0"},w.name||w.address.slice(0,10)+"…"),el("div",null,el("span",{class:"tag"},vault?"vault":w.cohort)," ",el("a",{href:url,target:"_blank",rel:"noopener"},"Apri su Hyperliquid ↗")," ",el("button",{class:"ghost",onclick:()=>$("#dlg").close()},"Chiudi"))),
     el("p",{class:"tiny muted",style:"margin:2px 0 8px"},w.address),
     v?el("p",{class:"small",style:"margin:0 0 8px"},el("b",null,"Il gestore dice: "),v.description||"nessuna descrizione","  ",el("span",{class:"muted"},v.followers+" depositanti, commissione "+fmt(100*(v.commission||0),0)+"%, il gestore tiene il "+fmt(100*(v.leader_share||0),0)+"%")):null,
@@ -425,8 +425,8 @@ function walletView(w){const now=w.now,p=w.profile,v=w.vault,lb=w.leaderboard||{
     el("h3",{style:"margin-top:12px"},"Profitto dall'inizio"),curve,
     el("h3",{style:"margin-top:12px"},"Esposizione nel tempo, dalle nostre foto orarie"),hist,
     el("p",{class:"tiny",style:"margin-top:8px"},"Ricostruzione dai dati pubblici di Hyperliquid: posizioni, curva del profitto e fill. La durata media, se il conto non chiude quasi mai del tutto, è stimata dal giro d'affari. Il profitto passato non prova bravura. Descrive, non è un consiglio.")]}
-function hourBars(h){const W=320,H=90,m=Math.max(1,...h),bw=W/24;const g=svg("svg",{viewBox:`0 0 ${W} ${H+14}`,width:"100%",role:"img","aria-label":"Fill per ora UTC"});
-  h.forEach((v,i)=>{const bh=(H-4)*v/m;g.append(svg("rect",{x:i*bw+1,y:H-bh,width:bw-2,height:bh,fill:"var(--s1)"}));if(i%6===0){const t=svg("text",{x:i*bw+bw/2,y:H+12,"text-anchor":"middle"});t.textContent=i+"h";g.append(t)}});return g}
+function hourBars(h){const W=320,H=90,m=Math.max(1,...h),bw=W/24;const g=svg("svg",{viewBox:`0 0 ${W} ${H+14}`,width:"100%",role:"img","aria-label":"Fill per ora italiana"});
+  const off=+romeHM(0).slice(0,2);h=h.map((_,i)=>h[(i-off+24)%24]);h.forEach((v,i)=>{const bh=(H-4)*v/m;g.append(svg("rect",{x:i*bw+1,y:H-bh,width:bw-2,height:bh,fill:"var(--s1)"}));if(i%6===0){const t=svg("text",{x:i*bw+bw/2,y:H+12,"text-anchor":"middle"});t.textContent=i+"h";g.append(t)}});return g}
 let WK={data:null,page:null,q:"",hover:null};
 const KIND_COL={fonte:"var(--s2)",raccolta:"var(--s1)",calcolo:"var(--y)",verifica:"var(--s4)",uscita:"var(--good)"};
 const ago=t=>{if(!t)return"mai";const m=(Date.now()/1000-t)/60;return m<1?"adesso":m<60?Math.round(m)+" min fa":m<2880?Math.round(m/60)+" ore fa":Math.round(m/1440)+" giorni fa"};
@@ -598,6 +598,7 @@ const money=x=>x==null?"–":(Math.abs(x)>=100?fmt(x):fmt(x,2))+" $";
 const bin=h=>h>=80?4:h>=60?3:h>=40?2:h>=20?1:0;
 const when=s=>{const d=new Date(s);return isNaN(d)?"":d.toLocaleString("it-IT",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Rome"})};
 /* a fixed UTC time of day, as Italian time today (07:30 in winter, 08:30 in summer for 06:30 UTC) */
+const tidyNums=s=>String(s).replace(/\d+\.\d{5,}/g,x=>String(+(+x).toPrecision(6)));
 const romeHM=(h,m=0)=>{const d=new Date();d.setUTCHours(h,m,0,0);return d.toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Rome"})};
 const short=s=>{const[,m,d]=s.split("-");return d+"/"+m};
 const bandWord=b=>(b||"").replace(/^\S+\s/,"");
@@ -1015,11 +1016,11 @@ aisetups(){
   const card=p=>el("section",{class:"card",style:"padding:12px 14px"},
     el("div",{class:"selectline"},el("h2",{style:"margin:0"},(p.nuova?"🆕 ":"")+(p.direzione==="long"?"▲ Long ":"▼ Short ")+p.mercato),el("span",{class:"tiny muted"},HZ[p.orizzonte]||p.orizzonte)),
     el("div",{class:"tiny muted",style:"margin-top:2px"},(p.titolo?p.titolo+" · ":"")+"in bacheca dal "+when(p.ts)+(p.punteggio!=null?" · "+String(p.punteggio).replace(".",",")+" punti":"")+(p.convinzione?" (convinzione "+p.convinzione+"/5)":"")+(p.rend_pct!=null&&p.stato==="aperta"?" · ora "+sgn(p.rend_pct,1)+"%":"")),
-    el("p",{style:"margin:6px 0"},p.tesi),
+    el("p",{style:"margin:6px 0"},tidyNums(p.tesi)),
     el("div",{class:"small",style:"display:flex;gap:16px;flex-wrap:wrap;margin:4px 0"},el("span",null,"Prezzo d'ingresso ",el("b",null,num(p.prezzo))),el("span",null,"Invalidazione ",el("b",null,num(p.invalidazione)),el("span",{class:"tiny muted"}," ("+pctOf(p.invalidazione,p.prezzo)+")")),el("span",null,"Obiettivo ",el("b",null,num(p.obiettivo)),el("span",{class:"tiny muted"}," ("+pctOf(p.obiettivo,p.prezzo)+")"))),
-    p.fatti&&p.fatti.length?el("ul",{class:"alist small",style:"margin:4px 0"},p.fatti.map(f=>el("li",null,f))):null,
+    p.fatti&&p.fatti.length?el("ul",{class:"alist small",style:"margin:4px 0"},p.fatti.map(f=>el("li",null,tidyNums(f)))):null,
     el("p",{class:"tiny",style:"margin:4px 0"},el("b",null,"Test: "),p.test&&p.test!=="nessuno"?el("span",{class:"tbadge ok"},p.test+" ha retto"):el("span",{class:"tbadge un"},"nessun test a sostegno")),
-    el("p",{class:"tiny muted",style:"margin:4px 0"},el("b",null,"Rischi. "),p.rischi),
+    el("p",{class:"tiny muted",style:"margin:4px 0"},el("b",null,"Rischi. "),tidyNums(p.rischi)),
     el("button",{class:"ghost",onclick:()=>openPlan({key:p.plan_key||p.mercato,why:"proposta AIsetups ("+p.direzione+", "+p.orizzonte+")",short:p.direzione==="short"})},"Calcola il piano →"));
   const ST={aperta:"⏳ aperta",obiettivo:"🎯 obiettivo",invalidata:"✖ invalidata",scaduta:"⌛ scaduta",sostituita:"↩ sostituita","senza prezzo":"–"};
   const cols=[{k:"ts",label:"Proposta",cell:r=>el("span",{class:"small"},when(r.ts))},{k:"mercato",label:"Mercato",cell:r=>el("b",null,r.mercato)},{k:"direzione",label:"Dir."},{k:"orizzonte",label:"Orizzonte"},
