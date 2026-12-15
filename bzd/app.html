@@ -642,7 +642,7 @@ const THEMES=[["bzd","BZD Neon","Originale: neon, angoli tagliati",["#050608","#
 const tip=$("#tip");
 function showTip(ev,...kids){tip.replaceChildren(...kids);tip.style.display="block";const r=tip.getBoundingClientRect();tip.style.left=Math.min(ev.clientX+14,innerWidth-r.width-8)+"px";tip.style.top=Math.min(ev.clientY+14,innerHeight-r.height-8)+"px"}
 const hideTip=()=>tip.style.display="none";
-function lineChart(series,{height=190,digits=1,suffix="",W=640,domain=null,refs=[]}={}){
+function lineChart(series,{height=190,digits=1,suffix="",W=640,domain=null,refs=[],years=false}={}){
   const dates=series[0].dates,H=height,R=62,T=10,B=22,box=el("div");
   const vals=series.flatMap(s=>s.values).filter(v=>v!=null);if(!vals.length)return el("p",{class:"muted"},"Nessuno storico.");
   let lo=Math.min(...vals),hi=Math.max(...vals);const step0=(hi-lo||1)/4,mag=10**Math.floor(Math.log10(step0)),step=[1,2,2.5,5,10].map(m=>m*mag).find(s=>s>=step0);lo=Math.floor(lo/step)*step;hi=Math.ceil(hi/step)*step;if(domain){[lo,hi]=domain}
@@ -650,7 +650,7 @@ function lineChart(series,{height=190,digits=1,suffix="",W=640,domain=null,refs=
   const x=i=>L+(W-L-R)*i/Math.max(1,dates.length-1),y=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo||1));
   const g=svg("svg",{viewBox:`0 0 ${W} ${H}`,width:"100%",role:"img","aria-label":series.map(s=>s.name).join(", ")});
   for(const v of refs.length?refs:Array.from({length:Math.round((hi-lo)/step)+1},(_,i)=>lo+i*step)){g.append(svg("line",{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:refs.length?"var(--axis)":"var(--grid)"}));const t=svg("text",{x:L-6,y:y(v)+4,"text-anchor":"end"});t.textContent=fmt(v,tickDigits);g.append(t)}
-  let lastMonth="";dates.forEach((d,i)=>{const m=d.slice(0,7);if(m!==lastMonth&&i>4&&+m.slice(5)%2===0){const t=svg("text",{x:x(i),y:H-6,"text-anchor":"middle"});t.textContent=["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"][+m.slice(5)-1];g.append(t)}lastMonth=m});
+  let lastMonth="";dates.forEach((d,i)=>{const m=d.slice(0,7);if(years){if(m.slice(5)==="01"&&i>2&&+m.slice(0,4)%2===0){const t=svg("text",{x:x(i),y:H-6,"text-anchor":"middle"});t.textContent=m.slice(0,4);g.append(t)}return}if(m!==lastMonth&&i>4&&+m.slice(5)%2===0){const t=svg("text",{x:x(i),y:H-6,"text-anchor":"middle"});t.textContent=["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"][+m.slice(5)-1];g.append(t)}lastMonth=m});
   const ends=[];
   for(const s of series){let p="",on=false;s.values.forEach((v,i)=>{if(v==null){on=false;return}p+=(on?"L":"M")+x(i).toFixed(1)+" "+y(v).toFixed(1);on=true});
     g.append(svg("path",{d:p,fill:"none",stroke:s.color,"stroke-width":2,"stroke-linejoin":"round","stroke-linecap":"round"}));
@@ -1031,6 +1031,24 @@ mappa(){
     world=el("section",{class:"card"},el("h2",null,"Mondo, "+kname+": milioni di tonnellate al giorno"),
       lineChart([{name:"Quest'anno",dates,values:a,color:"var(--s1)"},{name:"Un anno prima",dates,values:b,color:"var(--muted)"}],{height:170,W:640,digits:0}),
       el("p",{class:"tiny",style:"margin:4px 0 0"},"Media di 7 giorni. L'anno prima è allineato sugli stessi giorni della settimana."))}
+  let strCard=null,gsCard=null;const SV=d.stretti;
+  if(SV&&SV.chokepoints&&SV.chokepoints.length){const rows=SV.chokepoints.filter(c=>c.shown);
+    const recent=c=>c.vs_base!=null&&c.vs_base<=-.2,long=c=>c.vs_year!=null&&c.vs_year<=-.3,flag=c=>recent(c)||long(c);
+    const nm=xs=>xs.map(c=>CK_IT[c.name]||c.name).join(", "),hr=rows.filter(recent),hl=rows.filter(c=>long(c)&&!recent(c));rows.sort((a,b)=>flag(b)-flag(a));
+    strCard=el("section",{class:"card"},el("h2",null,"Navi negli stretti, giorno per giorno"),
+      el("p",{class:"small",style:"margin:2px 0 8px"},hr.length?el("span",null,"Calo recente: ",el("b",null,nm(hr))," (almeno −20% sui 3 mesi prima). "):"Nessun calo recente forte. ",
+        hl.length?el("span",null,"Crisi in corso: ",el("b",null,nm(hl))," (almeno −30% rispetto a un anno fa). "):null,
+        el("span",{class:"muted"}," Settimana fino al "+day(SV.last)+".")),
+      Table([{k:"name",label:"Stretto",cell:r=>el("span",{class:flag(r)?"neg":null},CK_IT[r.name]||r.name)},{k:"week",label:"Navi al giorno",num:true,cell:r=>fmt(r.week,0)},
+        {k:"vs_base",label:"Contro 3 mesi prima",num:true,cell:r=>pc(r.vs_base)},{k:"vs_year",label:"Contro un anno fa",num:true,cell:r=>pc(r.vs_year)},
+        {k:"mix",label:"Petroliere / container / rinfuse",wrap:true,cell:r=>el("span",{class:"tiny"},fmt(r.mix.n_tanker,0)+" / "+fmt(r.mix.n_container,0)+" / "+fmt(r.mix.n_dry_bulk,0))},
+        {k:"weekly",label:"Ultimo anno",cell:r=>el("div",{style:"width:140px"},miniLine(r.weekly,flag(r)?"#ff3d6e":"var(--s1)"))}],rows,{}),
+      el("p",{class:"tiny",style:"margin:6px 0 0"},"Navi passate al giorno, media dell'ultima settimana, da IMF PortWatch (posizioni AIS, circa 4 giorni di ritardo). «3 mesi prima» = media dei 90 giorni che finiscono una settimana prima. Le feste (Natale, Capodanno) abbassano i transiti ogni anno. Il test v26 ha guardato se i cali forti annunciano un rialzo delle azioni degli armatori: sullo storico non lo fanno più di un giorno qualunque."))}
+  if(SV&&SV.gscpi){const G=SV.gscpi,v=G.values[G.values.length-1];
+    gsCard=el("section",{class:"card"},el("h2",null,"Pressione sulle catene di fornitura (GSCPI)"),
+      el("p",{class:"small",style:"margin:2px 0 8px"},"A "+new Date(G.months[G.months.length-1]+"-15T00:00:00Z").toLocaleDateString("it-IT",{month:"long",year:"numeric"})+": ",el("b",null,fmt(v,2)),v>1?" — sopra il normale: forniture sotto pressione.":v<-.5?" — sotto il normale: forniture scorrevoli.":" — vicino al normale."),
+      lineChart([{name:"GSCPI",dates:G.months,values:G.values,color:"var(--s2)"}],{height:170,W:640,digits:2,years:true}),
+      el("p",{class:"tiny",style:"margin:4px 0 0"},"Indice mensile della Fed di New York: noli, tempi di consegna e scorte da 27 indicatori. 0 è la media storica, ogni punto una deviazione standard. Nel 2021 arrivò a 4,3."))}
   const tr=d.transport&&d.transport.length?el("section",{class:"card"},el("h2",null,"Quanto costa trasportare"),
     el("p",{class:"small",style:"margin:2px 0 8px"},"I prezzi di mercato del trasporto via mare: salgono quando le navi scarseggiano o fanno giri più lunghi."),
     el("div",{class:"maptiles"},...d.transport.map(t=>el("div",{class:"maptile",title:t.what},el("b",null,t.name),el("span",{class:"tiny muted"},t.symbol+" · "+fmt(t.price,t.price<100?2:0)+" "+(t.currency||"")),
@@ -1059,11 +1077,11 @@ mappa(){
   const ck=d.chokepoints||[];
   const ckCard=ck.length?el("section",{class:"card"},el("h2",null,"Gli stretti"),
     Table([{k:"name",label:"Stretto",cell:r=>el("b",null,CK_IT[r.name]||r.name)},{k:"ships",label:"Navi l'anno",num:true,cell:r=>fmt(r.ships)},{k:"tank",label:"Petroliere",num:true,cell:r=>fmt(100*r.mix.petroliere/r.ships,0)+"%"},{k:"cont",label:"Container",num:true,cell:r=>fmt(100*r.mix.container/r.ships,0)+"%"},{k:"goods",label:"Merci principali",wrap:true,cell:r=>el("span",{class:"tiny"},r.goods.map(g=>GOODS_IT[g]||g).join(", "))}],[...ck].sort((a,b)=>b.ships-a.ships),{maxH:260,onRow:r=>{MP.sel={type:"stretto",name:r.name};render();scrollTo(0,0)}}),
-    el("p",{class:"tiny",style:"margin:6px 0 0"},"Medie annue di PortWatch. Il FMI ha chiuso i passaggi giorno per giorno dietro un token: per ora la mappa non dice se uno stretto è rallentato oggi.")):null;
+    el("p",{class:"tiny",style:"margin:6px 0 0"},"Medie annue di PortWatch. I passaggi giorno per giorno sono nella tabella «Navi negli stretti».")):null;
   const errs=Object.keys(d.errors||{}).length?el("p",{class:"tiny"},"Fonti con problemi: "+Object.keys(d.errors).join(", ")):null;
   return [el("p",{class:"hero"},"MAP: il commercio via mare"),
     el("p",{class:"sub"},"Dove passano le merci e dove rallentano: navi e tonnellate nei porti di ogni paese (IMF PortWatch, circa 4 giorni di ritardo), le rotte principali, gli stretti, le notizie che li toccano e quanto costa il trasporto. È informazione, non un segnale: nessuno di questi dati è stato testato. Aggiornato il "+new Date(d.at).toLocaleString("it-IT",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})+"."),
-    mapCard,newsCard,el("div",{class:"grid g2"},movers,world),tr,el("div",{class:"grid g2"},evCard,ckCard),errs].filter(Boolean)},
+    mapCard,newsCard,strCard,el("div",{class:"grid g2"},movers,world),tr,gsCard,el("div",{class:"grid g2"},evCard,ckCard),errs].filter(Boolean)},
 classifiche(){
   if(!CL.data){loadCl();return el("p",{class:"muted"},"Leggo le classifiche…")}
   if(CL.data.error||CL.data.missing)return el("p",{class:"notice bad"},"Le classifiche non sono ancora pronte: il server le aggiorna ogni 4 ore.");

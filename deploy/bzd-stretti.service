@@ -1,0 +1,12 @@
+[Unit]
+Description=BZD stretti: PortWatch daily transits, GSCPI, v26 forward log
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=bzd
+WorkingDirectory=/opt/bzd
+ExecStart=/opt/bzd/.venv/bin/python -u -m bzd.v26 registra
+StandardOutput=append:/opt/bzd/data/stretti.log
+StandardError=append:/opt/bzd/data/stretti.log

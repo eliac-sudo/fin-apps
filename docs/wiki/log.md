@@ -2,6 +2,7 @@
 
 Le modifiche al motore, dalla più recente. Il dettaglio è nella storia di git; com'è il programma adesso sta in `docs/STATO.md`.
 
+- **2026-12-16** · [[stretti]]: navi al giorno nei 28 stretti di PortWatch dal 2019 e GSCPI della Fed di New York, ogni 6 ore, nella scheda MAP. Test v26 (cali di navi negli stretti → armatori contro SPY): storico non regge (dopo i cali +5,3%, ma un giorno qualunque +3,7%); prova sulla carta sui dati futuri, anche con le notizie gravi.
 - **2026-12-16** · [[mappa]], notizie: solo quelle pertinenti, con un peso (grave, rilevante, contesto) e le merci coinvolte. Scartate le notizie aziendali, di borsa e d'opinione; i titoli sullo stesso fatto diventano uno solo. Sulla mappa restano solo i fatti gravi (attacchi, blocchi, chiusure, divieti, scioperi nei porti).
 - **2026-12-15** · Test v25 ([[arbitraggio]]): ordini fermi a −5% dal giusto sui book sottili di Kraken, storico 2025–2026: 236 esecuzioni, +4,0% netto medio, +5,3% l'anno sul capitale senza il crollo CAD di novembre (T-bill circa 4%). H1 e H2 reggono, ma è esplorativo e il margine è piccolo. Parte la prova sulla carta sui dati futuri dal 16 dicembre (servizio `bzd-v25`).
 - **2026-12-15** · [[analista]] rifatto: le figure le disegna il codice con le regole di Edwards e Magee, Murphy e Bulkowski (trendline per punti di svolta veri, canali, zone, doppi massimi e minimi, testa e spalle, triangoli, cunei, rettangoli, bandiere con obiettivo di misura); Haiku sceglie e commenta senza scrivere coordinate; grafico separato «Grafico dell'analista».

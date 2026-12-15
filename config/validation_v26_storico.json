@@ -1,0 +1,482 @@
+{
+ "version": "v26",
+ "run_at": "2026-12-15T23:34:40+00:00",
+ "config_sha256": "1b3efb25d2c06f07ddd6807beeea095c97d77e451cb59cfb599041d5b8c153fd",
+ "window": [
+  "2019-04-08",
+  "2026-11-01"
+ ],
+ "transits_last_day": "2026-12-13",
+ "main": {
+  "events": [
+   {
+    "chokepoint": "Strait of Hormuz",
+    "t": "2019-10-08",
+    "entry_from": "2019-10-15",
+    "basket": "petroliere",
+    "outcome": -0.03664031405077003,
+    "all": {
+     "petroliere": -0.03664031405077003,
+     "container": 0.2875286338969058,
+     "rinfuse": -0.06729629486297597
+    },
+    "brent": 0.056520251957045575
+   },
+   {
+    "chokepoint": "Strait of Hormuz",
+    "t": "2020-11-16",
+    "entry_from": "2020-11-23",
+    "basket": "petroliere",
+    "outcome": -0.10518950902179454,
+    "all": {
+     "petroliere": -0.10518950902179454,
+     "container": 0.3583265167462626,
+     "rinfuse": 0.009887447034818808
+    },
+    "brent": 0.10529740185664616
+   },
+   {
+    "chokepoint": "Strait of Hormuz",
+    "t": "2022-11-19",
+    "entry_from": "2022-11-26",
+    "basket": "petroliere",
+    "outcome": -0.031218691192005973,
+    "all": {
+     "petroliere": -0.031218691192005973,
+     "container": -0.02288524025290195,
+     "rinfuse": 0.1490805777262062
+    },
+    "brent": 0.013703562401640612
+   },
+   {
+    "chokepoint": "Strait of Hormuz",
+    "t": "2023-10-26",
+    "entry_from": "2023-11-02",
+    "basket": "petroliere",
+    "outcome": -0.16185078311086953,
+    "all": {
+     "petroliere": -0.16185078311086953,
+     "container": -0.19949974114950533,
+     "rinfuse": 0.33324559268360354
+    },
+    "brent": -0.046286663370112224
+   },
+   {
+    "chokepoint": "Strait of Hormuz",
+    "t": "2024-08-18",
+    "entry_from": "2024-08-25",
+    "basket": "petroliere",
+    "outcome": -0.027989705589916168,
+    "all": {
+     "petroliere": -0.027989705589916168,
+     "container": 0.061846272648957853,
+     "rinfuse": 0.01182424311633538
+    },
+    "brent": -0.09247204655626484
+   },
+   {
+    "chokepoint": "Strait of Hormuz",
+    "t": "2024-12-23",
+    "entry_from": "2024-12-30",
+    "basket": "petroliere",
+    "outcome": 0.09861129615373472,
+    "all": {
+     "petroliere": 0.09861129615373472,
+     "container": -0.1595010399969461,
+     "rinfuse": -0.03683332397877759
+    },
+    "brent": 0.03616080741332239
+   },
+   {
+    "chokepoint": "Strait of Hormuz",
+    "t": "2025-08-09",
+    "entry_from": "2025-08-16",
+    "basket": "petroliere",
+    "outcome": 0.17028970867196494,
+    "all": {
+     "petroliere": 0.17028970867196494,
+     "container": -0.060131399870283674,
+     "rinfuse": 0.02579568903867472
+    },
+    "brent": 0.012612672470428965
+   },
+   {
+    "chokepoint": "Strait of Hormuz",
+    "t": "2025-12-08",
+    "entry_from": "2025-12-15",
+    "basket": "petroliere",
+    "outcome": 0.06860856065952319,
+    "all": {
+     "petroliere": 0.06860856065952319,
+     "container": 0.08248336340368123,
+     "rinfuse": 0.006984703731816366
+    },
+    "brent": 0.054656497416355254
+   },
+   {
+    "chokepoint": "Strait of Hormuz",
+    "t": "2026-04-08",
+    "entry_from": "2026-04-15",
+    "basket": "petroliere",
+    "outcome": 0.006682652826668425,
+    "all": {
+     "petroliere": 0.006682652826668425,
+     "container": -0.09862975810058652,
+     "rinfuse": 0.0416981638741621
+    },
+    "brent": 0.11271459932418004
+   },
+   {
+    "chokepoint": "Bab el-Mandeb Strait",
+    "t": "2021-03-28",
+    "entry_from": "2021-04-04",
+    "basket": "container",
+    "outcome": 0.17053137129605478,
+    "all": {
+     "petroliere": -0.015720337864474764,
+     "container": 0.17053137129605478,
+     "rinfuse": 0.4700693389655877
+    },
+    "brent": 0.087047399837346
+   },
+   {
+    "chokepoint": "Bab el-Mandeb Strait",
+    "t": "2023-12-21",
+    "entry_from": "2023-12-28",
+    "basket": "container",
+    "outcome": 0.19910900589811473,
+    "all": {
+     "petroliere": 0.08758201512162385,
+     "container": 0.19910900589811473,
+     "rinfuse": -0.016896600343033936
+    },
+    "brent": 0.051537197945951796
+   },
+   {
+    "chokepoint": "Bab el-Mandeb Strait",
+    "t": "2025-06-22",
+    "entry_from": "2025-06-29",
+    "basket": "container",
+    "outcome": 0.040770503308572195,
+    "all": {
+     "petroliere": 0.08168819395634896,
+     "container": 0.040770503308572195,
+     "rinfuse": 0.18145379706707132
+    },
+    "brent": 0.0359414329720289
+   },
+   {
+    "chokepoint": "Bab el-Mandeb Strait",
+    "t": "2025-12-11",
+    "entry_from": "2025-12-18",
+    "basket": "container",
+    "outcome": 0.06745583223820018,
+    "all": {
+     "petroliere": 0.10879640620693007,
+     "container": 0.06745583223820018,
+     "rinfuse": 0.08595298035187549
+    },
+    "brent": 0.0658642368239577
+   },
+   {
+    "chokepoint": "Bab el-Mandeb Strait",
+    "t": "2026-07-26",
+    "entry_from": "2026-08-02",
+    "basket": "container",
+    "outcome": 0.10119933001057624,
+    "all": {
+     "petroliere": 0.07463214924703032,
+     "container": 0.10119933001057624,
+     "rinfuse": 0.0701335735809967
+    },
+    "brent": 0.08021966682577553
+   },
+   {
+    "chokepoint": "Suez Canal",
+    "t": "2020-06-15",
+    "entry_from": "2020-06-22",
+    "basket": "container",
+    "outcome": 0.1729439525448924,
+    "all": {
+     "petroliere": -0.045145980580234335,
+     "container": 0.1729439525448924,
+     "rinfuse": -0.11817475722569444
+    },
+    "brent": 0.004642454497251647
+   },
+   {
+    "chokepoint": "Suez Canal",
+    "t": "2021-03-25",
+    "entry_from": "2021-04-01",
+    "basket": "container",
+    "outcome": 0.11097784403806346,
+    "all": {
+     "petroliere": -0.05298384518354582,
+     "container": 0.11097784403806346,
+     "rinfuse": 0.2990035726799365
+    },
+    "brent": 0.057045897524269806
+   },
+   {
+    "chokepoint": "Suez Canal",
+    "t": "2023-12-29",
+    "entry_from": "2024-01-05",
+    "basket": "container",
+    "outcome": -0.19979209729061256,
+    "all": {
+     "petroliere": -0.059800592227697034,
+     "container": -0.19979209729061256,
+     "rinfuse": -0.03470694458345147
+    },
+    "brent": -0.018156427963299526
+   },
+   {
+    "chokepoint": "Suez Canal",
+    "t": "2026-01-02",
+    "entry_from": "2026-01-09",
+    "basket": "container",
+    "outcome": -0.031173650598819123,
+    "all": {
+     "petroliere": 0.14030677261829613,
+     "container": -0.031173650598819123,
+     "rinfuse": 0.15997042295723696
+    },
+    "brent": 0.07436063921413627
+   },
+   {
+    "chokepoint": "Panama Canal",
+    "t": "2020-02-21",
+    "entry_from": "2020-02-28",
+    "basket": "container",
+    "outcome": 0.29817080215488345,
+    "all": {
+     "petroliere": 0.33514174012783926,
+     "container": 0.29817080215488345,
+     "rinfuse": -0.1800775462026432
+    },
+    "brent": -0.5065320649389531
+   },
+   {
+    "chokepoint": "Panama Canal",
+    "t": "2023-11-13",
+    "entry_from": "2023-11-20",
+    "basket": "container",
+    "outcome": 0.1809400562668165,
+    "all": {
+     "petroliere": -0.06016669132475472,
+     "container": 0.1809400562668165,
+     "rinfuse": 0.25298933791031586
+    },
+    "brent": -0.05308555348375188
+   },
+   {
+    "chokepoint": "Panama Canal",
+    "t": "2026-06-13",
+    "entry_from": "2026-06-20",
+    "basket": "container",
+    "outcome": 0.03158824265061877,
+    "all": {
+     "petroliere": -0.06592331325999194,
+     "container": 0.03158824265061877,
+     "rinfuse": 0.03914452321203854
+    },
+    "brent": 0.14531449901273286
+   },
+   {
+    "chokepoint": "Bosporus Strait",
+    "t": "2019-05-06",
+    "entry_from": "2019-05-13",
+    "basket": "rinfuse",
+    "outcome": -0.0600616629310166,
+    "all": {
+     "petroliere": -0.06093196904127266,
+     "container": 0.2390687542011617,
+     "rinfuse": -0.0600616629310166
+    },
+    "brent": -0.1130571274651998
+   },
+   {
+    "chokepoint": "Bosporus Strait",
+    "t": "2020-01-07",
+    "entry_from": "2020-01-14",
+    "basket": "rinfuse",
+    "outcome": -0.25530693496967793,
+    "all": {
+     "petroliere": -0.29898834236539323,
+     "container": 0.17116986151908078,
+     "rinfuse": -0.25530693496967793
+    },
+    "brent": -0.16250581313980772
+   },
+   {
+    "chokepoint": "Bosporus Strait",
+    "t": "2020-12-15",
+    "entry_from": "2020-12-22",
+    "basket": "rinfuse",
+    "outcome": 0.2977557032511473,
+    "all": {
+     "petroliere": 0.034133951507811774,
+     "container": 0.3254381957063898,
+     "rinfuse": 0.2977557032511473
+    },
+    "brent": 0.11621404716513473
+   },
+   {
+    "chokepoint": "Bosporus Strait",
+    "t": "2021-12-02",
+    "entry_from": "2021-12-09",
+    "basket": "rinfuse",
+    "outcome": 0.0040808658439519165,
+    "all": {
+     "petroliere": -0.024850551940807503,
+     "container": 0.1351133753901578,
+     "rinfuse": 0.0040808658439519165
+    },
+    "brent": 0.10171996615263423
+   },
+   {
+    "chokepoint": "Bosporus Strait",
+    "t": "2022-04-06",
+    "entry_from": "2022-04-13",
+    "basket": "rinfuse",
+    "outcome": 0.16743431188140281,
+    "all": {
+     "petroliere": 0.02735408011945817,
+     "container": 0.26066539670637856,
+     "rinfuse": 0.16743431188140281
+    },
+    "brent": -0.011674909517540022
+   },
+   {
+    "chokepoint": "Bosporus Strait",
+    "t": "2023-01-02",
+    "entry_from": "2023-01-09",
+    "basket": "rinfuse",
+    "outcome": -0.07298346516258129,
+    "all": {
+     "petroliere": 0.15297185152149906,
+     "container": 0.10138536172025789,
+     "rinfuse": -0.07298346516258129
+    },
+    "brent": 0.016823556964468578
+   },
+   {
+    "chokepoint": "Bosporus Strait",
+    "t": "2023-11-29",
+    "entry_from": "2023-12-06",
+    "basket": "rinfuse",
+    "outcome": 0.12180634597866077,
+    "all": {
+     "petroliere": 0.05401393381256714,
+     "container": 0.3951911092050035,
+     "rinfuse": 0.12180634597866077
+    },
+    "brent": 0.05316281004040602
+   },
+   {
+    "chokepoint": "Bosporus Strait",
+    "t": "2024-12-28",
+    "entry_from": "2025-01-04",
+    "basket": "rinfuse",
+    "outcome": -0.0064645066488708824,
+    "all": {
+     "petroliere": 0.18182332987543912,
+     "container": -0.16902459502885694,
+     "rinfuse": -0.0064645066488708824
+    },
+    "brent": -0.0044561461819931925
+   },
+   {
+    "chokepoint": "Bosporus Strait",
+    "t": "2025-12-28",
+    "entry_from": "2026-01-04",
+    "basket": "rinfuse",
+    "outcome": 0.20015948282437712,
+    "all": {
+     "petroliere": 0.2876349322975316,
+     "container": 0.04248126252490558,
+     "rinfuse": 0.20015948282437712
+    },
+    "brent": 0.07351044128253625
+   },
+   {
+    "chokepoint": "Bosporus Strait",
+    "t": "2026-07-20",
+    "entry_from": "2026-07-27",
+    "basket": "rinfuse",
+    "outcome": 0.12093509224625842,
+    "all": {
+     "petroliere": 0.0982326556500901,
+     "container": 0.1671925059048233,
+     "rinfuse": 0.12093509224625842
+    },
+    "brent": 0.0431190304693978
+   }
+  ],
+  "n": 31,
+  "mean": 0.05294773032830798,
+  "t": 2.1807031442370737,
+  "p": 0.018590093709584227,
+  "hit_rate": 0.6451612903225806,
+  "placebo_p": 0.25307469253074694,
+  "placebo_mean": 0.037054024950762945
+ },
+ "verdict": {
+  "judgeable": true,
+  "H1": true,
+  "H2": false,
+  "holds": false
+ },
+ "descriptive": {
+  "h5": {
+   "n": 31,
+   "mean": 0.003303419787868089,
+   "t": 0.25221772468864245,
+   "p": 0.401296396503012,
+   "hit_rate": 0.5161290322580645
+  },
+  "h60": {
+   "n": 31,
+   "mean": 0.16097716540939153,
+   "t": 3.092047413943553,
+   "p": 0.002135038013303072,
+   "hit_rate": 0.7419354838709677
+  },
+  "drop70": {
+   "n": 15,
+   "mean": 0.025881104209021028,
+   "t": 0.8713235871617677,
+   "p": 0.19913669045244728,
+   "hit_rate": 0.4666666666666667
+  },
+  "drop90": {
+   "n": 74,
+   "mean": 0.04175244126825007,
+   "t": 3.01229411105431,
+   "p": 0.0017806847885413666,
+   "hit_rate": 0.6621621621621622
+  }
+ },
+ "by_chokepoint": {
+  "Strait of Hormuz": {
+   "n": 9,
+   "mean": -0.002077420517051668
+  },
+  "Bab el-Mandeb Strait": {
+   "n": 5,
+   "mean": 0.11581320855030364
+  },
+  "Suez Canal": {
+   "n": 4,
+   "mean": 0.013239012173381042
+  },
+  "Panama Canal": {
+   "n": 3,
+   "mean": 0.17023303369077292
+  },
+  "Bosporus Strait": {
+   "n": 10,
+   "mean": 0.05173552323136517
+  }
+ }
+}
