@@ -90,6 +90,7 @@ def mappa_view():
 
 
 _news = {"at": 0, "data": None, "busy": False}
+_analista_lock = threading.Lock()
 
 
 def _news_refresh():
@@ -233,6 +234,13 @@ class Handler(BaseHTTPRequestHandler):
                     self.send(*((200, json.dumps(S.clean(view)).encode()) if view else (404, b'{"error":"nessun dato"}')))
                 else:
                     self.send(404, b'{"error":"mercato sconosciuto"}')
+            elif url.path == "/api/analista":
+                from . import analista as AN
+                m, tf = q.get("market", [""])[0], q.get("tf", ["1d"])[0]
+                if not S.known_market(m) or tf not in AN.FRAMES:
+                    self.send(404, b'{"error":"mercato sconosciuto"}')
+                else:
+                    self.send(200, json.dumps(S.clean({"reading": AN.cached(m, tf), **AN.status()})).encode())
             elif url.path == "/api/lookup":
                 self.send(200, json.dumps(LK.search(q.get("q", [""])[0][:60])).encode())
             elif url.path == "/api/sentiment":
@@ -290,15 +298,25 @@ class Handler(BaseHTTPRequestHandler):
             self.send(500, json.dumps({"error": type(e).__name__}).encode())
 
     def do_POST(self):
-        """Two writes: your sentiment labels and the bot's control file. The custom header can't be sent by another site's page,
-        so only this app can write."""
+        """Three writes: your sentiment labels, the bot's control file, and a paid reading by the AI chart analyst. The custom header
+        can't be sent by another site's page, so only this app can write."""
         try:
             path = urllib.parse.urlsplit(self.path).path
-            if path not in ("/api/labels", "/api/bots") or self.headers.get("X-BZD") != "1":
+            if path not in ("/api/labels", "/api/bots", "/api/analista") or self.headers.get("X-BZD") != "1":
                 self.send(403, b'{"error":"non permesso"}')
                 return
             n = int(self.headers.get("Content-Length") or 0)
             body = json.loads(self.rfile.read(min(n, 4096)) or b"{}")
+            if path == "/api/analista":
+                from . import analista as AN
+                m, tf = str(body.get("market", "")), str(body.get("tf", "1d"))
+                if not S.known_market(m):
+                    self.send(404, b'{"error":"mercato sconosciuto"}')
+                    return
+                with _analista_lock:  # one paid reading at a time, so a double click can't pay twice
+                    rec = AN.read(m, tf)
+                self.send(200, json.dumps(S.clean({"reading": rec if "error" not in rec else rec.get("old"), "error": rec.get("error"), **AN.status()})).encode())
+                return
             if path == "/api/bots":
                 self.send(200, json.dumps(S.clean(BT.act(body))).encode())
                 return

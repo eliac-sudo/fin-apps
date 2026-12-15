@@ -1,6 +1,7 @@
 """The literature catalogue: which papers exist on what BZD does, so that a summary can be checked against a real record. Free sources only, and no LLM.
 
     python -m bzd.literature run              # search every topic, merge into data/literature/catalog.json and write docs/CATALOGO.md
+    python -m bzd.literature run tecnica      # only the technical analysis topics (TA_TOPICS)
     python -m bzd.literature check "a title"  # is this paper in the catalogue? Prints the closest matches
 
 It lists papers and doesn't read them, so a paper here supports nothing until someone has read it. Summaries are done by hand and checked here.
@@ -53,6 +54,15 @@ PSYCH_TOPICS = {
     "Psicologia: reazione alle notizie": "investor underreaction overreaction news limited attention",
 }
 TOPICS.update(PSYCH_TOPICS)
+# Classic technical analysis, added on 15 December 2026 for the AI chart reader (bzd/analista.py): what research says about it
+TA_TOPICS = {
+    "Analisi tecnica: regole": "technical trading rules profitability moving average breakout",
+    "Analisi tecnica: figure": "chart patterns head and shoulders technical analysis returns",
+    "Analisi tecnica: supporti e resistenze": "support and resistance levels price clustering technical analysis",
+    "Analisi tecnica: indicatori": "technical indicators predict returns RSI MACD oscillators",
+    "Analisi tecnica: candele": "candlestick patterns profitability technical analysis",
+}
+TOPICS.update(TA_TOPICS)
 SNOWBALL = "Citano lavori letti"  # newer works that cite a paper the reader found relevant (bzd.research scopri)
 RECENT_DAYS = 730
 
@@ -188,7 +198,7 @@ def check(title, rows, n=3):
 
 def main(argv):
     if argv[:1] == ["run"]:
-        rows, failed = run()
+        rows, failed = run(topics=TA_TOPICS if argv[1:2] == ["tecnica"] else None)
         (BASE / "docs" / "CATALOGO.md").write_text(markdown(rows))
         print(f"{len(rows)} papers; failed: {failed or 'none'}")
         return 0

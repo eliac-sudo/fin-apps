@@ -27,6 +27,8 @@ RESET_RSI = {"1M": 40, "1w": 40, "1d": 30}  # about 1.3 alerts a week across 30 
 APP_RESET_RSI = {**RESET_RSI, "4h": 30}
 MAX_STALE_DAYS = 4
 TREND_IT = {"rialzo": "in rialzo", "ribasso": "in ribasso", "laterale": "laterale"}
+BARS_PER_YEAR = {"4h": 6 * 365, "1d": 252, "1w": 52, "1M": 12}  # crypto days are 365, but 252 keeps one scale across markets
+_EXTENDED = {}  # (timeframe, bars, last bar) -> the wider indicator set, so it is computed again only when a bar changes
 FRAME_IT = {"4h": "4 ore", "1d": "giornaliero", "1w": "settimanale", "1M": "mensile"}
 
 
@@ -34,11 +36,12 @@ def daily_ohlc(market):
     """Daily bars. Crypto is built from the 4h bars, so today's high and low are included."""
     if market in CRYPTO:
         d = four_hour(market)
-        return None if d is None else d.groupby(d.index.floor("D")).agg(open=("open", "first"), high=("high", "max"), low=("low", "min"), close=("close", "last"))
+        return None if d is None else d.groupby(d.index.floor("D")).agg(open=("open", "first"), high=("high", "max"), low=("low", "min"), close=("close", "last"), volume=("volume", "sum"))
     x = read("tradfi", safe(market))
     if x is None:
         return None
-    d = daily(x)[["open", "high", "low", "close"]].dropna()
+    d = daily(x)
+    d = d[["open", "high", "low", "close"]].join(d["volume"] if "volume" in d else pd.Series(dtype=float, name="volume")).dropna(subset=["open", "high", "low", "close"])
     return d[d.low > 0]
 
 
@@ -47,11 +50,13 @@ def four_hour(market):
     if x is None:
         return None
     x = x.assign(t=pd.to_datetime(x.t, utc=True, format="ISO8601")).set_index("t").sort_index()
-    return x[~x.index.duplicated()][["open", "high", "low", "close"]].dropna()
+    x = x.rename(columns={"volume_usd": "volume"})
+    return x[~x.index.duplicated()][["open", "high", "low", "close"] + (["volume"] if "volume" in x else [])].dropna(subset=["open", "high", "low", "close"])
 
 
 def resample(d, rule):
-    return d.resample(rule, label="left", closed="left" if rule != "W-SUN" else "right").agg({"open": "first", "high": "max", "low": "min", "close": "last"}).dropna()
+    how = {"open": "first", "high": "max", "low": "min", "close": "last", **({"volume": "sum"} if "volume" in d else {})}
+    return d.resample(rule, label="left", closed="left" if rule != "W-SUN" else "right").agg(how).dropna(subset=["open", "high", "low", "close"])
 
 
 def frames(market):
@@ -158,6 +163,12 @@ def read_frame(d, tf, pool=None):
     metric = lambda x: None if pd.isna(x.iloc[-1]) else float(x.iloc[-1])
     metrics = {"rsi": metric(rs), "macd": metric(100 * hist / c), "dist20": metric(100 * (c / ema20 - 1)), "dist50": metric(100 * (c / sma50 - 1)), "dist200": metric(100 * (c / sma200 - 1)),
                "atr": metric(100 * atr(d) / c), "bollinger": metric((c - mid) / (2 * sd.where(sd > 0)))}
+    key = (tf, len(d), d.index[-1], *map(float, d[["open", "high", "low", "close"]].iloc[-1]))
+    if key not in _EXTENDED:
+        if len(_EXTENDED) > 2000:
+            _EXTENDED.clear()
+        _EXTENDED[key] = I.extended(d, BARS_PER_YEAR[tf])
+    metrics = {**metrics, **_EXTENDED[key]}
     return {"tf": tf, "price": px, "bar": d.index[-1].isoformat(), "metrics": metrics, "trend": trend_of(px, ema20.iloc[-1], sma50.iloc[-1]), "slow_trend": slow if isinstance(slow, str) else None, "reset": in_reset, "reset_low": low, "rsi": rs.iloc[-1], "ema20": ema20.iloc[-1], "sma50": sma50.iloc[-1],
             "sma200": sma200.iloc[-1], "macd_hist": float(macd.iloc[-1] - signal.iloc[-1]), "macd_rising": bool(macd.iloc[-1] - signal.iloc[-1] > macd.iloc[-2] - signal.iloc[-2]) if len(d) > 2 else None,
             "atr_pct": 100 * width / px if width else None, "bollinger": bb, "supports": below, "resistances": above,
