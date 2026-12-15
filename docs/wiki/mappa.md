@@ -1,0 +1,23 @@
+---
+title: MAP
+kind: uscita
+status: nell'app dal 15 dicembre 2026, nel Laboratorio; dati letti ogni 3 ore, gratis
+brief: Il commercio via mare su una mappa del mondo: navi e tonnellate nei porti di ogni paese contro un anno fa, rotte principali, stretti, eventi che toccano i porti e quanto costa il trasporto. Informazione, non segnali.
+code: bzd/mappa.py#ports, bzd/mappa.py#chokepoints, bzd/mappa.py#disruptions, bzd/mappa.py#transport, bzd/mappa.py#view, bzd/world110.json
+data: bzd/world110.json
+feeds: app
+fresh: 3 ore
+---
+## Come funziona
+`bzd/mappa.py#ports` legge da IMF PortWatch (servizio ArcGIS pubblico `Daily_Trade_Data_REG`, senza chiave) le navi arrivate nei porti di ogni paese e le tonnellate caricate e scaricate, per container, rinfuse secche e petroliere. Somma gli ultimi 30 giorni disponibili (PortWatch è indietro di circa 4 giorni) e li confronta con gli stessi giorni della settimana di un anno prima. Un paese ha la variazione solo se aveva almeno 60 arrivi di quel tipo nella finestra dell'anno prima, altrimenti è rumore. Le stime vengono dalle posizioni AIS e dal pescaggio delle navi: indicative, non dati doganali.
+
+`bzd/mappa.py#chokepoints` prende i 28 stretti di PortWatch con le navi all'anno per tipo e le merci principali. I passaggi giorno per giorno (`Daily_Chokepoints_Data`) dal dicembre 2026 chiedono un token, quindi la mappa non dice se uno stretto è rallentato oggi. `bzd/mappa.py#disruptions` legge gli eventi naturali vicino ai porti degli ultimi 6 mesi (allerte GDACS nel database di PortWatch): non ci sono guerre, attacchi o scioperi.
+
+Le rotte (`ROUTES`) sono disegnate a mano dalle mappe pubbliche (EIA, UNCTAD): dicono cosa passa dove, non il traffico di oggi. `bzd/mappa.py#transport` legge da Yahoo un anno di prezzi di BDRY e BWET (future sui noli di rinfuse secche e petroliere) e di ZIM, Maersk e Hapag-Lloyd. I confini dei paesi in `bzd/world110.json` vengono da Natural Earth 1:110m (pubblico dominio), ridotti a un decimale.
+
+L'[[app]] mostra tutto nella scheda MAP, nel Laboratorio, con un disegno SVG senza librerie esterne. Nessun modello AI, nessun costo.
+
+## Scelte
+- Nome MAP scelto dall'utente (15 dicembre 2026).
+- L'app deve informare, non segnalare operazioni: nessuno di questi dati è stato testato come segnale.
+- Lasciati fuori per ora: l'indice dei noli container Drewry (blocca i download automatici), il GSCPI della Fed di New York (file Excel vecchio formato, serve un pacchetto in più), i passaggi negli stretti in tempo reale (aisstream.io, serve una chiave gratuita dell'utente), i flussi finanziari.
