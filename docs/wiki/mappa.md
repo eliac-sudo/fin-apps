@@ -15,7 +15,7 @@ fresh: 3 ore
 
 Le rotte (`ROUTES`) sono disegnate a mano dalle mappe pubbliche (EIA, UNCTAD): dicono cosa passa dove, non il traffico di oggi. `bzd/mappa.py#transport` legge da Yahoo un anno di prezzi di BDRY e BWET (future sui noli di rinfuse secche e petroliere) e di ZIM, Maersk e Hapag-Lloyd. I confini dei paesi in `bzd/world110.json` vengono da Natural Earth 1:110m (pubblico dominio), ridotti a un decimale.
 
-L'[[app]] mostra tutto nella scheda MAP, nel Laboratorio, con un disegno SVG senza librerie esterne. Nessun modello AI, nessun costo.
+L'[[app]] mostra tutto nella scheda MAP, nel Laboratorio, su una mappa WebGL fatta con MapLibre GL JS 5.24.1 (licenza BSD), copiata senza modifiche in `bzd/vendor` e servita dall'app stessa: nessun servizio esterno e nessuna mappa di base scaricata. Tre viste: 2D, rilievo (paesi alzati in proporzione alle tonnellate, inclinata) e globo; zoom, rotazione e inclinazione con mouse o dita. Le rotte sono animate, stretti ed eventi recenti pulsano; l'animazione si ferma quando la scheda non è aperta. Se il browser non ha WebGL torna la mappa SVG. Nessun modello AI, nessun costo.
 
 ## Scelte
 - Nome MAP scelto dall'utente (15 dicembre 2026).
