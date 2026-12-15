@@ -2,8 +2,8 @@
 title: MAP
 kind: uscita
 status: nell'app dal 15 dicembre 2026, nel Laboratorio; dati letti ogni 3 ore, gratis
-brief: Il commercio via mare su una mappa del mondo: navi e tonnellate nei porti di ogni paese contro un anno fa, rotte principali, stretti, eventi che toccano i porti e quanto costa il trasporto. Informazione, non segnali.
-code: bzd/mappa.py#ports, bzd/mappa.py#chokepoints, bzd/mappa.py#disruptions, bzd/mappa.py#transport, bzd/mappa.py#view, bzd/world110.json
+brief: Il commercio via mare su una mappa del mondo: navi e tonnellate nei porti di ogni paese contro un anno fa, rotte principali, stretti, eventi che toccano i porti, le notizie su attacchi, blocchi, dazi e scioperi, e quanto costa il trasporto. Informazione, non segnali.
+code: bzd/mappa.py#ports, bzd/mappa.py#chokepoints, bzd/mappa.py#disruptions, bzd/mappa.py#transport, bzd/mappa.py#news, bzd/mappa.py#view, bzd/jobs.py#trade_news_jobs, bzd/world110.json
 data: bzd/world110.json
 feeds: app
 fresh: 3 ore
@@ -15,9 +15,14 @@ fresh: 3 ore
 
 Le rotte (`ROUTES`) sono disegnate a mano dalle mappe pubbliche (EIA, UNCTAD): dicono cosa passa dove, non il traffico di oggi. PortWatch a volte è lento o risponde 503: ogni lettura riprova 3 volte, e l'app mostra l'ultima vista buona mentre ne legge una nuova in background. `bzd/mappa.py#transport` legge da Yahoo un anno di prezzi di BDRY e BWET (future sui noli di rinfuse secche e petroliere) e di ZIM, Maersk e Hapag-Lloyd. I confini dei paesi in `bzd/world110.json` vengono da Natural Earth 1:110m (pubblico dominio), ridotti a un decimale.
 
-L'[[app]] mostra tutto nella scheda MAP, nel Laboratorio, su una mappa WebGL fatta con MapLibre GL JS 5.24.1 (licenza BSD), copiata senza modifiche in `bzd/vendor` e servita dall'app stessa: nessun servizio esterno e nessuna mappa di base scaricata. Tre viste: 2D, rilievo (paesi alzati in proporzione alle tonnellate, inclinata) e globo; zoom, rotazione e inclinazione con mouse o dita. Grafica neon fissa (non segue il tema): oceano a puntini, confini luminosi, scie che corrono lungo le rotte, cornice HUD con le coordinate del cursore, globo che ruota piano quando non lo tocchi; stretti ed eventi recenti pulsano; l'animazione si ferma quando la scheda non è aperta. Se il browser non ha WebGL torna la mappa SVG. Nessun modello AI, nessun costo.
+L'[[app]] mostra tutto nella scheda MAP, nel Laboratorio, su una mappa WebGL fatta con MapLibre GL JS 5.24.1 (licenza BSD), copiata senza modifiche in `bzd/vendor` e servita dall'app stessa: nessun servizio esterno e nessuna mappa di base scaricata. Tre viste: 2D (all'avvio), rilievo (paesi alzati in proporzione alle tonnellate, inclinata) e globo; zoom, rotazione e inclinazione con mouse o dita. Grafica neon fissa (non segue il tema): oceano a puntini, confini luminosi, scie che corrono lungo le rotte, cornice HUD con le coordinate del cursore, globo che ruota piano quando non lo tocchi; stretti ed eventi recenti pulsano; l'animazione si ferma quando la scheda non è aperta. Se il browser non ha WebGL torna la mappa SVG. Nessun modello AI, nessun costo.
+
+## Notizie
+`bzd/mappa.py#news` legge dai file del [[recorder]] i titoli degli ultimi 4 giorni: tutti quelli dei siti di shipping (gCaptain, Splash247, Hellenic Shipping News, The Loadstar) e di 5 ricerche Google News (stretti, canali, porti e scioperi, dazi, noli), aggiunte il 15 dicembre 2026 (`bzd/jobs.py#trade_news_jobs`); dai feed generali dell'app (Reuters via Google News, OilPrice, WSJ, MarketWatch, Investing, ZeroHedge) solo quelli con una parola sul commercio. I feed di cripto restano fuori. Parole chiave nel titolo danno il tema (attacchi e blocchi, dazi e sanzioni, scioperi, meteo, code e deviazioni, noli) e il luogo (27 stretti, mari e porti, 48 paesi): niente modello, nessun costo, a volte sbagliano. Le nuove fonti non entrano nel [[sentiment]] né nel lettore Haiku (`bzd/texts.py#SKIP_JOBS`), quindi non costano. Sulla mappa sono cerchi viola, grandi quanto le notizie; toccandoli, o toccando un paese o uno stretto, si leggono i titoli. L'app le rilegge ogni 15 minuti.
 
 ## Scelte
 - Nome MAP scelto dall'utente (15 dicembre 2026).
+- La mappa parte vista dall'alto, dritta e centrata sul mondo (richiesta dell'utente, 15 dicembre 2026).
+- Notizie dalla sezione notizie dell'app, chieste dall'utente il 15 dicembre 2026.
 - L'app deve informare, non segnalare operazioni: nessuno di questi dati è stato testato come segnale.
 - Lasciati fuori per ora: l'indice dei noli container Drewry (blocca i download automatici), il GSCPI della Fed di New York (file Excel vecchio formato, serve un pacchetto in più), i passaggi negli stretti in tempo reale (aisstream.io, serve una chiave gratuita dell'utente), i flussi finanziari.

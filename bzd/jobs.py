@@ -173,6 +173,31 @@ def news_jobs():
     for slug, q in (("rare_metals", "rare earths OR lithium OR copper price"), ("europe_bonds", "bund OR ECB bond yields"), ("japan_bonds", "JGB OR Bank of Japan yields"), ("china_bonds", "China bond yields OR PBOC"),
                     ("yen", "yen dollar"), ("euro_fx", "euro dollar exchange rate"), ("sterling", "sterling pound"), ("swiss_franc", "swiss franc"), ("yuan", "yuan renminbi")):
         j.append(Job(f"news_gnews_{slug}", "https://news.google.com/rss/search?q=" + quote(q) + "&hl=en-US&gl=US&ceid=US:en", HOUR, "xml"))
+    j += trade_news_jobs()
+    return j
+
+
+# Added 15 Dec 2026 for MAP: news on sea trade, read only by bzd/mappa.py#news (kept out of the sentiment and the Haiku reader,
+# see bzd/texts.py#SKIP_JOBS). Google News answers are big, so they are kept 60 days.
+TRADE_FEEDS = {
+    "gcaptain": "https://gcaptain.com/feed/",
+    "splash247": "https://splash247.com/feed/",
+    "hellenicshipping": "https://www.hellenicshippingnews.com/feed/",
+    "loadstar": "https://theloadstar.com/feed/",
+}
+TRADE_SEARCHES = {
+    "chokepoints": 'shipping Hormuz OR "Red Sea" OR Suez OR Houthi OR "Bab el-Mandeb"',
+    "canals": '"Panama Canal" OR Malacca OR "Black Sea" OR Bosphorus OR "Taiwan Strait" shipping',
+    "ports": '"port strike" OR dockworkers OR "port congestion" OR "port closed"',
+    "tariffs": 'tariffs OR "trade deal" OR "export ban" OR "export controls" OR embargo',
+    "freight": '"freight rates" OR "tanker rates" OR "container rates" OR "dry bulk" OR "Baltic Dry"',
+}
+
+
+def trade_news_jobs():
+    j = [Job(f"news_{n}", u, HOUR, "xml") for n, u in TRADE_FEEDS.items()]
+    for slug, q in TRADE_SEARCHES.items():
+        j.append(Job(f"news_gnews_trade_{slug}", "https://news.google.com/rss/search?q=" + quote(q + " when:7d") + "&hl=en-US&gl=US&ceid=US:en", 2 * HOUR, "xml", keep=60))
     return j
 
 

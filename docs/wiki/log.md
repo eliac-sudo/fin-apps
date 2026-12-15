@@ -2,6 +2,7 @@
 
 Le modifiche al motore, dalla più recente. Il dettaglio è nella storia di git; com'è il programma adesso sta in `docs/STATO.md`.
 
+- **2026-12-15** · MAP legge le notizie sul commercio dai feed dell'app più 4 siti di shipping e 5 ricerche Google News nuove: titoli con tema e luogo per parole chiave, cerchi viola sulla mappa, elenco filtrabile; fuori dal sentiment e dal lettore Haiku, nessun costo. La mappa parte vista dall'alto e centrata ([[mappa]]).
 - **2026-12-15** · Scheda MAP nel Laboratorio: tonnellate nei porti di ogni paese contro un anno fa (IMF PortWatch), rotte principali, 28 stretti, eventi naturali vicino ai porti, noli e compagnie di trasporto ([[mappa]]). AIsetups riceve i prezzi a 6 cifre significative; il grafico orario dei conti Hyperliquid è in ora italiana.
 - **2026-12-09** · Scheda Strategie nel Laboratorio: funding di oggi contro i T-bill, monete nuove degli ultimi 60 giorni (solo nomi e date), calendario delle prove ([[strategie]]). La scheda Test apre con un riepilogo per famiglia.
 - **2026-12-09** · Lo stop a +50% di v24 in prova sui dati futuri su Binance e Bybit, solo sulla carta, con gli stessi sguardi di v22 e v23 ([[v24]]).

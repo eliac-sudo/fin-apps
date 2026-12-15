@@ -89,6 +89,26 @@ def mappa_view():
     return _map["data"]
 
 
+_news = {"at": 0, "data": None, "busy": False}
+
+
+def _news_refresh():
+    from . import mappa as MP
+    try:
+        _news["data"], _news["at"] = MP.news(), time.time()
+    finally:
+        _news["busy"] = False
+
+
+def mappa_news():
+    """Trade headlines from the recorder's files: 15 minutes of cache, read in a thread (the first read of a process parses a few
+    hundred feed files, about 10 seconds; later reads only the new ones). None until the first read is done."""
+    if time.time() - _news["at"] > 900 and not _news["busy"]:
+        _news["busy"] = True
+        threading.Thread(target=_news_refresh, daemon=True).start()
+    return _news["data"]
+
+
 def refresh():
     try:
         data = json.dumps(S.build()).encode()
@@ -245,7 +265,7 @@ class Handler(BaseHTTPRequestHandler):
             elif url.path == "/api/strategie":
                 self.send(200, json.dumps(S.clean(strategie_view())).encode())
             elif url.path == "/api/mappa":
-                self.send(200, json.dumps(S.clean(mappa_view())).encode())
+                self.send(200, json.dumps(S.clean({**mappa_view(), "news": mappa_news()})).encode())
             elif url.path == "/api/mappa/mondo":
                 from . import mappa as MP
                 self.send(200, MP.world())
