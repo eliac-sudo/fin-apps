@@ -1,0 +1,39 @@
+{
+  "version": "v25",
+  "frozen_on": "2026-12-16",
+  "question": "Kraken's thin local-currency books are sometimes swept far below fair by a large market sell, usually for less than a minute. Does a resting buy order a fixed distance below fair, funded in that currency and sold at once on the USD book, earn more than idle cash would?",
+  "origin": "Asked by the user on 15 Dec 2026 after Kraken's CAD books broke on 20-21 Nov 2026. Already seen before freezing (exploration of 15 Dec 2026, docs/wiki/arbitraggio.md): the daily low-vs-fair scan of 39 Kraken pairs over 720 days (which days and pairs were 3%, 5%, 10%, 20% off), the traded volume more than 5% from the pair's own hourly median on 19 of those days, and the CAD episode of 20-21 Nov 2026 in detail. No fill at a fixed distance below fair, no P&L and no minute-level fair was computed. The historical part is therefore exploratory with frozen rules; the decision rests on the forward test.",
+  "universe": {
+    "coins": "XBT, ETH, SOL, XRP quoted in CAD, EUR, GBP, AUD, CHF, JPY, every such pair Kraken lists",
+    "fiat": "USD quoted in CAD, CHF, JPY; EUR, GBP, AUD quoted in USD",
+    "stable": "USDT and USDC quoted in CAD, EUR, GBP, AUD, CHF, JPY, every such pair Kraken lists",
+    "list": "fixed from Kraken's AssetPairs on the day the historical run starts, saved with the results"
+  },
+  "fair": {
+    "coins": "Binance spot 1-minute close of the coin in USDT, taken as USD, times the quote currency per USD at the previous trading day's close (Yahoo, FRED-like daily closes in the app's data)",
+    "fiat_and_stable": "the previous trading day's close of the real exchange rate; USDT and USDC count as one USD"
+  },
+  "rule": {
+    "order": "one resting buy order per pair at fair x (1 - k), recomputed every minute, size 1,000 USD at fair",
+    "fill": "a Kraken trade strictly below the order price fills it at the order price; the filled amount is at most the volume of the trades strictly below the order price in that minute, and at most the order size",
+    "after_fill": "the order is back 60 minutes after a fill",
+    "exit": "the bought asset is valued at fair one minute after the fill minute (coins: next Binance 1-minute close; fiat and stable: the same daily fair), less the costs",
+    "costs": "0.25% maker on the fill, 0.40% taker plus 0.10% slippage to sell on the USD book, 0.40% to buy the local currency back: 1.15% of the filled amount",
+    "k": {"main": 0.05, "descriptive": [0.03, 0.10, 0.20]}
+  },
+  "historical": {
+    "window": "2025-01-01 to 2026-11-30, the part of Kraken's 720 daily candles covered by Binance's monthly 1-minute archive",
+    "screen": "only pair-days whose Kraken daily low is at least 2% below the same-day low of the coin's Kraken USD pair times the day's real rate (coins) or below the previous close of the real rate (fiat, stable) are read trade by trade; the others cannot fill an order 3% or more below fair",
+    "data": "Kraken public Trades for the screened pair-days, Binance 1-minute archive, the app's daily FX"
+  },
+  "H1": {"name": "Guadagno per esecuzione", "test": "k = 5%: net return of each fill, averaged by pair-day, one-sided t-test, H0 <= 0, alpha 0.05; it must also hold without the 20-21 Nov 2026 CAD pair-days"},
+  "H2": {"name": "Meglio del denaro fermo", "test": "k = 5%, without the 20-21 Nov 2026 CAD pair-days: total net P&L over the window divided by the capital (1,000 USD x number of pairs) and by the years, above 4% a year (the 3-month T-bill over the window, rounded)"},
+  "descriptive": ["k = 3%, 10%, 20%", "by currency and by kind (coin, fiat, stable)", "number of fills and pair-days", "the 20-21 Nov 2026 CAD pair-days alone", "fills whose fair moved against them within the minute"],
+  "forward": {
+    "what": "the same rule at k = 5% (10% descriptive) on paper, from the arbitrage service reading Kraken's public trades for every pair in the universe with a cursor, so no trade is missed",
+    "start": "the first full day after the forward reader is deployed, written in the results",
+    "looks": ["2027-06-30: informative only with at least 10 fills", "2027-12-31: final"],
+    "decision": "annual net return on the capital above the T-bill and at least 10 fills: candidate for a real bot, which needs the user's explicit decision on the amount; otherwise not"
+  },
+  "run": "python -m bzd.v25 storico --confirm, once"
+}
