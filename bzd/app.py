@@ -63,17 +63,27 @@ def _map_refresh():
             if new.get(k) is None and old.get(k) is not None:
                 new[k] = old[k]
         _map["data"], _map["at"] = new, time.time()
+        if new.get("ports"):
+            MP.save_cached(new)
     finally:
         _map["busy"] = False
 
 
 def mappa_view():
-    """PortWatch moves once a day and lags 4 days: 3 hours of cache. It can take a minute or two, so a stale view is served while a
-    thread reads the new one; a part that fails keeps what the last good read had."""
+    """PortWatch moves once a day and lags 4 days: 3 hours of cache, 10 minutes when a part is missing. It can take a minute or two and
+    rate-limits, so a stale view (from memory, or from disk after a restart) is served while a thread reads the new one; a part that
+    fails keeps what the last good read had."""
+    from . import mappa as MP
+    if _map["data"] is None and not _map["busy"]:
+        cached = MP.load_cached()
+        if cached:
+            _map["data"], _map["at"] = cached, 0
     if _map["data"] is None:
         _map["busy"] = True
         _map_refresh()
-    elif time.time() - _map["at"] > 3 * 3600 and not _map["busy"]:
+        return _map["data"]
+    missing = any(_map["data"].get(k) is None for k in ("ports", "chokepoints", "disruptions"))
+    if time.time() - _map["at"] > (600 if missing else 3 * 3600) and not _map["busy"]:
         _map["busy"] = True
         threading.Thread(target=_map_refresh, daemon=True).start()
     return _map["data"]
