@@ -1,0 +1,16 @@
+[Unit]
+Description=BZD arbitraggio: watch fiat books and cross-exchange gaps every minute (read-only)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=bzd
+WorkingDirectory=/opt/bzd
+ExecStart=/opt/bzd/.venv/bin/python -u -m bzd.arbitraggio run
+Restart=always
+RestartSec=30
+StandardOutput=append:/opt/bzd/data/arbitraggio.log
+StandardError=append:/opt/bzd/data/arbitraggio.log
+
+[Install]
+WantedBy=multi-user.target
