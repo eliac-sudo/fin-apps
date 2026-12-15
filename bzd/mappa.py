@@ -10,7 +10,7 @@
 
     python -m bzd.mappa      prints the view
 """
-import json, sys, urllib.parse, urllib.request
+import json, sys, time, urllib.parse, urllib.request
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -58,8 +58,15 @@ ROUTES = [
 ]
 
 
-def get(url, timeout=30):
-    return json.loads(urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=timeout).read())
+def get(url, timeout=30, tries=3):
+    """JSON from a URL; PortWatch's ArcGIS times out now and then, so up to 3 tries a few seconds apart."""
+    for i in range(tries):
+        try:
+            return json.loads(urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=timeout).read())
+        except (OSError, ValueError):
+            if i == tries - 1:
+                raise
+            time.sleep(3 * (i + 1))
 
 
 def query(service, where, fields="*", order="ObjectId"):

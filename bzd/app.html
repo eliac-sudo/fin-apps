@@ -343,9 +343,18 @@ html[data-theme=kangtao] nav .morepop{position:static;box-shadow:none;margin-top
 .maplegend{display:flex;flex-wrap:wrap;gap:4px 12px;margin:6px 0}.maplegend i{display:inline-block;width:12px;height:10px;margin-right:4px;vertical-align:middle}
 .mapdetail{margin-top:8px;padding:8px 10px;background:var(--surface2)}.mapdetail h3{margin:0 0 4px}
 .maptiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}.maptile{display:flex;flex-direction:column;gap:2px;padding:6px 8px;background:var(--surface2)}
-.glmap{position:relative;height:min(68vh,600px);min-height:380px;background:var(--page);border:1px solid var(--border);overflow:hidden;box-shadow:inset 0 0 60px rgba(0,229,255,.08)}
-.glmap .maplibregl-canvas{outline:none}.glpop .maplibregl-popup-content{background:var(--surface);color:var(--ink);font:600 12px var(--head);letter-spacing:.03em;padding:5px 9px;border:1px solid var(--ui2);border-radius:0;box-shadow:0 0 12px rgba(0,229,255,.35)}
-.glpop .maplibregl-popup-tip{display:none}.glmap .maplibregl-ctrl-group{background:var(--surface2);border-radius:0}.glmap .maplibregl-ctrl-group button{filter:invert(.85)}
+.glmap{position:relative;height:min(70vh,620px);min-height:380px;background:#03040b;border:1px solid rgba(45,226,230,.35);overflow:hidden;box-shadow:0 0 0 1px rgba(255,43,214,.15),0 0 28px rgba(45,226,230,.18),inset 0 0 80px rgba(45,226,230,.07)}
+.glcanvas{position:absolute!important;inset:0}.glmap .maplibregl-canvas{outline:none}
+.hud{position:absolute;inset:0;pointer-events:none;font:600 11px var(--mono,ui-monospace),monospace;letter-spacing:.12em;color:#2de2e6;text-shadow:0 0 6px rgba(45,226,230,.8)}
+.hud .hc{position:absolute;width:22px;height:22px;border:2px solid #2de2e6;filter:drop-shadow(0 0 4px #2de2e6)}.hud .tl{top:8px;left:8px;border-right:0;border-bottom:0}.hud .tr{top:8px;right:8px;border-left:0;border-bottom:0}
+.hud .bl{bottom:8px;left:8px;border-right:0;border-top:0}.hud .br{bottom:8px;right:8px;border-left:0;border-top:0}
+.hud .htag{position:absolute;top:14px;left:38px}.hud .htag b{color:#ff2bd6;text-shadow:0 0 8px rgba(255,43,214,.9)}.hud .hcoord{position:absolute;bottom:14px;left:38px;color:#ffd319;text-shadow:0 0 6px rgba(255,211,25,.7)}
+.hud .hscan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,0) 0 2px,rgba(0,0,0,.16) 2px 3px),radial-gradient(ellipse at center,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%)}
+.hud .hscan::after{content:"";position:absolute;left:0;right:0;height:90px;background:linear-gradient(180deg,rgba(45,226,230,0),rgba(45,226,230,.07),rgba(45,226,230,0));animation:hudsweep 6s linear infinite}
+@keyframes hudsweep{from{top:-90px}to{top:100%}}
+.glpop .maplibregl-popup-content{background:rgba(3,4,11,.92);color:#e8fdff;font:600 12px var(--head);letter-spacing:.04em;padding:6px 10px;border:1px solid #2de2e6;border-radius:0;box-shadow:0 0 14px rgba(45,226,230,.55),inset 0 0 10px rgba(45,226,230,.15)}
+.glpop .maplibregl-popup-tip{display:none}.glmap .maplibregl-ctrl-top-right{top:34px;right:10px}.glmap .maplibregl-ctrl-group{background:rgba(3,4,11,.85);border:1px solid rgba(45,226,230,.6);border-radius:0;box-shadow:0 0 10px rgba(45,226,230,.35)}
+.glmap .maplibregl-ctrl-group button{filter:invert(1) sepia(1) saturate(6) hue-rotate(130deg)}.glmap .maplibregl-ctrl-group button+button{border-top:1px solid rgba(45,226,230,.3)}
 .tile .mo{font-size:11px;text-shadow:0 0 3px #000}.tile .mo.dn{color:#ff6b81}.tile .mo.up{color:#5dffb4}
 </style>
 </head>
@@ -980,12 +989,10 @@ mappa(){
     el("span",{class:"seg",style:"margin-left:auto"},...[["piatta","2D"],["rilievo","Rilievo"],["globo","Globo"]].map(([k,x])=>el("button",{"aria-pressed":String((MP.view||"rilievo")===k),onclick:()=>{glView(k);render()}},x))),
     el("span",{class:"seg"},...[["rotte","Rotte"],["stretti","Stretti"],["eventi","Eventi"]].map(([k,t])=>el("button",{"aria-pressed":String(MP.layers[k]),onclick:()=>{MP.layers[k]=!MP.layers[k];render()}},t))));
   const T=P&&P.total&&P.total[K];
-  const legend=el("div",{class:"maplegend tiny"},
-    el("span",null,el("i",{style:"background:color-mix(in srgb,var(--crit) 85%,var(--surface2))"}),"−30% o meno"),el("span",null,el("i",{style:"background:color-mix(in srgb,var(--crit) 30%,var(--surface2))"}),"in calo"),
-    el("span",null,el("i",{style:"background:color-mix(in srgb,var(--good) 30%,var(--surface2))"}),"in crescita"),el("span",null,el("i",{style:"background:color-mix(in srgb,var(--good) 85%,var(--surface2))"}),"+30% o più"),
-    el("span",null,el("i",{style:"background:var(--surface2)"}),"pochi dati"),
-    ...Object.entries(ROUTE_COL).map(([k,c])=>el("span",null,el("i",{style:`background:${c};height:3px`}),"rotta "+k)),
-    el("span",null,el("i",{style:"background:var(--y);border-radius:50%"}),"stretto"),el("span",null,el("i",{style:"background:var(--crit);border-radius:50%"}),"evento"));
+  const sw=(c,txt,round)=>el("span",null,el("i",{style:`background:${c};box-shadow:0 0 6px ${c};${round?"border-radius:50%":""}`}),txt);
+  const legend=el("div",{class:"maplegend tiny"},sw(NEON.dn2,"−30% o meno"),sw(NEON.dn1,"in calo"),sw(NEON.mid,"stabile"),sw(NEON.up1,"in crescita"),sw(NEON.up2,"+30% o più"),sw(NEON.none,"pochi dati"),
+    sw(NEON.container,"rotta container"),sw(NEON.petrolio,"rotta petrolio"),sw(NEON.rinfuse,"rotta rinfuse"),sw(NEON.choke,"stretto",1),sw(NEON.ev,"evento",1),
+    el("span",{class:"muted"},"· altezza = tonnellate · trascina, rotella per lo zoom, tasto destro per ruotare"));
   const mapCard=el("section",{class:"card"},
     el("h2",null,"Tonnellate nei porti, "+kname+": ultimi "+(P?P.window:30)+" giorni contro un anno fa"),
     P?el("p",{class:"small",style:"margin:2px 0 6px"},"Dal "+day(P.first)+" al "+day(P.last)+". Mondo: ",el("b",null,T?mt(T.tons):"–")," caricate e scaricate, ",T?pc(T.change):"–"," rispetto agli stessi giorni dell'anno prima. Tocca un paese o uno stretto per i dettagli."):el("p",{class:"notice bad"},"Dati dei porti non disponibili."),
@@ -1553,63 +1560,80 @@ function glGeo(){const by={},K=MP.kind;(MP.data.ports&&MP.data.ports.countries||
   const grid={type:"FeatureCollection",features:[]};
   for(let lo=-180;lo<=180;lo+=20)grid.features.push({type:"Feature",properties:{},geometry:{type:"LineString",coordinates:Array.from({length:35},(_,i)=>[lo,-85+i*5])}});
   for(let la=-60;la<=80;la+=20)grid.features.push({type:"Feature",properties:{},geometry:{type:"LineString",coordinates:Array.from({length:73},(_,i)=>[-180+i*5,la])}});
-  return{countries,routes,chokes,events,grid}}
-function glColors(){const m=MP.map;if(!m||!m.getLayer("cty3d"))return;
-  const C={page:cssv("--page","#05070d"),bad:cssv("--crit","#ff2a55"),good:cssv("--good","#00ff9c"),mid:cssv("--surface2","#1e2230"),line:cssv("--s1","#00e5ff"),y:cssv("--y","#fcee0a"),ink:cssv("--ink","#fff"),
-    c:cssv("--s1","#00e5ff"),o:cssv("--s2","#ff2bd6"),b:cssv("--s4","#fcee0a")};
-  m.setPaintProperty("bg","background-color",C.page);
-  m.setPaintProperty("cty3d","fill-extrusion-color",["case",["==",["get","ch"],-99],C.mid,["interpolate",["linear"],["get","ch"],-.3,C.bad,-.03,C.mid,.03,C.mid,.3,C.good]]);
+  const dots={type:"FeatureCollection",features:[]};
+  for(let la=-56;la<=78;la+=4)for(let lo=-178;lo<=178;lo+=4)dots.features.push({type:"Feature",properties:{},geometry:{type:"Point",coordinates:[lo+(la/4%2?2:0),la]}});
+  return{countries,routes,chokes,events,grid,dots}}
+const NEON={space:"#03040b",dot:"#2de2e6",none:"#0a0e22",mid:"#161b45",dn2:"#ff124f",dn1:"#8a1253",up1:"#0d7f86",up2:"#00ffc8",edge:"#2de2e6",
+  container:"#00e5ff",petrolio:"#ff2bd6",rinfuse:"#ffd319",choke:"#ffd319",ev:"#ff124f",sel:"#ffffff"};
+const RKINDS=["container","petrolio","rinfuse"];
+function comet(p,col){const a=Math.max(.001,p-.12),b=Math.min(.999,p),c=Math.min(.9995,b+.0004);
+  return["interpolate",["linear"],["line-progress"],0,"rgba(0,0,0,0)",a,"rgba(0,0,0,0)",b,col,c,"rgba(0,0,0,0)",1,"rgba(0,0,0,0)"]}
+function glColors(){const m=MP.map;if(!m||!m.getLayer("cty3d"))return;const N=NEON;
+  m.setPaintProperty("cty3d","fill-extrusion-color",["case",["==",["get","ch"],-99],N.none,["interpolate",["linear"],["get","ch"],-.3,N.dn2,-.1,N.dn1,-.02,N.mid,.02,N.mid,.1,N.up1,.3,N.up2]]);
   m.setPaintProperty("cty3d","fill-extrusion-height",["*",["get","h"],!MP.relief?0:MP.view==="globo"?450000:1300000]);
-  m.setPaintProperty("grid","line-color",C.line);m.setPaintProperty("edges","line-color",C.line);m.setPaintProperty("hover","line-color",C.ink);
-  const rc=["match",["get","kind"],"container",C.c,"petrolio",C.o,C.b];m.setPaintProperty("rglow","line-color",rc);m.setPaintProperty("route","line-color",rc);
-  m.setPaintProperty("choke","circle-color",C.y);m.setPaintProperty("chalo","circle-color",C.y);m.setPaintProperty("ev","circle-color",C.bad);m.setPaintProperty("evhalo","circle-color",C.bad);
-  for(const[id,k]of[["rglow","rotte"],["route","rotte"],["choke","stretti"],["chalo","stretti"],["ev","eventi"],["evhalo","eventi"]])m.setLayoutProperty(id,"visibility",MP.layers[k]?"visible":"none");
+  for(const[id,k]of[["rbase","rotte"],["rglow","rotte"],...RKINDS.map(r=>["comet-"+r,"rotte"]),["choke","stretti"],["chalo","stretti"],["ev","eventi"],["evhalo","eventi"]])m.setLayoutProperty(id,"visibility",MP.layers[k]?"visible":"none");
   const s=MP.sel;m.setFilter("selcty",["==",["get","iso"],s&&s.type==="paese"?s.iso:""])}
-function glView(v,fly=true){const m=MP.map;MP.view=v;MP.relief=v!=="piatta";if(!m)return;
+function glView(v,fly=true){const m=MP.map;MP.view=v;MP.relief=v!=="piatta";MP.lastUser=performance.now();if(!m)return;
   try{m.setProjection({type:v==="globo"?"globe":"mercator"})}catch(e){}
   const cam=v==="piatta"?{center:[30,20],zoom:1.2,pitch:0,bearing:0}:v==="globo"?{center:[40,20],zoom:2,pitch:0,bearing:0}:{center:[40,12],zoom:1.45,pitch:52,bearing:-12};
   fly?m.flyTo({...cam,duration:1400,essential:true}):m.jumpTo(cam);glColors()}
+function glHud(box){const K=MAP_KINDS.find(k=>k[0]===MP.kind)[1],P=MP.data.ports;
+  const hud=el("div",{class:"hud"},el("i",{class:"hc tl"}),el("i",{class:"hc tr"}),el("i",{class:"hc bl"}),el("i",{class:"hc br"}),
+    el("div",{class:"htag"},el("b",null,"BZD//MAP"),el("span",null," · "+K.toUpperCase()+" · PORTWATCH "+(P?P.last:"–"))),
+    el("div",{class:"hcoord"},"LAT --.-- · LON ---.--"),el("div",{class:"hscan"}));
+  return hud}
 function glMap(){
   if(MP.gl===false)return el("div",{class:"mapwrap"},mapSvg());
   if(!window.maplibregl){loadGL().then(()=>{if(tab==="mappa")render()},()=>{MP.gl=false;if(tab==="mappa")render()});return el("div",{class:"glmap"},el("p",{class:"muted",style:"padding:12px"},"Accendo la mappa…"))}
-  if(MP.map){const g=glGeo();for(const k of["countries","routes","chokes","events"])MP.map.getSource(k)&&MP.map.getSource(k).setData(g[k]);glColors();requestAnimationFrame(()=>MP.map&&MP.map.resize());return MP.mapEl}
-  const box=el("div",{class:"glmap"});MP.mapEl=box;const g=glGeo();
-  let m;try{m=new maplibregl.Map({container:box,style:{version:8,sources:{},layers:[{id:"bg",type:"background",paint:{"background-color":"#05070d"}}],sky:{"sky-color":"#05070d","horizon-color":"#0b3b52","fog-color":"#05070d","atmosphere-blend":["interpolate",["linear"],["zoom"],0,1,4,.6,7,0]}},center:[40,12],zoom:1.45,pitch:52,bearing:-12,maxPitch:70,minZoom:.6,maxZoom:7,attributionControl:false,renderWorldCopies:false,dragRotate:true})}
+  if(MP.map){const g=glGeo();for(const k of["countries","routes","chokes","events"])MP.map.getSource(k)&&MP.map.getSource(k).setData(g[k]);
+    const h=MP.mapEl.querySelector(".hud .htag span");if(h)h.textContent=" · "+MAP_KINDS.find(k=>k[0]===MP.kind)[1].toUpperCase()+" · PORTWATCH "+(MP.data.ports?MP.data.ports.last:"–");
+    glColors();requestAnimationFrame(()=>MP.map&&MP.map.resize());return MP.mapEl}
+  const box=el("div",{class:"glmap"}),cv=el("div",{class:"glcanvas"});box.append(cv,glHud(box));MP.mapEl=box;const g=glGeo(),N=NEON;
+  let m;try{m=new maplibregl.Map({container:cv,style:{version:8,sources:{},layers:[{id:"bg",type:"background",paint:{"background-color":N.space}}],
+      sky:{"sky-color":N.space,"horizon-color":"#1b0f4d","fog-color":N.space,"atmosphere-blend":["interpolate",["linear"],["zoom"],0,1,4,.7,7,0]}},
+    center:[40,12],zoom:1.45,pitch:52,bearing:-12,maxPitch:70,minZoom:.6,maxZoom:7,attributionControl:false,renderWorldCopies:false})}
   catch(e){MP.gl=false;return el("div",{class:"mapwrap"},mapSvg())}
-  MP.map=m;MP.view="rilievo";MP.relief=true;
+  MP.map=m;MP.view="rilievo";MP.relief=true;MP.lastUser=performance.now();
   try{new ResizeObserver(()=>MP.map&&box.isConnected&&MP.map.resize()).observe(box)}catch(e){}requestAnimationFrame(()=>m.resize());
   m.on("error",e=>{if(!MP.glOk){MP.gl=false;MP.map=null;if(tab==="mappa")render()}});
   m.addControl(new maplibregl.NavigationControl({visualizePitch:true}),"top-right");
+  for(const ev of["mousedown","touchstart","wheel"])cv.addEventListener(ev,()=>{MP.lastUser=performance.now()},{passive:true});
   m.on("load",()=>{MP.glOk=true;
-    for(const k of["countries","routes","chokes","events","grid"])m.addSource(k,{type:"geojson",data:g[k],...(k==="countries"?{promoteId:"iso"}:{})});
-    m.addLayer({id:"grid",type:"line",source:"grid",paint:{"line-width":.5,"line-opacity":.12}});
-    m.addLayer({id:"cty3d",type:"fill-extrusion",source:"countries",paint:{"fill-extrusion-opacity":.92,"fill-extrusion-base":0,"fill-extrusion-vertical-gradient":true,"fill-extrusion-height-transition":{duration:900}}});
-    m.addLayer({id:"edges",type:"line",source:"countries",paint:{"line-width":.6,"line-opacity":.45}});
-    m.addLayer({id:"hover",type:"line",source:"countries",paint:{"line-width":2,"line-opacity":["case",["boolean",["feature-state","hover"],false],.95,0]}});
-    m.addLayer({id:"selcty",type:"line",source:"countries",filter:["==",["get","iso"],""],paint:{"line-width":2.5,"line-color":"#fff"}});
-    m.addLayer({id:"rglow",type:"line",source:"routes",layout:{"line-cap":"round","line-join":"round"},paint:{"line-width":7,"line-blur":5,"line-opacity":.35}});
-    m.addLayer({id:"route",type:"line",source:"routes",layout:{"line-cap":"round","line-join":"round"},paint:{"line-width":1.8,"line-dasharray":[0,4,3]}});
-    m.addLayer({id:"chalo",type:"circle",source:"chokes",paint:{"circle-radius":["*",["get","r"],2.2],"circle-blur":1,"circle-opacity":.35}});
-    m.addLayer({id:"choke",type:"circle",source:"chokes",paint:{"circle-radius":["get","r"],"circle-opacity":.95,"circle-stroke-width":1,"circle-stroke-color":"#000"}});
-    m.addLayer({id:"evhalo",type:"circle",source:"events",paint:{"circle-radius":["case",["==",["get","recent"],1],16,9],"circle-blur":1,"circle-opacity":.5}});
-    m.addLayer({id:"ev",type:"circle",source:"events",paint:{"circle-radius":["case",["==",["get","recent"],1],5,3.5],"circle-opacity":["case",["==",["get","recent"],1],.95,.55]}});
+    for(const k of["countries","routes","chokes","events","grid","dots"])m.addSource(k,{type:"geojson",data:g[k],...(k==="countries"?{promoteId:"iso"}:k==="routes"?{lineMetrics:true}:{})});
+    m.addLayer({id:"dots",type:"circle",source:"dots",paint:{"circle-radius":["interpolate",["linear"],["zoom"],1,1.1,5,2.2],"circle-color":N.dot,"circle-opacity":.3}});
+    m.addLayer({id:"grid",type:"line",source:"grid",paint:{"line-width":.6,"line-color":N.dot,"line-opacity":.1,"line-dasharray":[2,3]}});
+    m.addLayer({id:"cty3d",type:"fill-extrusion",source:"countries",paint:{"fill-extrusion-opacity":.93,"fill-extrusion-base":0,"fill-extrusion-vertical-gradient":true,"fill-extrusion-height-transition":{duration:900}}});
+    m.addLayer({id:"eglow",type:"line",source:"countries",paint:{"line-width":3.5,"line-blur":3,"line-color":N.edge,"line-opacity":.22}});
+    m.addLayer({id:"edges",type:"line",source:"countries",paint:{"line-width":.7,"line-color":N.edge,"line-opacity":.7}});
+    m.addLayer({id:"hover",type:"line",source:"countries",paint:{"line-width":2.5,"line-color":N.sel,"line-opacity":["case",["boolean",["feature-state","hover"],false],1,0]}});
+    m.addLayer({id:"selcty",type:"line",source:"countries",filter:["==",["get","iso"],""],paint:{"line-width":3,"line-color":N.sel,"line-blur":.5}});
+    const rc=["match",["get","kind"],"container",N.container,"petrolio",N.petrolio,N.rinfuse];
+    m.addLayer({id:"rglow",type:"line",source:"routes",layout:{"line-cap":"round","line-join":"round"},paint:{"line-width":10,"line-blur":7,"line-opacity":.42,"line-color":rc}});
+    m.addLayer({id:"rbase",type:"line",source:"routes",layout:{"line-cap":"round","line-join":"round"},paint:{"line-width":1.5,"line-opacity":.75,"line-color":rc}});
+    for(const r of RKINDS)m.addLayer({id:"comet-"+r,type:"line",source:"routes",filter:["==",["get","kind"],r],layout:{"line-cap":"round","line-join":"round"},paint:{"line-width":3.2,"line-blur":.6,"line-gradient":comet(.5,N[r])}});
+    m.addLayer({id:"chalo",type:"circle",source:"chokes",paint:{"circle-radius":["*",["get","r"],2.6],"circle-blur":1,"circle-opacity":.35,"circle-color":N.choke}});
+    m.addLayer({id:"choke",type:"circle",source:"chokes",paint:{"circle-radius":["get","r"],"circle-opacity":.95,"circle-color":N.space,"circle-stroke-width":2,"circle-stroke-color":N.choke}});
+    m.addLayer({id:"evhalo",type:"circle",source:"events",paint:{"circle-radius":["case",["==",["get","recent"],1],18,10],"circle-blur":1,"circle-opacity":.5,"circle-color":N.ev}});
+    m.addLayer({id:"ev",type:"circle",source:"events",paint:{"circle-radius":["case",["==",["get","recent"],1],5,3.5],"circle-color":N.ev,"circle-stroke-width":1,"circle-stroke-color":"#fff","circle-opacity":["case",["==",["get","recent"],1],1,.6]}});
     glColors();
-    const pop=new maplibregl.Popup({closeButton:false,closeOnClick:false,className:"glpop",offset:10});let hov=null;
+    const pop=new maplibregl.Popup({closeButton:false,closeOnClick:false,className:"glpop",offset:12});let hov=null;
     const setHov=id=>{if(hov!==null)m.setFeatureState({source:"countries",id:hov},{hover:false});hov=id;if(id!==null)m.setFeatureState({source:"countries",id},{hover:true})};
-    const tip=f=>{const p=f.properties,L=f.layer.id;if(L==="choke")return(CK_IT[p.name]||p.name)+" · "+fmt(p.ships)+" navi l'anno";if(L==="ev")return p.name+" · dal "+p.from+(p.ports?" · "+p.ports+" porti":"");if(L==="route")return p.name+" · via "+p.via;
+    const tip=f=>{const p=f.properties,L=f.layer.id;if(L==="choke")return(CK_IT[p.name]||p.name)+" · "+fmt(p.ships)+" navi l'anno";if(L==="ev")return p.name+" · dal "+p.from+(p.ports?" · "+p.ports+" porti":"");if(L==="rbase")return p.name+" · via "+p.via;
       return p.name+" · "+(p.ch===-99?"pochi dati":sgn(p.ch*100,1)+"% rispetto a un anno fa")};
-    const hit=["choke","ev","route","cty3d"];
+    const hit=["choke","ev","rbase","cty3d"],coord=box.querySelector(".hcoord");
     m.on("mousemove",e=>{const f=m.queryRenderedFeatures(e.point,{layers:hit.filter(l=>m.getLayoutProperty(l,"visibility")!=="none")})[0];
-      m.getCanvas().style.cursor=f?"pointer":"";setHov(f&&f.layer.id==="cty3d"?f.properties.iso:null);
+      if(coord)coord.textContent="LAT "+(e.lngLat.lat>=0?"+":"")+e.lngLat.lat.toFixed(2)+" · LON "+(e.lngLat.lng>=0?"+":"")+e.lngLat.lng.toFixed(2);
+      m.getCanvas().style.cursor=f?"pointer":"crosshair";setHov(f&&f.layer.id==="cty3d"?f.properties.iso:null);
       if(f)pop.setLngLat(e.lngLat).setText(tip(f)).addTo(m);else pop.remove()});
     m.on("mouseout",()=>{pop.remove();setHov(null)});
     m.on("click",e=>{const f=m.queryRenderedFeatures(e.point,{layers:["choke","cty3d"]})[0];if(!f)return;
       MP.sel=f.layer.id==="choke"?{type:"stretto",name:f.properties.name}:{type:"paese",iso:f.properties.iso};render()});
-    let t0=performance.now(),last=0;const dash=[[0,4,3],[.5,4,2.5],[1,4,2],[1.5,4,1.5],[2,4,1],[2.5,4,.5],[3,4,0],[0,.5,3,3.5],[0,1,3,3],[0,1.5,3,2.5],[0,2,3,2],[0,2.5,3,1.5],[0,3,3,1],[0,3.5,3,.5]];
-    const tick=now=>{if(!MP.map)return;if(tab==="mappa"&&!document.hidden&&now-last>70){last=now;const k=Math.floor((now-t0)/70)%dash.length,ph=(Math.sin((now-t0)/450)+1)/2;
-        if(MP.layers.rotte)m.setPaintProperty("route","line-dasharray",dash[k]);
-        if(MP.layers.stretti)m.setPaintProperty("chalo","circle-opacity",.15+.35*ph);
-        if(MP.layers.eventi)m.setPaintProperty("evhalo","circle-opacity",.15+.55*(1-ph))}
+    let t0=performance.now(),last=0;
+    const tick=now=>{if(!MP.map)return;if(tab==="mappa"&&!document.hidden&&box.isConnected&&now-last>50){last=now;const ph=(Math.sin((now-t0)/450)+1)/2;
+        if(MP.layers.rotte)RKINDS.forEach((r,i)=>m.setPaintProperty("comet-"+r,"line-gradient",comet((((now-t0)/5200)+i*.33)%1*.9+.1,N[r])));
+        if(MP.layers.stretti)m.setPaintProperty("chalo","circle-opacity",.12+.4*ph);
+        if(MP.layers.eventi)m.setPaintProperty("evhalo","circle-opacity",.12+.6*(1-ph));
+        if(MP.view==="globo"&&now-MP.lastUser>4000&&!m.isMoving()){const c=m.getCenter();m.setCenter([((c.lng+.12+180)%360)-180,c.lat])}}
       requestAnimationFrame(tick)};requestAnimationFrame(tick)});
   return box}
 function mapDetail(pc,mt){const s=MP.sel;if(!s)return null;const close=el("button",{class:"ghost",style:"float:right",onclick:()=>{MP.sel=null;render()}},"✕");
