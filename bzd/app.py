@@ -89,6 +89,24 @@ def mappa_view():
     return _map["data"]
 
 
+_stretti = {"mtime": None, "data": None}
+
+
+def stretti_view():
+    """Transits and GSCPI from the files the bzd-stretti timer writes; read again only when the file changes."""
+    from . import stretti as ST
+    try:
+        m = (ST.folder() / "transiti.json").stat().st_mtime, (ST.folder() / "gscpi.json").stat().st_mtime
+    except OSError:
+        m = None
+    if m != _stretti["mtime"] or _stretti["data"] is None:
+        try:
+            _stretti["data"], _stretti["mtime"] = ST.view(), m
+        except Exception:
+            return _stretti["data"]
+    return _stretti["data"]
+
+
 _news = {"at": 0, "data": None, "busy": False}
 _analista_lock = threading.Lock()
 
@@ -273,7 +291,7 @@ class Handler(BaseHTTPRequestHandler):
             elif url.path == "/api/strategie":
                 self.send(200, json.dumps(S.clean(strategie_view())).encode())
             elif url.path == "/api/mappa":
-                self.send(200, json.dumps(S.clean({**mappa_view(), "news": mappa_news()})).encode())
+                self.send(200, json.dumps(S.clean({**mappa_view(), "news": mappa_news(), "stretti": stretti_view()})).encode())
             elif url.path == "/api/mappa/mondo":
                 from . import mappa as MP
                 self.send(200, MP.world())

@@ -3,7 +3,7 @@ title: MAP
 kind: uscita
 status: nell'app dal 15 dicembre 2026, nel Laboratorio; dati letti ogni 3 ore, gratis
 brief: Il commercio via mare su una mappa del mondo: navi e tonnellate nei porti di ogni paese contro un anno fa, rotte principali, stretti, eventi che toccano i porti, le notizie su attacchi, blocchi, dazi e scioperi, e quanto costa il trasporto. Informazione, non segnali.
-code: bzd/mappa.py#ports, bzd/mappa.py#chokepoints, bzd/mappa.py#disruptions, bzd/mappa.py#transport, bzd/mappa.py#news, bzd/mappa.py#view, bzd/jobs.py#trade_news_jobs, bzd/world110.json
+code: bzd/mappa.py#ports, bzd/mappa.py#chokepoints, bzd/mappa.py#disruptions, bzd/mappa.py#transport, bzd/mappa.py#news, bzd/mappa.py#view, bzd/jobs.py#trade_news_jobs, bzd/stretti.py#view, bzd/world110.json
 data: bzd/world110.json
 feeds: app
 fresh: 3 ore
@@ -26,3 +26,6 @@ L'[[app]] mostra tutto nella scheda MAP, nel Laboratorio, su una mappa WebGL fat
 - Notizie dalla sezione notizie dell'app, chieste dall'utente il 15 dicembre 2026.
 - L'app deve informare, non segnalare operazioni: nessuno di questi dati è stato testato come segnale.
 - Lasciati fuori per ora: l'indice dei noli container Drewry (blocca i download automatici), il GSCPI della Fed di New York (file Excel vecchio formato, serve un pacchetto in più), i passaggi negli stretti in tempo reale (aisstream.io, serve una chiave gratuita dell'utente), i flussi finanziari.
+
+## Stretti giorno per giorno e GSCPI
+Dal 16 dicembre 2026 la scheda mostra anche le navi al giorno nei 12 stretti principali e la pressione delle catene di fornitura della Fed di New York: vedi [[stretti]].

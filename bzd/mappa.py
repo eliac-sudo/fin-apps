@@ -319,7 +319,13 @@ def _feed_rows(body):
 
 
 def news(root=None, now=None, hours=NEWS_HOURS):
-    """Headlines on sea trade of the last `hours`, newest first, each with its theme and places; and the places with their count."""
+    """Stories on sea trade of the last `hours`, newest first, each with its weight, theme, goods and places; the places with grave stories."""
+    items, middles = headlines(root, now, hours)
+    return _stories(items, middles, hours)
+
+
+def headlines(root=None, now=None, hours=NEWS_HOURS):
+    """The single headlines (noise dropped), newest first, and the countries' middles."""
     from .recorder import BASE
     root = Path(root or os.environ.get("BZD_DATA", BASE / "data")) / "raw"
     now = now or datetime.now(timezone.utc)
@@ -370,6 +376,10 @@ def news(root=None, now=None, hours=NEWS_HOURS):
     for path in set(_FILES) - used:
         del _FILES[path]
     items.sort(key=lambda x: x["time"], reverse=True)
+    return items, middles
+
+
+def _stories(items, middles, hours):
     stories = group(items)
     # On the map only places with a grave story; the size is how many grave stories, not how many headlines
     counts, total = {}, {}
@@ -434,7 +444,7 @@ def group(items, link=.38):
                 best = st
                 break
         if best is None:
-            out.append({**it, "n": 1, "pubs": [it["pub"]], "_w": w, "_t0": t})
+            out.append({**it, "places": list(it["places"]), "goods": list(it["goods"]), "n": 1, "pubs": [it["pub"]], "_w": w, "_t0": t})
             continue
         best["n"] += 1
         best["level"] = max(best["level"], it["level"])
