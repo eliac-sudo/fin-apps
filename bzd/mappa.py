@@ -7,10 +7,13 @@
     disruptions  events that hit ports (earthquakes, cyclones, floods) from PortWatch's database
     routes       the main sea lanes, drawn by hand from public maps: what goes where, not live traffic
     transport    what moving goods costs on the market: dry bulk and tanker freight ETFs and container lines (Yahoo)
+    news         headlines on sea trade from the recorder's news feeds (shipping sites and Google News searches), placed on straits,
+                 ports and countries by keywords and sorted by theme; no model, no cost. Third-party text, shown as text only
 
     python -m bzd.mappa      prints the view
 """
-import json, sys, time, urllib.parse, urllib.request
+import gzip, json, os, re, sys, time, urllib.parse, urllib.request
+import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -188,6 +191,156 @@ def transport(errors):
         out.append({"symbol": sym, "name": name, "what": what, "currency": r["meta"].get("currency"), "price": v[-1], "date": pts[-1][0],
                     "m1": ch(21), "m3": ch(63), "y1": v[-1] / v[0] - 1, "dates": [d for d, _ in pts], "values": [round(c, 4) for c in v]})
     return out
+
+
+# News on sea trade. Shipping sites pass whole; general feeds only with a trade word. Crypto feeds are left out.
+NEWS_SHIPPING = ("news_gcaptain", "news_splash247", "news_hellenicshipping", "news_loadstar", "news_gnews_trade_")
+NEWS_GENERAL = ("news_oilprice", "news_zerohedge", "news_marketwatch", "news_wsj_markets", "news_investing", "news_gnews_")
+TRADE = re.compile(r"shipping|shipowner|shipment|freight|tanker|bulker|bulk carrier|container ?ship|\bcontainers?\b|vessel|cargo|\bports?\b(?! of call)|"
+                   r"strait|canal\b|blockade|tariff|trade (?:deal|talks|war|deficit|surplus|pact|truce)|\bexports?\b|\bimports?\b|export (?:ban|control)|"
+                   r"supply chain|dockworker|longshore|\blng carrier|chokepoint|houthi|hormuz|suez|red sea|black sea|panama canal|malacca|maritime|seaborne", re.I)
+NEWS_THEMES = [  # first match wins
+    ("scioperi", "Scioperi", r"dockworker|longshore|walkout|port strike|labou?r (?:dispute|action)|unions\b|union (?:workers|members|strike)"),
+    ("attacchi", "Attacchi e blocchi", r"attack|struck|strike[sd]? (?:on|at|by)|missile|drone|\bmines?\b|mined|seiz|hijack|ablaze|explosion|projectile|hits? (?:a |an )?(?:cargo|ship|tanker|vessel)|hit by|blacklist|blockade|naval|warship|houthi|pirat|escort|convoy|\bstrikes?\b"),
+    ("dazi", "Dazi, sanzioni, divieti", r"tariff|trade (?:deal|talks|war|pact|truce)|duties|export (?:control|rule|curb)|curbs|sanction|\bbans?\b|banning|embargo|quota"),
+    ("meteo", "Meteo e acqua", r"typhoon|hurricane|cyclone|storm|drought|low water|water levels?|flood|\bfog\b|\bice\b"),
+    ("ritardi", "Code e deviazioni", r"congest|delay|backlog|queue|divert|diversion|reroute|detour|around the cape|bottleneck|idle|waiting"),
+    ("noli", "Noli e mercato", r"freight rate|charter|rates?\b|index|baltic dry|scfi|drewry|earnings|profit|merger|acquisition|offer for|orders?\b"),
+]
+# Where a headline is. Straits and ports first: a headline gets the first specific place it names, else the first country.
+NEWS_PLACES = [
+    ("hormuz", "Stretto di Hormuz", 56.4, 26.5, r"hormuz|gulf of oman|persian gulf|kharg|ras tanura|fujairah"),
+    ("redsea", "Mar Rosso e Bab el-Mandeb", 42.5, 14.5, r"red sea|bab[- ]el[- ]mandeb|gulf of aden|houthi"),
+    ("suez", "Canale di Suez", 32.4, 30.6, r"suez"),
+    ("panama", "Canale di Panama", -79.7, 9.1, r"panama canal"),
+    ("malacca", "Stretto di Malacca", 100.5, 3.0, r"malacca|singapore strait"),
+    ("bosforo", "Bosforo", 29.05, 41.1, r"bosph?orus|turkish straits|dardanelles"),
+    ("marnero", "Mar Nero", 33.0, 44.0, r"black sea|odesa|odessa|novorossiysk"),
+    ("taiwan", "Stretto di Taiwan", 119.6, 24.4, r"taiwan strait"),
+    ("capo", "Capo di Buona Speranza", 18.5, -34.6, r"cape of good hope|around the cape|via the cape"),
+    ("gibilterra", "Gibilterra", -5.6, 35.95, r"gibraltar"),
+    ("manica", "Manica", 1.4, 50.9, r"english channel|dover strait"),
+    ("baltico", "Mar Baltico", 19.0, 57.5, r"baltic sea|primorsk|ust-luga"),
+    ("mcinese", "Mar Cinese Meridionale", 114.0, 13.0, r"south china sea"),
+    ("mississippi", "Fiume Mississippi", -90.5, 31.0, r"mississippi river"),
+    ("reno", "Reno", 7.0, 50.6, r"\brhine\b"),
+    ("rotterdam", "Rotterdam", 4.1, 51.95, r"rotterdam"),
+    ("anversa", "Anversa", 4.3, 51.3, r"antwerp"),
+    ("amburgo", "Amburgo", 9.95, 53.55, r"hamburg"),
+    ("shanghai", "Shanghai e Ningbo", 121.9, 30.6, r"shanghai|ningbo|yangshan"),
+    ("shenzhen", "Shenzhen e Hong Kong", 114.2, 22.3, r"shenzhen|yantian|hong kong port|port of hong kong"),
+    ("singapore", "Singapore", 103.85, 1.25, r"singapore"),
+    ("busan", "Busan", 129.05, 35.1, r"busan"),
+    ("losangeles", "Los Angeles e Long Beach", -118.25, 33.72, r"los angeles|long beach"),
+    ("houston", "Houston e Golfo del Messico", -94.9, 29.3, r"houston|corpus christi|gulf of mexico|gulf of america|sabine pass"),
+    ("nyc", "New York e New Jersey", -74.05, 40.65, r"port of new york|new jersey port|port newark"),
+    ("jebelali", "Jebel Ali", 55.05, 25.0, r"jebel ali"),
+    ("santos", "Santos", -46.3, -23.98, r"\bsantos\b"),
+]
+NEWS_COUNTRIES = [  # (iso, English pattern); the place is the country's middle on the map
+    ("CHN", r"china|chinese|beijing"), ("USA", r"\bUS\b|\bU\.S\.|(?i:united states|american|washington|trump)"), ("IRN", r"\biran"), ("SAU", r"saudi"),
+    ("QAT", r"qatar"), ("ARE", r"\buae\b|emirat|dubai|abu dhabi"), ("RUS", r"russia|moscow|kremlin"), ("UKR", r"ukrain|kyiv"), ("IND", r"\bindia"),
+    ("JPN", r"japan"), ("KOR", r"south korea|korean|seoul"), ("TWN", r"taiwan"), ("DEU", r"german"), ("GBR", r"\bu\.?k\.?\b|britain|british"),
+    ("FRA", r"\bfrance|french"), ("ITA", r"\bital"), ("ESP", r"\bspain|spanish"), ("GRC", r"greece|greek"), ("NLD", r"netherlands|dutch"),
+    ("NOR", r"norw"), ("TUR", r"turkey|türkiye|turkish"), ("EGY", r"egypt"), ("ISR", r"israel"), ("IRQ", r"\biraq"), ("KWT", r"kuwait"),
+    ("OMN", r"\boman\b"), ("YEM", r"yemen"), ("LBY", r"libya"), ("NGA", r"nigeria"), ("ZAF", r"south africa"), ("BRA", r"brazil"), ("ARG", r"argentin"),
+    ("CHL", r"chile"), ("PER", r"\bperu"), ("MEX", r"mexic"), ("CAN", r"canad"), ("VEN", r"venezuel"), ("AUS", r"australia"), ("IDN", r"indonesia"),
+    ("MYS", r"malaysia"), ("VNM", r"vietnam"), ("THA", r"thailand|thai\b"), ("PHL", r"philippin"), ("PAK", r"pakistan"), ("BGD", r"bangladesh"),
+    ("KAZ", r"kazakh"),
+]
+NEWS_HOURS = 96
+_FILES = {}  # raw file -> its trade rows
+
+
+def _middles():
+    """A point inside each country: the middle of its biggest ring's bounding box."""
+    out = {}
+    for c in json.loads(WORLD.read_text()):
+        ring = max((r for poly in c["rings"] for r in ([poly] if isinstance(poly[0][0], (int, float)) else poly)), key=len, default=None)
+        if ring:
+            xs, ys = [p[0] for p in ring], [p[1] for p in ring]
+            out[c["iso"]] = (c["name"], round((min(xs) + max(xs)) / 2, 2), round((min(ys) + max(ys)) / 2, 2))
+    return out
+
+
+def _feed_rows(body):
+    """(time, url, title, summary) from RSS or Atom."""
+    from . import texts as T
+    out = []
+    for el in ET.fromstring(body).iter():
+        if T.local(el.tag) not in ("item", "entry"):
+            continue
+        f = {}
+        for c in el:
+            name = T.local(c.tag)
+            if name == "link":
+                f.setdefault("link", (c.text or "").strip() or c.get("href", ""))
+            elif name not in f:
+                f[name] = c.text or ""
+        out.append((T.parse_time(f.get("pubDate") or f.get("published") or f.get("updated") or f.get("date")), f.get("link", ""),
+                    T.clean(f.get("title", "")), T.clean(f.get("description") or f.get("summary") or "")[:300]))
+    return out
+
+
+def news(root=None, now=None, hours=NEWS_HOURS):
+    """Headlines on sea trade of the last `hours`, newest first, each with its theme and places; and the places with their count."""
+    from .recorder import BASE
+    root = Path(root or os.environ.get("BZD_DATA", BASE / "data")) / "raw"
+    now = now or datetime.now(timezone.utc)
+    start = now - timedelta(hours=hours)
+    days = {(now - timedelta(days=d)).strftime("%Y-%m-%d") for d in range(hours // 24 + 2)}
+    middles, seen, items, used = _middles(), set(), [], set()
+    places = [(k, n, lon, lat, re.compile(p, re.I)) for k, n, lon, lat, p in NEWS_PLACES]
+    countries = [(iso, re.compile(p, 0 if iso == "USA" else re.I)) for iso, p in NEWS_COUNTRIES]
+    themes = [(k, re.compile(p, re.I)) for k, _, p in NEWS_THEMES]
+    for job_dir in sorted(root.iterdir()) if root.exists() else []:
+        job = job_dir.name
+        shipping = job.startswith(NEWS_SHIPPING)
+        if not (shipping or job.startswith(NEWS_GENERAL)):
+            continue
+        # A feed answer holds its latest items, often days of them: the last 6 answers and 4 a day are enough
+        per_day = [sorted(d.glob("*.gz")) for d in sorted(job_dir.iterdir()) if d.name in days]
+        files = [f for day in per_day for f in day[::max(1, len(day) // 4)]] + (per_day[-1][-6:] if per_day else [])
+        for path in sorted(set(files), key=lambda p: (p.parent.name, p.name), reverse=True):
+            used.add(path)
+            if path not in _FILES:  # a saved answer never changes: parse it once per process
+                try:
+                    _FILES[path] = [r for r in _feed_rows(gzip.open(path).read()) if r[0] and r[2] and (shipping or TRADE.search(r[2]))]
+                except Exception:  # one malformed response must not stop the others
+                    _FILES[path] = []
+            rows = _FILES[path]
+            for t, url, title, _ in rows:
+                if not title or t is None or not (start <= t <= now):
+                    continue
+                pub = None
+                if job.startswith("news_gnews_") and " - " in title:
+                    title, pub = title.rsplit(" - ", 1)
+                key = re.sub(r"[^a-z0-9]", "", title.lower())[:70]
+                if key in seen or not (shipping or TRADE.search(title)):
+                    continue
+                seen.add(key)
+                where = [(k, n, lon, lat) for k, n, lon, lat, p in places if p.search(title)]
+                for iso, p in countries:
+                    if iso in middles and p.search(title):
+                        where.append((iso, *middles[iso]))
+                theme = next((k for k, p in themes if p.search(title)), "altro")
+                items.append({"time": t.isoformat(timespec="minutes"), "title": title[:240], "pub": pub or SOURCE_NAMES.get(job, job.removeprefix("news_")),
+                              "url": url if url.startswith(("https://", "http://")) else None, "theme": theme, "places": [w[0] for w in where[:4]]})
+    for path in set(_FILES) - used:
+        del _FILES[path]
+    items.sort(key=lambda x: x["time"], reverse=True)
+    counts = {}
+    for it in items:
+        for k in it["places"]:
+            counts[k] = counts.get(k, 0) + 1
+    where = {**{k: (n, lon, lat) for k, n, lon, lat, _ in NEWS_PLACES}, **middles}
+    pts = sorted(({"key": k, "name": where[k][0], "lon": where[k][1], "lat": where[k][2], "n": n,
+                   "themes": sorted({it["theme"] for it in items if k in it["places"]})} for k, n in counts.items()), key=lambda p: -p["n"])
+    return {"items": items[:300], "places": pts, "hours": hours, "themes": [[k, n] for k, n, _ in NEWS_THEMES] + [["altro", "Altro"]]}
+
+
+SOURCE_NAMES = {"news_gcaptain": "gCaptain", "news_splash247": "Splash247", "news_hellenicshipping": "Hellenic Shipping News", "news_loadstar": "The Loadstar",
+                "news_oilprice": "OilPrice", "news_zerohedge": "ZeroHedge", "news_marketwatch": "MarketWatch", "news_wsj_markets": "WSJ", "news_investing": "Investing.com"}
 
 
 def view():

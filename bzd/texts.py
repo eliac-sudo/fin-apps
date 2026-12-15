@@ -12,7 +12,9 @@ from .telegram import parse_page
 
 MAX_CHARS = 600  # per text, so one long post can't dominate the prompt
 FILES_PER_JOB = 12
-SKIP_JOBS = ("news_gdelt_tone", "soc_tg_binanceliquidations", "soc_tg_hyperliquidliquidations")  # numbers, not readable text
+# Numbers, not readable text; and the sea-trade news, which only MAP reads (bzd/jobs.py#trade_news_jobs)
+SKIP_JOBS = ("news_gdelt_tone", "soc_tg_binanceliquidations", "soc_tg_hyperliquidliquidations",
+             "news_gcaptain", "news_splash247", "news_hellenicshipping", "news_loadstar", "news_gnews_trade_")
 TOPICS = {
     "crypto": r"crypto|bitcoin|btc|ethereum|\beth\b|solana|altcoin|stablecoin|liquidat|binance|hyperliquid|funding",
     "equities": r"stock|s&p|nasdaq|russell|equit|wall street|\bfed\b|powell|earnings|recession",
