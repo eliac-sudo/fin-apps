@@ -1,0 +1,56 @@
+{
+  "version": "v26",
+  "frozen_on": "2026-12-15",
+  "question": "When fewer ships go through a major chokepoint, or the news reports grave facts there, do the shares of the shipping companies that carry those goods beat the market in the weeks after?",
+  "origin": "Asked by the user on 15 Dec 2026 ('cerchiamo altre teorie da testare') after the map's news got a weight and the goods they touch. Already seen before freezing: the start date and the last date of each Yahoo series below (no price, no return); PortWatch's daily chokepoint series downloaded (only its row count and date range looked at, no episode and no level). General knowledge of the big episodes is there: COVID 2020, Panama drought 2023, Red Sea attacks from Nov 2023, the Hormuz war of 2026, and that container lines' shares rose in Dec 2023 - Jan 2024. The historical part is therefore exploratory with frozen rules; the decision rests on the forward test.",
+  "data": {
+    "transits": "IMF PortWatch Daily_Chokepoints_Data, n_total (all ships) per chokepoint per day, from 2019-01-01, saved by bzd/stretti.py",
+    "prices": "Yahoo daily adjusted closes (bzd/v17.py yahoo_daily)",
+    "news": "the map's grouped headlines (bzd/mappa.py news), grave level only, forward only: the app's feeds have no usable history"
+  },
+  "baskets": {
+    "petroliere": ["FRO", "DHT", "INSW"],
+    "container": ["MAERSK-B.CO", "HLAG.DE", "ZIM"],
+    "rinfuse": ["SBLK", "GNK", "BDRY"],
+    "benchmark": "SPY",
+    "rule": "equal weight of the members with a close on both the entry and the exit date"
+  },
+  "chokepoints": {
+    "Strait of Hormuz": "petroliere",
+    "Bab el-Mandeb Strait": "container",
+    "Suez Canal": "container",
+    "Panama Canal": "container",
+    "Malacca Strait": "container",
+    "Bosporus Strait": "rinfuse"
+  },
+  "transit_event": {
+    "drop": "the mean of n_total over the 7 days ending on day t is at most 0.80 times the mean over the 90 days ending 8 days before t (days t-97 .. t-8)",
+    "minimum": "that 90-day mean is at least 10 ships a day",
+    "cooldown": "no other event at the same chokepoint in the 120 days before",
+    "known": "PortWatch publishes with a lag of about 4 days: the event is known 7 calendar days after t",
+    "entry": "the first close on or after t + 7 days, for each share and the benchmark",
+    "exit_main": "the first close on or after entry date + 28 calendar days",
+    "outcome": "basket return minus SPY return between the same entry and exit dates"
+  },
+  "historical": {
+    "window": "event days t from 2019-04-08 (the first day with 97 days before it) to 2026-11-01 (so the 28-day exit falls before the run)",
+    "H1": {"name": "Meno navi, armatori sopra il mercato", "test": "mean outcome over the events > 0, one-sided t-test, alpha 0.05; needs at least 6 events, else not judgeable"},
+    "H2": {"name": "Più del solito", "test": "the events' mean outcome is above the mean of 10,000 random sets of the same size, each date drawn from all eligible days (same window, same chokepoint and basket as the event it replaces, seed 26); p < 0.05"},
+    "verdict": "the theory holds on history only if H1 and H2 both hold",
+    "descriptive": ["5-day (entry + 7 calendar days) and 60-day (entry + 84 calendar days) horizons", "drop thresholds 0.70 and 0.90", "the outcome of all three baskets and of Brent (BZ=F) for every event", "by chokepoint", "the events listed with dates"]
+  },
+  "forward": {
+    "transits": "the same transit rule on PortWatch days after 2026-12-15",
+    "news": {
+      "places": {"hormuz": "petroliere", "redsea": "container", "suez": "container", "panama": "container", "malacca": "container", "taiwan": "container", "bosforo": "rinfuse", "marnero": "rinfuse"},
+      "event": "at least 3 new grave stories at the place in 24 hours (a story counts from the first time the service sees it), no other news event at the same place in the 7 days before",
+      "entry": "the first close on or after the day after the event",
+      "exit": "the first close on or after entry date + 7 calendar days",
+      "outcome": "basket return minus SPY return"
+    },
+    "log": "python -m bzd.v26 registra every 6 hours (timer bzd-stretti) writes the grave stories and the events to data/v26/",
+    "looks": ["2027-06-30: informative only, each part with at least 10 events", "2027-12-31: final"],
+    "decision": "a part holds if its mean outcome is > 0 with one-sided p < 0.05 and at least 10 events. Even then it is information for the map tab, never a trade signal"
+  },
+  "run": "python -m bzd.v26 storico --confirm, once"
+}
