@@ -56,7 +56,41 @@ def test_news_keeps_trade_headlines_and_places_them(tmp_path):
     assert deal["theme"] == "dazi" and deal["places"] == ["USA", "IND"] and deal["url"] is None and deal["pub"] == "Reuters"
     assert hormuz["theme"] == "attacchi" and hormuz["places"][:2] == ["hormuz", "IRN"]
     p = {x["key"]: x for x in n["places"]}
-    assert p["hormuz"]["n"] == 1 and p["hormuz"]["name"] == "Stretto di Hormuz" and -180 <= p["IND"]["lon"] <= 180
+    # only grave facts reach the map, and a strait takes the story instead of the countries it names
+    assert list(p) == ["hormuz"] and p["hormuz"]["n"] == 1 and p["hormuz"]["name"] == "Stretto di Hormuz" and -180 <= p["hormuz"]["lon"] <= 180
+    assert hormuz["level"] == 3 and deal["level"] == 1 and "petrolio" in hormuz["goods"] and p["hormuz"]["goods"]
+    assert dict(n["names"])["IND"] == "India"
+
+
+def test_news_levels_drop_noise_and_keep_crises():
+    assert M.level("Drone hits tanker near Iraq's Basra oil port, officials say") == 3
+    assert M.level("Russia Bans LPG Exports as Fuel Crisis Deepens") == 3
+    assert M.level("Dockworkers and tally clerks call 24-hour strike at Cyprus ports on 18 December") == 3
+    assert M.level("Panama Canal faces another squeeze: shallower draft limit begins December 27") == 3
+    assert M.level("Trump's 50% tariffs on Canada take effect as Carney vows to retaliate") == 2
+    assert M.level("Fresh Hormuz Attacks Shrugged Off As Glut-Wary Traders Keep Oil Near 4-Month Lows") == 2  # market story, not a new event
+    assert M.level("Red Sea shipping grows but remains below pre-2023 Houthi attack levels") == 2
+    assert M.level("India, US agree to trade deal") == 1
+    for noise in ("Belships builds up Japanese bulker orderbook", "Indian shares end muted as investors assess US trade deal",
+                  "Cyberattacks on Maritime Infrastructure and the Potential for Cascading Effects", "Selfless acts of courage honoured at IMO Bravery Awards",
+                  "Banchero Costa Weekly Market Report, Week 50 2026"):
+        assert M.level(noise) == 0, noise
+
+
+def test_news_goods_from_words_else_from_the_place():
+    assert M.goods("Qatari LNG tanker damaged in Hormuz", ["hormuz"]) == ["petrolio", "gas"]
+    assert M.goods("Wheat shipments halted", []) == ["cereali"]
+    assert M.goods("Ship traffic nears halt", ["taiwan"]) == ["chip", "container"]
+    assert M.goods("Ship traffic nears halt", []) == []
+
+
+def test_news_group_merges_the_same_fact():
+    it = lambda title, t, pub, places=(): {"title": title, "time": t, "pub": pub, "places": list(places), "level": M.level(title), "goods": M.goods(title, places), "theme": "attacchi"}
+    items = [it("Qatari LNG carrier struck by unidentified object in Strait of Hormuz", "2026-12-15T10:00+00:00", "Al Jazeera", ["hormuz", "QAT"]),
+             it("Qatar LNG carrier hit by unidentified object in Strait of Hormuz", "2026-12-15T09:00+00:00", "Reuters", ["hormuz", "QAT"]),
+             it("India, US agree to trade deal", "2026-12-15T08:00+00:00", "Reuters", ["USA", "IND"])]
+    g = M.group(items)
+    assert len(g) == 2 and g[0]["n"] == 2 and g[0]["pubs"] == ["Al Jazeera", "Reuters"] and g[1]["n"] == 1
 
 
 def test_trade_news_stay_out_of_the_sentiment():
