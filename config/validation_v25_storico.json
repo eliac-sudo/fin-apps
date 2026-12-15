@@ -1,0 +1,3469 @@
+{
+ "version": "v25",
+ "run_at": "2026-12-15T20:28:16+00:00",
+ "config_sha256": "c58de45a2c8dde855041a0ac0f06f3812080876bcef1fe54cc92785ef088bddb",
+ "window": [
+  "2025-01-01",
+  "2026-11-30"
+ ],
+ "pairs": [
+  "ETH/AUD",
+  "ETH/CAD",
+  "ETH/CHF",
+  "ETH/EUR",
+  "ETH/GBP",
+  "ETH/JPY",
+  "SOL/AUD",
+  "SOL/CAD",
+  "SOL/EUR",
+  "SOL/GBP",
+  "XBT/AUD",
+  "XBT/CAD",
+  "XBT/CHF",
+  "XBT/EUR",
+  "XBT/GBP",
+  "XBT/JPY",
+  "XRP/AUD",
+  "XRP/CAD",
+  "XRP/EUR",
+  "XRP/GBP",
+  "AUD/USD",
+  "EUR/USD",
+  "GBP/USD",
+  "USD/CAD",
+  "USD/CHF",
+  "USD/JPY",
+  "USDC/AUD",
+  "USDC/CAD",
+  "USDC/CHF",
+  "USDC/EUR",
+  "USDC/GBP",
+  "USDT/AUD",
+  "USDT/CAD",
+  "USDT/CHF",
+  "USDT/EUR",
+  "USDT/GBP",
+  "USDT/JPY"
+ ],
+ "screened_pair_days": 454,
+ "results": {
+  "0.03": {
+   "fills": 771,
+   "pair_days": 259,
+   "usd_filled": 469720,
+   "mean_net": 0.019238723593677683,
+   "pnl": 9002.43,
+   "pnl_without_cad": 7167.59,
+   "pnl_cad_episode": 1834.85,
+   "annual_on_capital_without_cad": 0.1013692148754703,
+   "t_p_all": [
+    190.47815858692138,
+    7.908884045828064e-280
+   ],
+   "t_p_without_cad": [
+    180.60105676896472,
+    4.3181333249049515e-262
+   ],
+   "moved_against": 132,
+   "by_kind": {
+    "coin": 2942.55,
+    "fiat": 2725.06,
+    "stable": 3334.83
+   },
+   "by_quote": {
+    "AUD": 931.0,
+    "CAD": 3306.38,
+    "CHF": 1159.56,
+    "EUR": 981.87,
+    "GBP": 378.33,
+    "JPY": 1310.06,
+    "USD": 935.23
+   },
+   "by_pair": [
+    {
+     "pair": "AUD/USD",
+     "fills": 90,
+     "pnl": 784.47
+    },
+    {
+     "pair": "USD/JPY",
+     "fills": 104,
+     "pnl": 756.51
+    },
+    {
+     "pair": "XBT/CAD",
+     "fills": 38,
+     "pnl": 650.02
+    },
+    {
+     "pair": "XRP/CAD",
+     "fills": 52,
+     "pnl": 584.94
+    },
+    {
+     "pair": "USD/CAD",
+     "fills": 35,
+     "pnl": 578.8
+    },
+    {
+     "pair": "USDC/CAD",
+     "fills": 33,
+     "pnl": 523.64
+    },
+    {
+     "pair": "USDC/EUR",
+     "fills": 25,
+     "pnl": 471.13
+    },
+    {
+     "pair": "USDT/EUR",
+     "fills": 26,
+     "pnl": 470.37
+    },
+    {
+     "pair": "USD/CHF",
+     "fills": 39,
+     "pnl": 454.52
+    },
+    {
+     "pair": "ETH/CAD",
+     "fills": 32,
+     "pnl": 369.21
+    },
+    {
+     "pair": "USDT/JPY",
+     "fills": 49,
+     "pnl": 344.14
+    },
+    {
+     "pair": "USDT/AUD",
+     "fills": 28,
+     "pnl": 338.43
+    },
+    {
+     "pair": "USDT/CHF",
+     "fills": 31,
+     "pnl": 311.2
+    },
+    {
+     "pair": "USDT/CAD",
+     "fills": 23,
+     "pnl": 301.85
+    },
+    {
+     "pair": "SOL/AUD",
+     "fills": 17,
+     "pnl": 301.36
+    },
+    {
+     "pair": "SOL/CAD",
+     "fills": 31,
+     "pnl": 297.91
+    },
+    {
+     "pair": "USDC/CHF",
+     "fills": 32,
+     "pnl": 281.35
+    },
+    {
+     "pair": "USDC/AUD",
+     "fills": 23,
+     "pnl": 179.67
+    },
+    {
+     "pair": "XBT/JPY",
+     "fills": 11,
+     "pnl": 173.4
+    },
+    {
+     "pair": "XRP/GBP",
+     "fills": 7,
+     "pnl": 122.86
+    },
+    {
+     "pair": "USDC/GBP",
+     "fills": 5,
+     "pnl": 94.22
+    },
+    {
+     "pair": "EUR/USD",
+     "fills": 4,
+     "pnl": 75.38
+    },
+    {
+     "pair": "GBP/USD",
+     "fills": 4,
+     "pnl": 75.38
+    },
+    {
+     "pair": "ETH/GBP",
+     "fills": 5,
+     "pnl": 75.37
+    },
+    {
+     "pair": "XBT/CHF",
+     "fills": 4,
+     "pnl": 73.58
+    },
+    {
+     "pair": "XBT/GBP",
+     "fills": 4,
+     "pnl": 67.03
+    },
+    {
+     "pair": "XRP/AUD",
+     "fills": 3,
+     "pnl": 53.9
+    },
+    {
+     "pair": "ETH/CHF",
+     "fills": 2,
+     "pnl": 38.92
+    },
+    {
+     "pair": "ETH/AUD",
+     "fills": 2,
+     "pnl": 38.38
+    },
+    {
+     "pair": "ETH/JPY",
+     "fills": 8,
+     "pnl": 36.01
+    },
+    {
+     "pair": "ETH/EUR",
+     "fills": 1,
+     "pnl": 22.16
+    },
+    {
+     "pair": "XBT/AUD",
+     "fills": 1,
+     "pnl": 19.27
+    },
+    {
+     "pair": "USDT/GBP",
+     "fills": 1,
+     "pnl": 18.84
+    },
+    {
+     "pair": "XBT/EUR",
+     "fills": 1,
+     "pnl": 18.23
+    }
+   ]
+  },
+  "0.05": {
+   "fills": 236,
+   "pair_days": 101,
+   "usd_filled": 177109,
+   "mean_net": 0.040426862620868344,
+   "pnl": 7138.21,
+   "pnl_without_cad": 3720.46,
+   "pnl_cad_episode": 3417.76,
+   "annual_on_capital_without_cad": 0.05261741479463567,
+   "t_p_all": [
+    135.58768078005562,
+    1.8245620587341922e-115
+   ],
+   "t_p_without_cad": [
+    117.05028319119968,
+    6.611080037828613e-97
+   ],
+   "moved_against": 82,
+   "by_kind": {
+    "coin": 4384.87,
+    "fiat": 1390.4,
+    "stable": 1362.95
+   },
+   "by_quote": {
+    "AUD": 696.69,
+    "CAD": 4829.08,
+    "CHF": 439.05,
+    "EUR": 42.39,
+    "GBP": 294.99,
+    "JPY": 396.94,
+    "USD": 439.08
+   },
+   "by_pair": [
+    {
+     "pair": "XBT/CAD",
+     "fills": 26,
+     "pnl": 909.23
+    },
+    {
+     "pair": "XRP/CAD",
+     "fills": 30,
+     "pnl": 873.95
+    },
+    {
+     "pair": "USD/CAD",
+     "fills": 20,
+     "pnl": 742.48
+    },
+    {
+     "pair": "ETH/CAD",
+     "fills": 24,
+     "pnl": 722.22
+    },
+    {
+     "pair": "USDC/CAD",
+     "fills": 19,
+     "pnl": 553.18
+    },
+    {
+     "pair": "USDT/CAD",
+     "fills": 19,
+     "pnl": 545.61
+    },
+    {
+     "pair": "SOL/AUD",
+     "fills": 14,
+     "pnl": 539.41
+    },
+    {
+     "pair": "SOL/CAD",
+     "fills": 21,
+     "pnl": 482.41
+    },
+    {
+     "pair": "AUD/USD",
+     "fills": 14,
+     "pnl": 274.19
+    },
+    {
+     "pair": "XBT/JPY",
+     "fills": 5,
+     "pnl": 193.89
+    },
+    {
+     "pair": "XRP/GBP",
+     "fills": 4,
+     "pnl": 150.51
+    },
+    {
+     "pair": "USD/JPY",
+     "fills": 5,
+     "pnl": 145.14
+    },
+    {
+     "pair": "EUR/USD",
+     "fills": 3,
+     "pnl": 117.23
+    },
+    {
+     "pair": "XBT/CHF",
+     "fills": 3,
+     "pnl": 114.6
+    },
+    {
+     "pair": "USDT/CHF",
+     "fills": 4,
+     "pnl": 102.27
+    },
+    {
+     "pair": "ETH/CHF",
+     "fills": 2,
+     "pnl": 79.38
+    },
+    {
+     "pair": "USDC/CHF",
+     "fills": 3,
+     "pnl": 79.1
+    },
+    {
+     "pair": "ETH/AUD",
+     "fills": 2,
+     "pnl": 78.84
+    },
+    {
+     "pair": "ETH/GBP",
+     "fills": 2,
+     "pnl": 68.63
+    },
+    {
+     "pair": "USD/CHF",
+     "fills": 4,
+     "pnl": 63.71
+    },
+    {
+     "pair": "ETH/JPY",
+     "fills": 4,
+     "pnl": 57.92
+    },
+    {
+     "pair": "GBP/USD",
+     "fills": 2,
+     "pnl": 47.66
+    },
+    {
+     "pair": "USDC/GBP",
+     "fills": 2,
+     "pnl": 43.71
+    },
+    {
+     "pair": "ETH/EUR",
+     "fills": 1,
+     "pnl": 42.39
+    },
+    {
+     "pair": "XRP/AUD",
+     "fills": 1,
+     "pnl": 39.36
+    },
+    {
+     "pair": "USDT/AUD",
+     "fills": 1,
+     "pnl": 39.08
+    },
+    {
+     "pair": "XBT/GBP",
+     "fills": 1,
+     "pnl": 32.14
+    }
+   ]
+  },
+  "0.1": {
+   "fills": 121,
+   "pair_days": 39,
+   "usd_filled": 87483,
+   "mean_net": 0.09947639590854318,
+   "pnl": 8710.65,
+   "pnl_without_cad": 2106.76,
+   "pnl_cad_episode": 6603.89,
+   "annual_on_capital_without_cad": 0.029795293395361147,
+   "t_p_all": [
+    82.61875297999197,
+    8.519162476235895e-45
+   ],
+   "t_p_without_cad": [
+    53.0884036088399,
+    1.062509496450126e-26
+   ],
+   "moved_against": 44,
+   "by_kind": {
+    "coin": 5376.27,
+    "fiat": 1368.09,
+    "stable": 1966.28
+   },
+   "by_quote": {
+    "AUD": 601.61,
+    "CAD": 7709.81,
+    "GBP": 171.24,
+    "JPY": 138.34,
+    "USD": 89.65
+   },
+   "by_pair": [
+    {
+     "pair": "XBT/CAD",
+     "fills": 15,
+     "pnl": 1337.95
+    },
+    {
+     "pair": "USD/CAD",
+     "fills": 16,
+     "pnl": 1229.71
+    },
+    {
+     "pair": "XRP/CAD",
+     "fills": 18,
+     "pnl": 1215.72
+    },
+    {
+     "pair": "USDC/CAD",
+     "fills": 14,
+     "pnl": 1073.57
+    },
+    {
+     "pair": "SOL/CAD",
+     "fills": 16,
+     "pnl": 1066.62
+    },
+    {
+     "pair": "ETH/CAD",
+     "fills": 16,
+     "pnl": 983.17
+    },
+    {
+     "pair": "USDT/CAD",
+     "fills": 13,
+     "pnl": 803.06
+    },
+    {
+     "pair": "SOL/AUD",
+     "fills": 4,
+     "pnl": 331.97
+    },
+    {
+     "pair": "ETH/AUD",
+     "fills": 2,
+     "pnl": 179.99
+    },
+    {
+     "pair": "USDT/AUD",
+     "fills": 1,
+     "pnl": 89.65
+    },
+    {
+     "pair": "EUR/USD",
+     "fills": 1,
+     "pnl": 89.65
+    },
+    {
+     "pair": "XBT/JPY",
+     "fills": 1,
+     "pnl": 89.6
+    },
+    {
+     "pair": "XRP/GBP",
+     "fills": 1,
+     "pnl": 88.52
+    },
+    {
+     "pair": "XBT/GBP",
+     "fills": 1,
+     "pnl": 82.71
+    },
+    {
+     "pair": "USD/JPY",
+     "fills": 1,
+     "pnl": 48.73
+    },
+    {
+     "pair": "ETH/JPY",
+     "fills": 1,
+     "pnl": 0.0
+    }
+   ]
+  },
+  "0.2": {
+   "fills": 80,
+   "pair_days": 21,
+   "usd_filled": 47964,
+   "mean_net": 0.238314919934718,
+   "pnl": 11427.2,
+   "pnl_without_cad": 1064.18,
+   "pnl_cad_episode": 10363.02,
+   "annual_on_capital_without_cad": 0.015050449178237288,
+   "t_p_all": [
+    472.076450251718,
+    2.982976681906876e-42
+   ],
+   "t_p_without_cad": [
+    185.00554980692314,
+    8.413281277995597e-13
+   ],
+   "moved_against": 24,
+   "by_kind": {
+    "coin": 6724.34,
+    "fiat": 1908.0,
+    "stable": 2794.86
+   },
+   "by_quote": {
+    "AUD": 499.56,
+    "CAD": 10554.1,
+    "GBP": 373.54,
+    "JPY": 0.0
+   },
+   "by_pair": [
+    {
+     "pair": "XBT/CAD",
+     "fills": 13,
+     "pnl": 2467.32
+    },
+    {
+     "pair": "USD/CAD",
+     "fills": 10,
+     "pnl": 1908.0
+    },
+    {
+     "pair": "USDC/CAD",
+     "fills": 10,
+     "pnl": 1546.13
+    },
+    {
+     "pair": "XRP/CAD",
+     "fills": 10,
+     "pnl": 1266.37
+    },
+    {
+     "pair": "SOL/CAD",
+     "fills": 11,
+     "pnl": 1217.51
+    },
+    {
+     "pair": "ETH/CAD",
+     "fills": 10,
+     "pnl": 1090.85
+    },
+    {
+     "pair": "USDT/CAD",
+     "fills": 10,
+     "pnl": 1057.92
+    },
+    {
+     "pair": "SOL/AUD",
+     "fills": 2,
+     "pnl": 308.76
+    },
+    {
+     "pair": "USDT/AUD",
+     "fills": 1,
+     "pnl": 190.8
+    },
+    {
+     "pair": "XRP/GBP",
+     "fills": 1,
+     "pnl": 189.67
+    },
+    {
+     "pair": "XBT/GBP",
+     "fills": 1,
+     "pnl": 183.86
+    },
+    {
+     "pair": "ETH/JPY",
+     "fills": 1,
+     "pnl": 0.0
+    }
+   ]
+  }
+ },
+ "verdict": {
+  "H1": true,
+  "H2": true
+ },
+ "fills_main": [
+  {
+   "pair": "ETH/AUD",
+   "kind": "coin",
+   "quote": "AUD",
+   "day": "2025-10-11",
+   "minute": 29336137,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04181902143543888,
+   "pnl": 39.72807036366693,
+   "moved_against": false
+  },
+  {
+   "pair": "ETH/AUD",
+   "kind": "coin",
+   "quote": "AUD",
+   "day": "2025-10-12",
+   "minute": 29337978,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.041170092643320125,
+   "pnl": 39.11158801115412,
+   "moved_against": false
+  },
+  {
+   "pair": "ETH/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2025-01-05",
+   "minute": 28934931,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04040076806194033,
+   "pnl": 38.38072965884331,
+   "moved_against": true
+  },
+  {
+   "pair": "ETH/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2025-03-04",
+   "minute": 29018374,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.03993415600535617,
+   "pnl": 37.937448205088366,
+   "moved_against": true
+  },
+  {
+   "pair": "ETH/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2025-08-11",
+   "minute": 29248135,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04054995941439461,
+   "pnl": 38.522461443674885,
+   "moved_against": true
+  },
+  {
+   "pair": "ETH/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2025-09-28",
+   "minute": 29318396,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.0415054956857764,
+   "pnl": 39.43022090148758,
+   "moved_against": false
+  },
+  {
+   "pair": "ETH/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2025-12-01",
+   "minute": 29410461,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.041063866970793964,
+   "pnl": 39.01067362225427,
+   "moved_against": true
+  },
+  {
+   "pair": "ETH/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-05-01",
+   "minute": 29626723,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.040992263339933846,
+   "pnl": 38.94265017293716,
+   "moved_against": true
+  },
+  {
+   "pair": "ETH/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-08-23",
+   "minute": 29791013,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04161703887099673,
+   "pnl": 39.53618692744689,
+   "moved_against": false
+  },
+  {
+   "pair": "ETH/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-20",
+   "minute": 29920149,
+   "k": 0.05,
+   "usd": 117.98,
+   "net": 0.040646468081507584,
+   "pnl": 4.795539416431215,
+   "moved_against": true
+  },
+  {
+   "pair": "ETH/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-20",
+   "minute": 29920212,
+   "k": 0.05,
+   "usd": 138.97,
+   "net": 0.04236434335992552,
+   "pnl": 5.887513542884856,
+   "moved_against": false
+  },
+  {
+   "pair": "ETH/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-20",
+   "minute": 29920272,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.0411186347133939,
+   "pnl": 39.0627029777242,
+   "moved_against": true
+  },
+  {
+   "pair": "ETH/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920320,
+   "k": 0.05,
+   "usd": 762.89,
+   "net": 0.0418190266389223,
+   "pnl": 31.90319975264186,
+   "moved_against": false
+  },
+  {
+   "pair": "ETH/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920380,
+   "k": 0.05,
+   "usd": 57.11,
+   "net": 0.038952996102541285,
+   "pnl": 2.224699057650513,
+   "moved_against": true
+  },
+  {
+   "pair": "ETH/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920440,
+   "k": 0.05,
+   "usd": 553.09,
+   "net": 0.041545870852913794,
+   "pnl": 22.978455564552483,
+   "moved_against": false
+  },
+  {
+   "pair": "ETH/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920500,
+   "k": 0.05,
+   "usd": 595.6,
+   "net": 0.04065084813258808,
+   "pnl": 24.211496077454033,
+   "moved_against": true
+  },
+  {
+   "pair": "ETH/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920560,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04069641080007032,
+   "pnl": 38.6615902600668,
+   "moved_against": true
+  },
+  {
+   "pair": "ETH/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920635,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.0431139359698683,
+   "pnl": 40.958239171374885,
+   "moved_against": false
+  },
+  {
+   "pair": "ETH/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920695,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.036659482263610446,
+   "pnl": 34.82650815042992,
+   "moved_against": true
+  },
+  {
+   "pair": "ETH/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920755,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04257462547627784,
+   "pnl": 40.44589420246395,
+   "moved_against": false
+  },
+  {
+   "pair": "ETH/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920815,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04323510750325406,
+   "pnl": 41.07335212809136,
+   "moved_against": false
+  },
+  {
+   "pair": "ETH/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920875,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04198098913816735,
+   "pnl": 39.881939681258984,
+   "moved_against": false
+  },
+  {
+   "pair": "ETH/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920940,
+   "k": 0.05,
+   "usd": 3.98,
+   "net": 0.041852057190533934,
+   "pnl": 0.16673182724027097,
+   "moved_against": false
+  },
+  {
+   "pair": "ETH/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29921005,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04118290617318972,
+   "pnl": 39.123760864530226,
+   "moved_against": false
+  },
+  {
+   "pair": "ETH/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29921161,
+   "k": 0.05,
+   "usd": 207.96,
+   "net": 0.043096815883564135,
+   "pnl": 8.96254217068223,
+   "moved_against": false
+  },
+  {
+   "pair": "ETH/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29921230,
+   "k": 0.05,
+   "usd": 851.37,
+   "net": 0.04145542917784713,
+   "pnl": 35.293750326320776,
+   "moved_against": false
+  },
+  {
+   "pair": "ETH/CHF",
+   "kind": "coin",
+   "quote": "CHF",
+   "day": "2025-01-21",
+   "minute": 28957850,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04037321032573067,
+   "pnl": 38.35454980944413,
+   "moved_against": true
+  },
+  {
+   "pair": "ETH/CHF",
+   "kind": "coin",
+   "quote": "CHF",
+   "day": "2026-09-23",
+   "minute": 29836213,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.043181018524174844,
+   "pnl": 41.0219675979661,
+   "moved_against": false
+  },
+  {
+   "pair": "ETH/EUR",
+   "kind": "coin",
+   "quote": "EUR",
+   "day": "2025-07-25",
+   "minute": 29223628,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.044616627881918294,
+   "pnl": 42.38579648782238,
+   "moved_against": false
+  },
+  {
+   "pair": "ETH/GBP",
+   "kind": "coin",
+   "quote": "GBP",
+   "day": "2025-03-28",
+   "minute": 29052685,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.03232112291661966,
+   "pnl": 30.705066770788676,
+   "moved_against": true
+  },
+  {
+   "pair": "ETH/GBP",
+   "kind": "coin",
+   "quote": "GBP",
+   "day": "2025-12-29",
+   "minute": 29449826,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.03992375397193555,
+   "pnl": 37.927566273338776,
+   "moved_against": true
+  },
+  {
+   "pair": "ETH/JPY",
+   "kind": "coin",
+   "quote": "JPY",
+   "day": "2025-08-01",
+   "minute": 29233452,
+   "k": 0.05,
+   "usd": 0.01,
+   "net": 0.036442082717503224,
+   "pnl": 0.0004200537206250032,
+   "moved_against": true
+  },
+  {
+   "pair": "ETH/JPY",
+   "kind": "coin",
+   "quote": "JPY",
+   "day": "2026-01-08",
+   "minute": 29464261,
+   "k": 0.05,
+   "usd": 415.18,
+   "net": 0.03800985962747701,
+   "pnl": 15.78107591733053,
+   "moved_against": true
+  },
+  {
+   "pair": "ETH/JPY",
+   "kind": "coin",
+   "quote": "JPY",
+   "day": "2026-01-25",
+   "minute": 29489704,
+   "k": 0.05,
+   "usd": 97.75,
+   "net": 0.040808402255773604,
+   "pnl": 3.9891533003243183,
+   "moved_against": true
+  },
+  {
+   "pair": "ETH/JPY",
+   "kind": "coin",
+   "quote": "JPY",
+   "day": "2026-09-17",
+   "minute": 29827046,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04015846299780386,
+   "pnl": 38.15053984791368,
+   "moved_against": true
+  },
+  {
+   "pair": "SOL/AUD",
+   "kind": "coin",
+   "quote": "AUD",
+   "day": "2025-01-09",
+   "minute": 28939968,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.03961933245118961,
+   "pnl": 37.63836582863012,
+   "moved_against": true
+  },
+  {
+   "pair": "SOL/AUD",
+   "kind": "coin",
+   "quote": "AUD",
+   "day": "2025-01-27",
+   "minute": 28965860,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.0408145894419852,
+   "pnl": 38.77385996988594,
+   "moved_against": true
+  },
+  {
+   "pair": "SOL/AUD",
+   "kind": "coin",
+   "quote": "AUD",
+   "day": "2025-03-07",
+   "minute": 29023052,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.0420810800940737,
+   "pnl": 39.977026089370014,
+   "moved_against": false
+  },
+  {
+   "pair": "SOL/AUD",
+   "kind": "coin",
+   "quote": "AUD",
+   "day": "2025-03-14",
+   "minute": 29032342,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04155142242971806,
+   "pnl": 39.473851308232156,
+   "moved_against": false
+  },
+  {
+   "pair": "SOL/AUD",
+   "kind": "coin",
+   "quote": "AUD",
+   "day": "2025-04-01",
+   "minute": 29058246,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04345124557813558,
+   "pnl": 41.2786832992288,
+   "moved_against": false
+  },
+  {
+   "pair": "SOL/AUD",
+   "kind": "coin",
+   "quote": "AUD",
+   "day": "2025-05-05",
+   "minute": 29107676,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04083832596535204,
+   "pnl": 38.79640966708443,
+   "moved_against": true
+  },
+  {
+   "pair": "SOL/AUD",
+   "kind": "coin",
+   "quote": "AUD",
+   "day": "2025-06-29",
+   "minute": 29187279,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04167843605702355,
+   "pnl": 39.59451425417237,
+   "moved_against": false
+  },
+  {
+   "pair": "SOL/AUD",
+   "kind": "coin",
+   "quote": "AUD",
+   "day": "2025-07-11",
+   "minute": 29203296,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04093973794519108,
+   "pnl": 38.892751047931526,
+   "moved_against": true
+  },
+  {
+   "pair": "SOL/AUD",
+   "kind": "coin",
+   "quote": "AUD",
+   "day": "2025-10-19",
+   "minute": 29347343,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04090498728254295,
+   "pnl": 38.8597379184158,
+   "moved_against": true
+  },
+  {
+   "pair": "SOL/AUD",
+   "kind": "coin",
+   "quote": "AUD",
+   "day": "2026-01-30",
+   "minute": 29495620,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.03317900520532098,
+   "pnl": 31.520054945054934,
+   "moved_against": true
+  },
+  {
+   "pair": "SOL/AUD",
+   "kind": "coin",
+   "quote": "AUD",
+   "day": "2026-02-11",
+   "minute": 29514133,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04086815763131575,
+   "pnl": 38.82474974974996,
+   "moved_against": true
+  },
+  {
+   "pair": "SOL/AUD",
+   "kind": "coin",
+   "quote": "AUD",
+   "day": "2026-02-26",
+   "minute": 29535004,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.040536266438066695,
+   "pnl": 38.50945311616336,
+   "moved_against": true
+  },
+  {
+   "pair": "SOL/AUD",
+   "kind": "coin",
+   "quote": "AUD",
+   "day": "2026-06-28",
+   "minute": 29710692,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.043047866655856984,
+   "pnl": 40.89547332306414,
+   "moved_against": false
+  },
+  {
+   "pair": "SOL/AUD",
+   "kind": "coin",
+   "quote": "AUD",
+   "day": "2026-09-25",
+   "minute": 29838910,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.0382884915267377,
+   "pnl": 36.374066950400824,
+   "moved_against": true
+  },
+  {
+   "pair": "SOL/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2025-01-05",
+   "minute": 28935080,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04127986476333596,
+   "pnl": 39.21587152516916,
+   "moved_against": false
+  },
+  {
+   "pair": "SOL/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2025-01-16",
+   "minute": 28951028,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04058714847114005,
+   "pnl": 38.557791047583045,
+   "moved_against": true
+  },
+  {
+   "pair": "SOL/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2025-07-18",
+   "minute": 29214166,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04018682631018018,
+   "pnl": 38.17748499467117,
+   "moved_against": true
+  },
+  {
+   "pair": "SOL/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2025-07-26",
+   "minute": 29225718,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.042885022200854175,
+   "pnl": 40.740771090811464,
+   "moved_against": false
+  },
+  {
+   "pair": "SOL/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2025-07-26",
+   "minute": 29225826,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.03859021830287952,
+   "pnl": 36.66070738773554,
+   "moved_against": true
+  },
+  {
+   "pair": "SOL/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-20",
+   "minute": 29920148,
+   "k": 0.05,
+   "usd": 4.68,
+   "net": 0.03738500355144121,
+   "pnl": 0.1749564756277273,
+   "moved_against": true
+  },
+  {
+   "pair": "SOL/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-20",
+   "minute": 29920208,
+   "k": 0.05,
+   "usd": 57.7,
+   "net": 0.04174100524868381,
+   "pnl": 2.408325484899138,
+   "moved_against": false
+  },
+  {
+   "pair": "SOL/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-20",
+   "minute": 29920277,
+   "k": 0.05,
+   "usd": 37.91,
+   "net": 0.04006908131901506,
+   "pnl": 1.5190765576687677,
+   "moved_against": true
+  },
+  {
+   "pair": "SOL/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920320,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.041742863255700494,
+   "pnl": 39.655720092915466,
+   "moved_against": false
+  },
+  {
+   "pair": "SOL/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920381,
+   "k": 0.05,
+   "usd": 6.73,
+   "net": 0.03671003842166261,
+   "pnl": 0.24689537755548072,
+   "moved_against": true
+  },
+  {
+   "pair": "SOL/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920441,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.03975698750649122,
+   "pnl": 37.76913813116665,
+   "moved_against": true
+  },
+  {
+   "pair": "SOL/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920502,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.03836473192326613,
+   "pnl": 36.44649532710282,
+   "moved_against": true
+  },
+  {
+   "pair": "SOL/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920562,
+   "k": 0.05,
+   "usd": 717.34,
+   "net": 0.036052536346898714,
+   "pnl": 25.861786934364673,
+   "moved_against": true
+  },
+  {
+   "pair": "SOL/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920635,
+   "k": 0.05,
+   "usd": 3.32,
+   "net": 0.043200555440612146,
+   "pnl": 0.1435086159818841,
+   "moved_against": false
+  },
+  {
+   "pair": "SOL/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920695,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.03726752910112559,
+   "pnl": 35.404152646069306,
+   "moved_against": true
+  },
+  {
+   "pair": "SOL/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920755,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.043924528301886825,
+   "pnl": 41.72830188679248,
+   "moved_against": false
+  },
+  {
+   "pair": "SOL/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920815,
+   "k": 0.05,
+   "usd": 134.67,
+   "net": 0.04379052944396651,
+   "pnl": 5.897445388836374,
+   "moved_against": false
+  },
+  {
+   "pair": "SOL/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920875,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04315258183118427,
+   "pnl": 40.994952739625056,
+   "moved_against": false
+  },
+  {
+   "pair": "SOL/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920940,
+   "k": 0.05,
+   "usd": 129.33,
+   "net": 0.04267797468550201,
+   "pnl": 5.51967050000003,
+   "moved_against": false
+  },
+  {
+   "pair": "SOL/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29921009,
+   "k": 0.05,
+   "usd": 53.41,
+   "net": 0.041593462044756516,
+   "pnl": 2.2216800468675024,
+   "moved_against": false
+  },
+  {
+   "pair": "SOL/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29921190,
+   "k": 0.05,
+   "usd": 317.63,
+   "net": 0.041131578947368366,
+   "pnl": 13.064546337329157,
+   "moved_against": false
+  },
+  {
+   "pair": "XBT/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-08-22",
+   "minute": 29790409,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04099044815551152,
+   "pnl": 38.94092574773594,
+   "moved_against": true
+  },
+  {
+   "pair": "XBT/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-08-23",
+   "minute": 29791034,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.03726302664003718,
+   "pnl": 35.39987530803532,
+   "moved_against": true
+  },
+  {
+   "pair": "XBT/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-08-23",
+   "minute": 29791165,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04122767185927374,
+   "pnl": 39.16628826631005,
+   "moved_against": false
+  },
+  {
+   "pair": "XBT/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-08-23",
+   "minute": 29791225,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.040927507689882806,
+   "pnl": 38.88113230538866,
+   "moved_against": true
+  },
+  {
+   "pair": "XBT/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-08-23",
+   "minute": 29791285,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04187451425048712,
+   "pnl": 39.78078853796276,
+   "moved_against": false
+  },
+  {
+   "pair": "XBT/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-08-23",
+   "minute": 29791345,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.040670095428257794,
+   "pnl": 38.6365906568449,
+   "moved_against": true
+  },
+  {
+   "pair": "XBT/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-08-23",
+   "minute": 29791465,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04007880976581031,
+   "pnl": 38.07486927751979,
+   "moved_against": true
+  },
+  {
+   "pair": "XBT/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-08-23",
+   "minute": 29791933,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04091366536100101,
+   "pnl": 38.86798209295096,
+   "moved_against": true
+  },
+  {
+   "pair": "XBT/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-20",
+   "minute": 29920084,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04190203634622909,
+   "pnl": 39.80693452891763,
+   "moved_against": false
+  },
+  {
+   "pair": "XBT/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-20",
+   "minute": 29920144,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.036409543204048614,
+   "pnl": 34.58906604384618,
+   "moved_against": true
+  },
+  {
+   "pair": "XBT/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-20",
+   "minute": 29920204,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.040366083979229764,
+   "pnl": 38.34777978026827,
+   "moved_against": true
+  },
+  {
+   "pair": "XBT/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-20",
+   "minute": 29920264,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.03994898214703342,
+   "pnl": 37.951533039681756,
+   "moved_against": true
+  },
+  {
+   "pair": "XBT/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920320,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.041063012336213525,
+   "pnl": 39.009861719402856,
+   "moved_against": true
+  },
+  {
+   "pair": "XBT/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920380,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04011954223632504,
+   "pnl": 38.11356512450879,
+   "moved_against": true
+  },
+  {
+   "pair": "XBT/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920440,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04117419716265232,
+   "pnl": 39.115487304519704,
+   "moved_against": false
+  },
+  {
+   "pair": "XBT/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920500,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04003150231929682,
+   "pnl": 38.02992720333198,
+   "moved_against": true
+  },
+  {
+   "pair": "XBT/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920560,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04133750284548328,
+   "pnl": 39.270627703209115,
+   "moved_against": false
+  },
+  {
+   "pair": "XBT/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920623,
+   "k": 0.05,
+   "usd": 564.16,
+   "net": 0.039775992544293606,
+   "pnl": 22.439825788991943,
+   "moved_against": true
+  },
+  {
+   "pair": "XBT/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920683,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04039779110898019,
+   "pnl": 38.37790155353118,
+   "moved_against": true
+  },
+  {
+   "pair": "XBT/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920743,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.043272141090505103,
+   "pnl": 41.10853403597985,
+   "moved_against": false
+  },
+  {
+   "pair": "XBT/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920803,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04072327444909869,
+   "pnl": 38.68711072664376,
+   "moved_against": true
+  },
+  {
+   "pair": "XBT/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920863,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04149278343459069,
+   "pnl": 39.418144262861155,
+   "moved_against": false
+  },
+  {
+   "pair": "XBT/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920923,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04083552296543187,
+   "pnl": 38.793746817160276,
+   "moved_against": true
+  },
+  {
+   "pair": "XBT/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29921005,
+   "k": 0.05,
+   "usd": 0.01,
+   "net": 0.041040703012956994,
+   "pnl": 0.0006096768019649989,
+   "moved_against": true
+  },
+  {
+   "pair": "XBT/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29921137,
+   "k": 0.05,
+   "usd": 3.4,
+   "net": 0.0453864723669007,
+   "pnl": 0.1542569347138646,
+   "moved_against": false
+  },
+  {
+   "pair": "XBT/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29921202,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04027638324702128,
+   "pnl": 38.26256408467022,
+   "moved_against": true
+  },
+  {
+   "pair": "XBT/CHF",
+   "kind": "coin",
+   "quote": "CHF",
+   "day": "2025-03-24",
+   "minute": 29046270,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04017324202093138,
+   "pnl": 38.164579919884815,
+   "moved_against": true
+  },
+  {
+   "pair": "XBT/CHF",
+   "kind": "coin",
+   "quote": "CHF",
+   "day": "2026-08-20",
+   "minute": 29786697,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04115202443578132,
+   "pnl": 39.09442321399226,
+   "moved_against": false
+  },
+  {
+   "pair": "XBT/CHF",
+   "kind": "coin",
+   "quote": "CHF",
+   "day": "2026-08-21",
+   "minute": 29788325,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.039303155166318174,
+   "pnl": 37.33799740800226,
+   "moved_against": true
+  },
+  {
+   "pair": "XBT/GBP",
+   "kind": "coin",
+   "quote": "GBP",
+   "day": "2025-02-25",
+   "minute": 29007805,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.03382995251595029,
+   "pnl": 32.13845489015278,
+   "moved_against": true
+  },
+  {
+   "pair": "XBT/JPY",
+   "kind": "coin",
+   "quote": "JPY",
+   "day": "2025-05-09",
+   "minute": 29113168,
+   "k": 0.05,
+   "usd": 849.21,
+   "net": 0.042504468821487354,
+   "pnl": 36.095312522359045,
+   "moved_against": false
+  },
+  {
+   "pair": "XBT/JPY",
+   "kind": "coin",
+   "quote": "JPY",
+   "day": "2025-07-21",
+   "minute": 29218787,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04094792067390747,
+   "pnl": 38.9005246402121,
+   "moved_against": true
+  },
+  {
+   "pair": "XBT/JPY",
+   "kind": "coin",
+   "quote": "JPY",
+   "day": "2026-09-22",
+   "minute": 29834619,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.0410821711134058,
+   "pnl": 39.0280625577355,
+   "moved_against": true
+  },
+  {
+   "pair": "XBT/JPY",
+   "kind": "coin",
+   "quote": "JPY",
+   "day": "2026-10-30",
+   "minute": 29889215,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04118811060031542,
+   "pnl": 39.12870507029965,
+   "moved_against": false
+  },
+  {
+   "pair": "XBT/JPY",
+   "kind": "coin",
+   "quote": "JPY",
+   "day": "2026-11-16",
+   "minute": 29913439,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.042878378378378226,
+   "pnl": 40.734459459459316,
+   "moved_against": false
+  },
+  {
+   "pair": "XRP/AUD",
+   "kind": "coin",
+   "quote": "AUD",
+   "day": "2025-01-23",
+   "minute": 28961218,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.041435310286874374,
+   "pnl": 39.36354477253066,
+   "moved_against": false
+  },
+  {
+   "pair": "XRP/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2025-01-08",
+   "minute": 28939331,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.039672314097638564,
+   "pnl": 37.688698392756635,
+   "moved_against": true
+  },
+  {
+   "pair": "XRP/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2025-02-02",
+   "minute": 28975326,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.033206469222816296,
+   "pnl": 31.54614576167548,
+   "moved_against": true
+  },
+  {
+   "pair": "XRP/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2025-03-12",
+   "minute": 29029446,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04357822057193868,
+   "pnl": 41.39930954334174,
+   "moved_against": false
+  },
+  {
+   "pair": "XRP/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2025-04-03",
+   "minute": 29061421,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04460861180800364,
+   "pnl": 42.37818121760346,
+   "moved_against": false
+  },
+  {
+   "pair": "XRP/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-08-22",
+   "minute": 29789590,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": -0.013836127525078946,
+   "pnl": -13.144321148824996,
+   "moved_against": true
+  },
+  {
+   "pair": "XRP/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-08-22",
+   "minute": 29789931,
+   "k": 0.05,
+   "usd": 611.55,
+   "net": 0.0407073303093833,
+   "pnl": 24.894662182072594,
+   "moved_against": true
+  },
+  {
+   "pair": "XRP/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-08-22",
+   "minute": 29790174,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.03734696703384717,
+   "pnl": 35.47961868215481,
+   "moved_against": true
+  },
+  {
+   "pair": "XRP/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-08-23",
+   "minute": 29790780,
+   "k": 0.05,
+   "usd": 607.8,
+   "net": 0.03431662917285279,
+   "pnl": 20.85773442280654,
+   "moved_against": true
+  },
+  {
+   "pair": "XRP/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-08-23",
+   "minute": 29791230,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04027699678463466,
+   "pnl": 38.26314694540292,
+   "moved_against": true
+  },
+  {
+   "pair": "XRP/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-08-23",
+   "minute": 29791407,
+   "k": 0.05,
+   "usd": 148.73,
+   "net": 0.03782959108041746,
+   "pnl": 5.626251055867777,
+   "moved_against": true
+  },
+  {
+   "pair": "XRP/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-08-23",
+   "minute": 29791602,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.01819902742637065,
+   "pnl": 17.289076055052117,
+   "moved_against": true
+  },
+  {
+   "pair": "XRP/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-08-23",
+   "minute": 29791942,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.03854577570602909,
+   "pnl": 36.61848692072763,
+   "moved_against": true
+  },
+  {
+   "pair": "XRP/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-08-25",
+   "minute": 29794868,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.029333076844157157,
+   "pnl": 27.866423001949297,
+   "moved_against": true
+  },
+  {
+   "pair": "XRP/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-20",
+   "minute": 29920086,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.03843071702012753,
+   "pnl": 36.50918116912115,
+   "moved_against": true
+  },
+  {
+   "pair": "XRP/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-20",
+   "minute": 29920148,
+   "k": 0.05,
+   "usd": 43.51,
+   "net": 0.040064121571534564,
+   "pnl": 1.7432698696604667,
+   "moved_against": true
+  },
+  {
+   "pair": "XRP/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-20",
+   "minute": 29920210,
+   "k": 0.05,
+   "usd": 375.37,
+   "net": 0.041131578947368366,
+   "pnl": 15.43957853131042,
+   "moved_against": false
+  },
+  {
+   "pair": "XRP/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-20",
+   "minute": 29920270,
+   "k": 0.05,
+   "usd": 519.51,
+   "net": 0.04251510347610517,
+   "pnl": 22.08688878409844,
+   "moved_against": false
+  },
+  {
+   "pair": "XRP/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920320,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.041940673166390344,
+   "pnl": 39.84363950807083,
+   "moved_against": false
+  },
+  {
+   "pair": "XRP/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920381,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.03627807951649882,
+   "pnl": 34.46417554067388,
+   "moved_against": true
+  },
+  {
+   "pair": "XRP/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920441,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.03940065659654508,
+   "pnl": 37.43062376671783,
+   "moved_against": true
+  },
+  {
+   "pair": "XRP/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920501,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04101464586816979,
+   "pnl": 38.9639135747613,
+   "moved_against": true
+  },
+  {
+   "pair": "XRP/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920561,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.03993838967175363,
+   "pnl": 37.94147018816595,
+   "moved_against": true
+  },
+  {
+   "pair": "XRP/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920636,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.041730209281164735,
+   "pnl": 39.6436988171065,
+   "moved_against": false
+  },
+  {
+   "pair": "XRP/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920696,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.044290081088468394,
+   "pnl": 42.07557703404497,
+   "moved_against": false
+  },
+  {
+   "pair": "XRP/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920756,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04500802600743577,
+   "pnl": 42.757624707063975,
+   "moved_against": false
+  },
+  {
+   "pair": "XRP/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920816,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04243126997536513,
+   "pnl": 40.309706476596865,
+   "moved_against": false
+  },
+  {
+   "pair": "XRP/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920876,
+   "k": 0.05,
+   "usd": 480.49,
+   "net": 0.04018857193375387,
+   "pnl": 19.31009101184475,
+   "moved_against": true
+  },
+  {
+   "pair": "XRP/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920937,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04054120789916478,
+   "pnl": 38.514147504206534,
+   "moved_against": true
+  },
+  {
+   "pair": "XRP/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29921002,
+   "k": 0.05,
+   "usd": 0.23,
+   "net": 0.041014202544720504,
+   "pnl": 0.009294279592999822,
+   "moved_against": true
+  },
+  {
+   "pair": "XRP/CAD",
+   "kind": "coin",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29921161,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04226137564045336,
+   "pnl": 40.1483068584307,
+   "moved_against": false
+  },
+  {
+   "pair": "XRP/GBP",
+   "kind": "coin",
+   "quote": "GBP",
+   "day": "2025-08-23",
+   "minute": 29266085,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.041201377473921566,
+   "pnl": 39.141308600225486,
+   "moved_against": false
+  },
+  {
+   "pair": "XRP/GBP",
+   "kind": "coin",
+   "quote": "GBP",
+   "day": "2025-11-04",
+   "minute": 29371458,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04899818520381001,
+   "pnl": 46.5482759436195,
+   "moved_against": false
+  },
+  {
+   "pair": "XRP/GBP",
+   "kind": "coin",
+   "quote": "GBP",
+   "day": "2025-11-04",
+   "minute": 29371534,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.02741208973450544,
+   "pnl": 26.041485247780166,
+   "moved_against": true
+  },
+  {
+   "pair": "XRP/GBP",
+   "kind": "coin",
+   "quote": "GBP",
+   "day": "2026-08-16",
+   "minute": 29781821,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.040816451241865906,
+   "pnl": 38.77562867977261,
+   "moved_against": true
+  },
+  {
+   "pair": "AUD/USD",
+   "kind": "fiat",
+   "quote": "USD",
+   "day": "2025-02-03",
+   "minute": 28975907,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04113157894736859,
+   "pnl": 39.07500000000016,
+   "moved_against": false
+  },
+  {
+   "pair": "AUD/USD",
+   "kind": "fiat",
+   "quote": "USD",
+   "day": "2025-04-06",
+   "minute": 29066293,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.041131578947368366,
+   "pnl": 39.074999999999946,
+   "moved_against": false
+  },
+  {
+   "pair": "AUD/USD",
+   "kind": "fiat",
+   "quote": "USD",
+   "day": "2025-04-07",
+   "minute": 29066415,
+   "k": 0.05,
+   "usd": 16.15,
+   "net": 0.041131578947368366,
+   "pnl": 0.6642746836991614,
+   "moved_against": false
+  },
+  {
+   "pair": "AUD/USD",
+   "kind": "fiat",
+   "quote": "USD",
+   "day": "2025-04-07",
+   "minute": 29066919,
+   "k": 0.05,
+   "usd": 259.56,
+   "net": 0.04113157894736859,
+   "pnl": 10.675912480545948,
+   "moved_against": false
+  },
+  {
+   "pair": "AUD/USD",
+   "kind": "fiat",
+   "quote": "USD",
+   "day": "2025-04-07",
+   "minute": 29067316,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.041131578947368366,
+   "pnl": 39.074999999999946,
+   "moved_against": false
+  },
+  {
+   "pair": "AUD/USD",
+   "kind": "fiat",
+   "quote": "USD",
+   "day": "2025-04-07",
+   "minute": 29067378,
+   "k": 0.05,
+   "usd": 9.87,
+   "net": 0.04113157894736859,
+   "pnl": 0.40587665792194166,
+   "moved_against": false
+  },
+  {
+   "pair": "AUD/USD",
+   "kind": "fiat",
+   "quote": "USD",
+   "day": "2025-04-07",
+   "minute": 29067438,
+   "k": 0.05,
+   "usd": 15.62,
+   "net": 0.041131578947368366,
+   "pnl": 0.6424370399415484,
+   "moved_against": false
+  },
+  {
+   "pair": "AUD/USD",
+   "kind": "fiat",
+   "quote": "USD",
+   "day": "2025-04-07",
+   "minute": 29067539,
+   "k": 0.05,
+   "usd": 20.63,
+   "net": 0.041131578947368366,
+   "pnl": 0.8485110750612607,
+   "moved_against": false
+  },
+  {
+   "pair": "AUD/USD",
+   "kind": "fiat",
+   "quote": "USD",
+   "day": "2025-04-07",
+   "minute": 29067599,
+   "k": 0.05,
+   "usd": 37.75,
+   "net": 0.04113157894736859,
+   "pnl": 1.5529154243918428,
+   "moved_against": false
+  },
+  {
+   "pair": "AUD/USD",
+   "kind": "fiat",
+   "quote": "USD",
+   "day": "2025-04-07",
+   "minute": 29067663,
+   "k": 0.05,
+   "usd": 11.89,
+   "net": 0.041131578947368366,
+   "pnl": 0.48924051503241,
+   "moved_against": false
+  },
+  {
+   "pair": "AUD/USD",
+   "kind": "fiat",
+   "quote": "USD",
+   "day": "2025-04-07",
+   "minute": 29067727,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.041131578947368366,
+   "pnl": 39.074999999999946,
+   "moved_against": false
+  },
+  {
+   "pair": "AUD/USD",
+   "kind": "fiat",
+   "quote": "USD",
+   "day": "2025-04-07",
+   "minute": 29067791,
+   "k": 0.05,
+   "usd": 594.79,
+   "net": 0.041131578947368366,
+   "pnl": 24.464496663312584,
+   "moved_against": false
+  },
+  {
+   "pair": "AUD/USD",
+   "kind": "fiat",
+   "quote": "USD",
+   "day": "2025-05-30",
+   "minute": 29143143,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.041131578947368366,
+   "pnl": 39.074999999999946,
+   "moved_against": false
+  },
+  {
+   "pair": "AUD/USD",
+   "kind": "fiat",
+   "quote": "USD",
+   "day": "2026-03-25",
+   "minute": 29574710,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.041131578947368366,
+   "pnl": 39.07499999999995,
+   "moved_against": false
+  },
+  {
+   "pair": "EUR/USD",
+   "kind": "fiat",
+   "quote": "USD",
+   "day": "2025-10-10",
+   "minute": 29335526,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04113157894736859,
+   "pnl": 39.07500000000015,
+   "moved_against": false
+  },
+  {
+   "pair": "EUR/USD",
+   "kind": "fiat",
+   "quote": "USD",
+   "day": "2026-08-28",
+   "minute": 29798810,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04113157894736859,
+   "pnl": 39.07500000000015,
+   "moved_against": false
+  },
+  {
+   "pair": "EUR/USD",
+   "kind": "fiat",
+   "quote": "USD",
+   "day": "2026-08-28",
+   "minute": 29799127,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04113157894736859,
+   "pnl": 39.07500000000015,
+   "moved_against": false
+  },
+  {
+   "pair": "GBP/USD",
+   "kind": "fiat",
+   "quote": "USD",
+   "day": "2025-01-10",
+   "minute": 28941241,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04113157894736859,
+   "pnl": 39.07500000000016,
+   "moved_against": false
+  },
+  {
+   "pair": "GBP/USD",
+   "kind": "fiat",
+   "quote": "USD",
+   "day": "2025-10-10",
+   "minute": 29335567,
+   "k": 0.05,
+   "usd": 208.73,
+   "net": 0.04113157894736859,
+   "pnl": 8.585565362066152,
+   "moved_against": false
+  },
+  {
+   "pair": "USD/CAD",
+   "kind": "fiat",
+   "quote": "CAD",
+   "day": "2025-01-19",
+   "minute": 28954883,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.041131578947368366,
+   "pnl": 39.074999999999946,
+   "moved_against": false
+  },
+  {
+   "pair": "USD/CAD",
+   "kind": "fiat",
+   "quote": "CAD",
+   "day": "2025-02-03",
+   "minute": 28976581,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.041131578947368366,
+   "pnl": 39.074999999999946,
+   "moved_against": false
+  },
+  {
+   "pair": "USD/CAD",
+   "kind": "fiat",
+   "quote": "CAD",
+   "day": "2025-04-10",
+   "minute": 29071761,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.041131578947368366,
+   "pnl": 39.074999999999946,
+   "moved_against": false
+  },
+  {
+   "pair": "USD/CAD",
+   "kind": "fiat",
+   "quote": "CAD",
+   "day": "2025-04-22",
+   "minute": 29088004,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04113157894736859,
+   "pnl": 39.07500000000015,
+   "moved_against": false
+  },
+  {
+   "pair": "USD/CAD",
+   "kind": "fiat",
+   "quote": "CAD",
+   "day": "2026-11-20",
+   "minute": 29920148,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04113157894736859,
+   "pnl": 39.07500000000015,
+   "moved_against": false
+  },
+  {
+   "pair": "USD/CAD",
+   "kind": "fiat",
+   "quote": "CAD",
+   "day": "2026-11-20",
+   "minute": 29920208,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04113157894736859,
+   "pnl": 39.07500000000015,
+   "moved_against": false
+  },
+  {
+   "pair": "USD/CAD",
+   "kind": "fiat",
+   "quote": "CAD",
+   "day": "2026-11-20",
+   "minute": 29920268,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04113157894736859,
+   "pnl": 39.07500000000015,
+   "moved_against": false
+  },
+  {
+   "pair": "USD/CAD",
+   "kind": "fiat",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920320,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.041131578947368366,
+   "pnl": 39.074999999999946,
+   "moved_against": false
+  },
+  {
+   "pair": "USD/CAD",
+   "kind": "fiat",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920380,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.041131578947368366,
+   "pnl": 39.074999999999946,
+   "moved_against": false
+  },
+  {
+   "pair": "USD/CAD",
+   "kind": "fiat",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920440,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.041131578947368366,
+   "pnl": 39.074999999999946,
+   "moved_against": false
+  },
+  {
+   "pair": "USD/CAD",
+   "kind": "fiat",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920500,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.041131578947368366,
+   "pnl": 39.074999999999946,
+   "moved_against": false
+  },
+  {
+   "pair": "USD/CAD",
+   "kind": "fiat",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920560,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.041131578947368366,
+   "pnl": 39.074999999999946,
+   "moved_against": false
+  },
+  {
+   "pair": "USD/CAD",
+   "kind": "fiat",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920624,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.041131578947368366,
+   "pnl": 39.074999999999946,
+   "moved_against": false
+  },
+  {
+   "pair": "USD/CAD",
+   "kind": "fiat",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920684,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.041131578947368366,
+   "pnl": 39.074999999999946,
+   "moved_against": false
+  },
+  {
+   "pair": "USD/CAD",
+   "kind": "fiat",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920744,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.041131578947368366,
+   "pnl": 39.074999999999946,
+   "moved_against": false
+  },
+  {
+   "pair": "USD/CAD",
+   "kind": "fiat",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920804,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.041131578947368366,
+   "pnl": 39.074999999999946,
+   "moved_against": false
+  },
+  {
+   "pair": "USD/CAD",
+   "kind": "fiat",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920864,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.041131578947368366,
+   "pnl": 39.074999999999946,
+   "moved_against": false
+  },
+  {
+   "pair": "USD/CAD",
+   "kind": "fiat",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920924,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.041131578947368366,
+   "pnl": 39.074999999999946,
+   "moved_against": false
+  },
+  {
+   "pair": "USD/CAD",
+   "kind": "fiat",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29921153,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.041131578947368366,
+   "pnl": 39.074999999999946,
+   "moved_against": false
+  },
+  {
+   "pair": "USD/CAD",
+   "kind": "fiat",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29921213,
+   "k": 0.05,
+   "usd": 1.31,
+   "net": 0.041131578947368366,
+   "pnl": 0.05379885817424993,
+   "moved_against": false
+  },
+  {
+   "pair": "USD/CHF",
+   "kind": "fiat",
+   "quote": "CHF",
+   "day": "2025-04-11",
+   "minute": 29072642,
+   "k": 0.05,
+   "usd": 56.08,
+   "net": 0.04113157894736859,
+   "pnl": 2.306656644000009,
+   "moved_against": false
+  },
+  {
+   "pair": "USD/CHF",
+   "kind": "fiat",
+   "quote": "CHF",
+   "day": "2025-04-11",
+   "minute": 29072929,
+   "k": 0.05,
+   "usd": 17.8,
+   "net": 0.041131578947368366,
+   "pnl": 0.7322789328127489,
+   "moved_against": false
+  },
+  {
+   "pair": "USD/CHF",
+   "kind": "fiat",
+   "quote": "CHF",
+   "day": "2025-04-11",
+   "minute": 29073024,
+   "k": 0.05,
+   "usd": 525.0,
+   "net": 0.04113157894736859,
+   "pnl": 21.593895256287084,
+   "moved_against": false
+  },
+  {
+   "pair": "USD/CHF",
+   "kind": "fiat",
+   "quote": "CHF",
+   "day": "2026-09-22",
+   "minute": 29834420,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04113157894736859,
+   "pnl": 39.07500000000015,
+   "moved_against": false
+  },
+  {
+   "pair": "USD/JPY",
+   "kind": "fiat",
+   "quote": "JPY",
+   "day": "2025-01-01",
+   "minute": 28928906,
+   "k": 0.05,
+   "usd": 850.82,
+   "net": 0.04113157894736859,
+   "pnl": 34.995371291902636,
+   "moved_against": false
+  },
+  {
+   "pair": "USD/JPY",
+   "kind": "fiat",
+   "quote": "JPY",
+   "day": "2025-01-24",
+   "minute": 28961729,
+   "k": 0.05,
+   "usd": 7.3,
+   "net": 0.041131578947368366,
+   "pnl": 0.3001143847874996,
+   "moved_against": false
+  },
+  {
+   "pair": "USD/JPY",
+   "kind": "fiat",
+   "quote": "JPY",
+   "day": "2025-01-26",
+   "minute": 28965582,
+   "k": 0.05,
+   "usd": 770.48,
+   "net": 0.04113157894736859,
+   "pnl": 31.691171033718124,
+   "moved_against": false
+  },
+  {
+   "pair": "USD/JPY",
+   "kind": "fiat",
+   "quote": "JPY",
+   "day": "2025-01-31",
+   "minute": 28972082,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.041131578947368366,
+   "pnl": 39.074999999999946,
+   "moved_against": false
+  },
+  {
+   "pair": "USD/JPY",
+   "kind": "fiat",
+   "quote": "JPY",
+   "day": "2026-01-26",
+   "minute": 29490404,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.041131578947368366,
+   "pnl": 39.07499999999995,
+   "moved_against": false
+  },
+  {
+   "pair": "USDC/CAD",
+   "kind": "stable",
+   "quote": "CAD",
+   "day": "2025-02-07",
+   "minute": 28982188,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04113157894736859,
+   "pnl": 39.07500000000015,
+   "moved_against": false
+  },
+  {
+   "pair": "USDC/CAD",
+   "kind": "stable",
+   "quote": "CAD",
+   "day": "2026-08-20",
+   "minute": 29787271,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04113157894736859,
+   "pnl": 39.07500000000015,
+   "moved_against": false
+  },
+  {
+   "pair": "USDC/CAD",
+   "kind": "stable",
+   "quote": "CAD",
+   "day": "2026-11-20",
+   "minute": 29920148,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04113157894736859,
+   "pnl": 39.07500000000015,
+   "moved_against": false
+  },
+  {
+   "pair": "USDC/CAD",
+   "kind": "stable",
+   "quote": "CAD",
+   "day": "2026-11-20",
+   "minute": 29920208,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04113157894736859,
+   "pnl": 39.07500000000015,
+   "moved_against": false
+  },
+  {
+   "pair": "USDC/CAD",
+   "kind": "stable",
+   "quote": "CAD",
+   "day": "2026-11-20",
+   "minute": 29920268,
+   "k": 0.05,
+   "usd": 289.63,
+   "net": 0.041131578947368366,
+   "pnl": 11.912754818315982,
+   "moved_against": false
+  },
+  {
+   "pair": "USDC/CAD",
+   "kind": "stable",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920320,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.041131578947368366,
+   "pnl": 39.074999999999946,
+   "moved_against": false
+  },
+  {
+   "pair": "USDC/CAD",
+   "kind": "stable",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920380,
+   "k": 0.05,
+   "usd": 110.2,
+   "net": 0.041131578947368366,
+   "pnl": 4.532699999999994,
+   "moved_against": false
+  },
+  {
+   "pair": "USDC/CAD",
+   "kind": "stable",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920440,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.041131578947368366,
+   "pnl": 39.074999999999946,
+   "moved_against": false
+  },
+  {
+   "pair": "USDC/CAD",
+   "kind": "stable",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920500,
+   "k": 0.05,
+   "usd": 511.19,
+   "net": 0.04113157894736859,
+   "pnl": 21.025992054537838,
+   "moved_against": false
+  },
+  {
+   "pair": "USDC/CAD",
+   "kind": "stable",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920560,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.041131578947368366,
+   "pnl": 39.074999999999946,
+   "moved_against": false
+  },
+  {
+   "pair": "USDC/CAD",
+   "kind": "stable",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920636,
+   "k": 0.05,
+   "usd": 391.6,
+   "net": 0.04113157894736859,
+   "pnl": 16.107051060239314,
+   "moved_against": false
+  },
+  {
+   "pair": "USDC/CAD",
+   "kind": "stable",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920696,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.041131578947368366,
+   "pnl": 39.074999999999946,
+   "moved_against": false
+  },
+  {
+   "pair": "USDC/CAD",
+   "kind": "stable",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920756,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.041131578947368366,
+   "pnl": 39.074999999999946,
+   "moved_against": false
+  },
+  {
+   "pair": "USDC/CAD",
+   "kind": "stable",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920816,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.041131578947368366,
+   "pnl": 39.074999999999946,
+   "moved_against": false
+  },
+  {
+   "pair": "USDC/CAD",
+   "kind": "stable",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920876,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.041131578947368366,
+   "pnl": 39.074999999999946,
+   "moved_against": false
+  },
+  {
+   "pair": "USDC/CAD",
+   "kind": "stable",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920937,
+   "k": 0.05,
+   "usd": 9.5,
+   "net": 0.041131578947368366,
+   "pnl": 0.3907499999999995,
+   "moved_against": false
+  },
+  {
+   "pair": "USDC/CAD",
+   "kind": "stable",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920998,
+   "k": 0.05,
+   "usd": 11.95,
+   "net": 0.04113157894736859,
+   "pnl": 0.49169768823900195,
+   "moved_against": false
+  },
+  {
+   "pair": "USDC/CAD",
+   "kind": "stable",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29921153,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.041131578947368366,
+   "pnl": 39.074999999999946,
+   "moved_against": false
+  },
+  {
+   "pair": "USDC/CAD",
+   "kind": "stable",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29921213,
+   "k": 0.05,
+   "usd": 724.9,
+   "net": 0.041131578947368366,
+   "pnl": 29.816178749999963,
+   "moved_against": false
+  },
+  {
+   "pair": "USDC/CHF",
+   "kind": "stable",
+   "quote": "CHF",
+   "day": "2025-04-11",
+   "minute": 29072690,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04113157894736859,
+   "pnl": 39.07500000000015,
+   "moved_against": false
+  },
+  {
+   "pair": "USDC/CHF",
+   "kind": "stable",
+   "quote": "CHF",
+   "day": "2025-04-11",
+   "minute": 29072928,
+   "k": 0.05,
+   "usd": 23.13,
+   "net": 0.04113157894736859,
+   "pnl": 0.9515254845000037,
+   "moved_against": false
+  },
+  {
+   "pair": "USDC/CHF",
+   "kind": "stable",
+   "quote": "CHF",
+   "day": "2025-04-11",
+   "minute": 29073025,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04113157894736859,
+   "pnl": 39.07500000000015,
+   "moved_against": false
+  },
+  {
+   "pair": "USDC/GBP",
+   "kind": "stable",
+   "quote": "GBP",
+   "day": "2025-03-22",
+   "minute": 29044274,
+   "k": 0.05,
+   "usd": 112.7,
+   "net": 0.04113157894736859,
+   "pnl": 4.635340469599519,
+   "moved_against": false
+  },
+  {
+   "pair": "USDC/GBP",
+   "kind": "stable",
+   "quote": "GBP",
+   "day": "2025-03-22",
+   "minute": 29044339,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.041131578947368366,
+   "pnl": 39.074999999999946,
+   "moved_against": false
+  },
+  {
+   "pair": "USDT/AUD",
+   "kind": "stable",
+   "quote": "AUD",
+   "day": "2026-10-23",
+   "minute": 29878784,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04113157894736859,
+   "pnl": 39.07500000000015,
+   "moved_against": false
+  },
+  {
+   "pair": "USDT/CAD",
+   "kind": "stable",
+   "quote": "CAD",
+   "day": "2025-08-11",
+   "minute": 29248152,
+   "k": 0.05,
+   "usd": 717.33,
+   "net": 0.041131578947368366,
+   "pnl": 29.504968678619214,
+   "moved_against": false
+  },
+  {
+   "pair": "USDT/CAD",
+   "kind": "stable",
+   "quote": "CAD",
+   "day": "2026-08-23",
+   "minute": 29791934,
+   "k": 0.05,
+   "usd": 674.46,
+   "net": 0.041131578947368366,
+   "pnl": 27.741513972773966,
+   "moved_against": false
+  },
+  {
+   "pair": "USDT/CAD",
+   "kind": "stable",
+   "quote": "CAD",
+   "day": "2026-11-20",
+   "minute": 29920150,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04113157894736859,
+   "pnl": 39.07500000000015,
+   "moved_against": false
+  },
+  {
+   "pair": "USDT/CAD",
+   "kind": "stable",
+   "quote": "CAD",
+   "day": "2026-11-20",
+   "minute": 29920210,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.041131578947368366,
+   "pnl": 39.074999999999946,
+   "moved_against": false
+  },
+  {
+   "pair": "USDT/CAD",
+   "kind": "stable",
+   "quote": "CAD",
+   "day": "2026-11-20",
+   "minute": 29920270,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04113157894736859,
+   "pnl": 39.07500000000015,
+   "moved_against": false
+  },
+  {
+   "pair": "USDT/CAD",
+   "kind": "stable",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920320,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.041131578947368366,
+   "pnl": 39.074999999999946,
+   "moved_against": false
+  },
+  {
+   "pair": "USDT/CAD",
+   "kind": "stable",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920380,
+   "k": 0.05,
+   "usd": 239.85,
+   "net": 0.04113157894736859,
+   "pnl": 9.865378218560288,
+   "moved_against": false
+  },
+  {
+   "pair": "USDT/CAD",
+   "kind": "stable",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920440,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.041131578947368366,
+   "pnl": 39.074999999999946,
+   "moved_against": false
+  },
+  {
+   "pair": "USDT/CAD",
+   "kind": "stable",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920500,
+   "k": 0.05,
+   "usd": 28.23,
+   "net": 0.041131578947368366,
+   "pnl": 1.1612510697494984,
+   "moved_against": false
+  },
+  {
+   "pair": "USDT/CAD",
+   "kind": "stable",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920560,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.041131578947368366,
+   "pnl": 39.074999999999946,
+   "moved_against": false
+  },
+  {
+   "pair": "USDT/CAD",
+   "kind": "stable",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920636,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.041131578947368366,
+   "pnl": 39.074999999999946,
+   "moved_against": false
+  },
+  {
+   "pair": "USDT/CAD",
+   "kind": "stable",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920696,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.041131578947368366,
+   "pnl": 39.074999999999946,
+   "moved_against": false
+  },
+  {
+   "pair": "USDT/CAD",
+   "kind": "stable",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920756,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.041131578947368366,
+   "pnl": 39.074999999999946,
+   "moved_against": false
+  },
+  {
+   "pair": "USDT/CAD",
+   "kind": "stable",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920816,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.041131578947368366,
+   "pnl": 39.074999999999946,
+   "moved_against": false
+  },
+  {
+   "pair": "USDT/CAD",
+   "kind": "stable",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920876,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.041131578947368366,
+   "pnl": 39.074999999999946,
+   "moved_against": false
+  },
+  {
+   "pair": "USDT/CAD",
+   "kind": "stable",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29920936,
+   "k": 0.05,
+   "usd": 72.29,
+   "net": 0.041131578947368366,
+   "pnl": 2.9735326362074956,
+   "moved_against": false
+  },
+  {
+   "pair": "USDT/CAD",
+   "kind": "stable",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29921028,
+   "k": 0.05,
+   "usd": 228.22,
+   "net": 0.041131578947368366,
+   "pnl": 9.386979434999988,
+   "moved_against": false
+  },
+  {
+   "pair": "USDT/CAD",
+   "kind": "stable",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29921105,
+   "k": 0.05,
+   "usd": 836.0,
+   "net": 0.041131578947368366,
+   "pnl": 34.38599999999995,
+   "moved_against": false
+  },
+  {
+   "pair": "USDT/CAD",
+   "kind": "stable",
+   "quote": "CAD",
+   "day": "2026-11-21",
+   "minute": 29921190,
+   "k": 0.05,
+   "usd": 18.7,
+   "net": 0.041131578947368366,
+   "pnl": 0.769231981739999,
+   "moved_against": false
+  },
+  {
+   "pair": "USDT/CHF",
+   "kind": "stable",
+   "quote": "CHF",
+   "day": "2025-04-11",
+   "minute": 29072642,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04113157894736859,
+   "pnl": 39.07500000000015,
+   "moved_against": false
+  },
+  {
+   "pair": "USDT/CHF",
+   "kind": "stable",
+   "quote": "CHF",
+   "day": "2025-04-11",
+   "minute": 29072927,
+   "k": 0.05,
+   "usd": 346.43,
+   "net": 0.04113157894736859,
+   "pnl": 14.249097747560306,
+   "moved_against": false
+  },
+  {
+   "pair": "USDT/CHF",
+   "kind": "stable",
+   "quote": "CHF",
+   "day": "2025-04-11",
+   "minute": 29073025,
+   "k": 0.05,
+   "usd": 239.95,
+   "net": 0.04113157894736859,
+   "pnl": 9.869610783485289,
+   "moved_against": false
+  },
+  {
+   "pair": "USDT/CHF",
+   "kind": "stable",
+   "quote": "CHF",
+   "day": "2026-07-03",
+   "minute": 29717956,
+   "k": 0.05,
+   "usd": 950.0,
+   "net": 0.04113157894736859,
+   "pnl": 39.07500000000015,
+   "moved_against": false
+  }
+ ]
+}
