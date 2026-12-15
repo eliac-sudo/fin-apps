@@ -341,6 +341,11 @@ html[data-theme=kangtao] nav .morepop{position:static;box-shadow:none;margin-top
 .worldmap .evt{animation:evtpulse 1.6s ease-in-out infinite}@keyframes evtpulse{50%{fill-opacity:.25}}
 .mapwrap{overflow-x:auto}.mapwrap svg{min-width:640px;display:block}
 .maplegend{display:flex;flex-wrap:wrap;gap:4px 12px;margin:6px 0}.maplegend i{display:inline-block;width:12px;height:10px;margin-right:4px;vertical-align:middle}
+.aipanel{margin:10px 0;padding:10px 12px;border:1px solid #c77dff66;border-radius:8px;background:linear-gradient(90deg,#c77dff14,transparent)}
+.aihead{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.aihead label{display:inline-flex;gap:4px;align-items:center}.aihead button{margin-left:auto}
+.indblock{margin-top:12px}.indblock summary{cursor:pointer}
+.indgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:4px 18px;margin-top:6px}.indgrid h4{margin:8px 0 2px}
+.indrow{display:grid;grid-template-columns:1fr auto;gap:0 8px;padding:2px 0;border-bottom:1px dashed var(--line)}.indrow .tiny{grid-column:1/-1}
 .mapdetail{margin-top:8px;padding:8px 10px;background:var(--surface2)}
 .newslist .nrow{display:grid;grid-template-columns:auto auto 1fr;gap:2px 8px;align-items:baseline;padding:5px 0;border-bottom:1px solid var(--line)}
 .newslist .ntitle{min-width:0;overflow-wrap:anywhere}.newslist .ntime{white-space:nowrap}
@@ -840,6 +845,8 @@ tecnica(){
   const val=(r,k)=>{const m=(r.metrics||{})[TA.matrix];return m?m[k]:null};
   const heat=(lo,hi)=>v=>v==null?null:v>=hi?"background:var(--down);font-weight:650":v<=lo?"background:var(--up);font-weight:650":null,signTint=v=>v==null?null:v>0?"color:var(--good)":"color:var(--crit)";
   const zm=r=>{const m=D.markets.find(x=>x.market===r.market);return m?zoneOf(m,TA.matrix):null};
+  const tint=k=>{const r=INDK[k]&&INDK[k][6];return v=>{if(v==null||!r)return null;const w=r(v);return /ipervenduto|sotto la banda|sotto il canale|esteso verso il basso/.test(w)?"background:var(--up);font-weight:650":/ipercomprato|sopra la banda|sopra il canale|esteso verso l'alto/.test(w)?"background:var(--down);font-weight:650":null}};
+  const gcols=TA.group==="base"?null:[{k:"label",label:"Mercato"},...IND.filter(i=>i[1]===TA.group).map(([k,,name,dg,suf,what])=>metric(k,name.replace(/^(Bollinger|Keltner): /,""),dg,suf,what,tint(k)))];
   const cols=[{k:"label",label:"Mercato"},{k:"zone",label:"Momentum",val:r=>(zm(r)||{score:null}).score,cell:r=>zTag(zm(r),true)},{k:"tr",label:"Trend",val:r=>({rialzo:1,laterale:0,ribasso:-1})[r.trend[TA.matrix]],cell:r=>trendPill(r.trend[TA.matrix])},metric("rsi","RSI",0,"","Sotto 30 ipervenduto, sopra 70 ipercomprato",heat(30,70)),metric("macd","MACD",2,"","Distanza del MACD dalla linea di segnale, in % del prezzo: sopra zero lo slancio è positivo",signTint),metric("dist20","Da EMA 20",1,"%","Distanza del prezzo dalla media a 20 barre",signTint),metric("dist50","Da SMA 50",1,"%","Distanza del prezzo dalla media a 50 barre",signTint),metric("dist200","Da SMA 200",1,"%","Distanza del prezzo dalla media a 200 barre",signTint),metric("bollinger","Bollinger",2,"","Dove sta il prezzo nelle bande: ±1 sono i bordi",heat(-1,1)),metric("atr","ATR",1,"%","Movimento medio di una barra, in % del prezzo",null)];
   return [el("p",{class:"hero"},"Analisi tecnica"),el("p",{class:"sub"},"Scegli un mercato per vedere grafico e livelli. Supporti e resistenze vengono dai massimi e minimi che si ripetono. Un livello trovato su un timeframe lento resta alla stessa quota anche su quelli più veloci, così cambiando timeframe non salta. Più in basso trovi tutti gli indicatori a confronto."),
   el("div",{class:"grid",style:"grid-template-columns:230px minmax(0,1fr);align-items:start"},
@@ -847,8 +854,9 @@ tecnica(){
     el("div",{class:"card",id:"ta"})),
   el("section",{class:"card",id:"matrix"},el("div",{style:"display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"},el("div",null,el("h2",null,"Indicatori a confronto"),el("p",{class:"sub",style:"margin:2px 0 0"},"Clicca un'intestazione per ordinare, una riga per aprire il mercato.")),
       el("div",{class:"seg"},["4h","1d","1w","1M"].map(k=>el("button",{"aria-pressed":String(k===TA.matrix),onclick:()=>{TA.matrix=k;render()}},TF[k])))),
-    el("div",{style:"margin-top:8px"},Table(cols,rows.filter(r=>r.metrics&&r.metrics[TA.matrix]),{sort:"rsi",dir:1,onRow:r=>{openTA(r.market);scrollTo({top:0,behavior:"smooth"})},on:r=>r.market===TA.market})),
-    el("p",{class:"tiny",style:"margin:8px 0 0"},"Verde: RSI sotto 30 o prezzo sotto la banda inferiore. Rosso: RSI sopra 70 o prezzo sopra la banda superiore. I mercati non cripto non hanno lo storico a 4 ore."))]},
+    el("div",{class:"seg",style:"margin-top:8px;flex-wrap:wrap"},IND_GROUPS.map(([k,t])=>el("button",{"aria-pressed":String(k===TA.group),onclick:()=>{TA.group=k;render()}},t))),
+    el("div",{style:"margin-top:8px;overflow-x:auto"},Table(gcols||cols,rows.filter(r=>r.metrics&&r.metrics[TA.matrix]),{sort:TA.group==="base"?"rsi":(IND.find(i=>i[1]===TA.group)||[])[0],dir:1,onRow:r=>{openTA(r.market);scrollTo({top:0,behavior:"smooth"})},on:r=>r.market===TA.market})),
+    el("p",{class:"tiny",style:"margin:8px 0 0"},"Verde: ipervenduto, o prezzo sotto la banda o il canale. Rosso: ipercomprato, o sopra. Passa sopra un'intestazione per sapere cosa misura; clicca per ordinare i mercati su quell'indicatore. I mercati non cripto non hanno lo storico a 4 ore; le valute non hanno volumi."))]},
 sentiment(){
   const s=D.sentiment;if(!s)return el("p",{class:"notice bad"},"Sentiment non disponibile.");
   const fg=s.fear_greed,share=c=>c.fear+c.greed>=10?c.fear/(c.fear+c.greed):null;
@@ -1415,7 +1423,7 @@ const TF={"4h":"4 ore","1d":"Giorno","1w":"Settimana","1M":"Mese"};
 const FRAME_WORD={"4h":"4 ore","1d":"giornaliero","1w":"settimanale","1M":"mensile"};
 function logTicks(lo,hi){const out=[];for(let e=Math.floor(Math.log10(lo));e<=Math.ceil(Math.log10(hi));e++)for(const m of [1,1.5,2,3,5,7])out.push(m*10**e);const v=out.filter(t=>t>=lo&&t<=hi);if(v.length<=7)return v;const every=Math.ceil(v.length/6);return v.filter((_,i)=>i%every===0)}
 let clipSeq=0;
-function candles(c,f){const W=900,H=520,R=146,T=12,B=22,n=c.t.length,box=el("div");
+function candles(c,f,ai){const W=900,H=520,R=146,T=12,B=22,n=c.t.length,box=el("div");
   /* the scale comes from the candles: a level far away gets a note at the edge instead of squashing the chart */
   const all=[...c.l,...c.h];let lo=Math.min(...all),hi=Math.max(...all);const span=hi-lo;
   const lv=[...f.supports.map(l=>({...l,s:"S"})),...f.resistances.map(l=>({...l,s:"R"}))];
@@ -1439,6 +1447,19 @@ function candles(c,f){const W=900,H=520,R=146,T=12,B=22,n=c.t.length,box=el("div
   for(let i=tags.length-1,edge=H-B-2;i>=0;i--){if(tags[i].yy>edge)tags[i].yy=edge;edge=tags[i].yy-14}
   for(const l of tags){const slow=l.frame&&l.frame!==f.tf;plot.append(svg("line",{x1:L,x2:W-R,y1:y(l.price),y2:y(l.price),stroke:"var(--y)","stroke-width":Math.min(2.2,.6+l.touches*.25),"stroke-dasharray":l.touches<2?"4 4":"",opacity:.75}));const t=svg("text",{x:W-R+6,y:l.yy+4});t.textContent=l.s+" "+fmt(l.price,dg)+" ×"+l.touches+(slow?" · "+l.frame:"");t.style.fill="var(--ink)";g.append(t)}
   const far=lv.filter(l=>l.price<lo||l.price>hi);for(const[side,yy]of[["R",T+8],["S",H-B-4]]){const l=far.filter(z=>z.s===side).sort((a,b)=>Math.abs(a.price-f.price)-Math.abs(b.price-f.price))[0];if(l&&!tags.some(z=>Math.abs(z.yy-yy)<13)){const t=svg("text",{x:W-R+6,y:yy+(side==="R"?0:0)});t.textContent=(side==="R"?"↑ R ":"↓ S ")+fmt(l.price,dg)+" "+sgn((l.price/f.price-1)*100)+"%";t.style.fill="var(--muted)";g.append(t)}}
+  if(ai&&ai.t){/* the AI analyst's drawing: its bar numbers are mapped through dates, so an older reading still lands on the right bars */
+    const pos=Object.fromEntries(c.t.map((d,i)=>[d,i])),X=k=>pos[ai.t[k]],AI="#c77dff",lab=(xx,yy,txt,col,anchor)=>{const t=svg("text",{x:xx,y:yy,"text-anchor":anchor||"start","font-size":11});t.textContent=txt;t.style.fill=col;t.style.paintOrder="stroke";t.style.stroke="var(--surface)";t.style.strokeWidth="3px";return t};
+    for(const fg of ai.figure||[]){const a=X(fg.da),b=X(fg.a);if(a==null||b==null)continue;const ys=c.h.slice(a,b+1).concat(c.l.slice(a,b+1)),top=y(Math.max(...ys)),bot=y(Math.min(...ys));
+      plot.append(svg("rect",{x:x(a)-4,y:top-6,width:x(b)-x(a)+8,height:bot-top+12,fill:AI,"fill-opacity":.08,stroke:AI,"stroke-dasharray":"3 3","stroke-opacity":.7,rx:6}));plot.append(lab(x(a),top-10,fg.nome+" · "+fg.stato,AI))}
+    for(const ln of ai.linee||[]){const a=X(ln.da),b=X(ln.a);if(a==null||b==null)continue;const flat=ln.tipo==="supporto"||ln.tipo==="resistenza",slope=b===a?0:(ln.prezzo_a-ln.prezzo_da)/(b-a);
+      const col=/rialzista|inferiore|supporto/.test(ln.tipo)?"#19c9a3":/ribassista|superiore|resistenza/.test(ln.tipo)?"#ff3d6e":AI,end=n-1,yEnd=ln.prezzo_da+slope*(end-a);
+      if(yEnd>0)plot.append(svg("line",{x1:x(b),y1:y(ln.prezzo_a),x2:x(end),y2:y(yEnd),stroke:col,"stroke-width":1.4,"stroke-dasharray":"5 4",opacity:.8}));
+      plot.append(svg("line",{x1:x(flat?a:a),y1:y(ln.prezzo_da),x2:x(b),y2:y(ln.prezzo_a),stroke:col,"stroke-width":2.2}));
+      for(const k of[a,b])plot.append(svg("circle",{cx:x(k),cy:y(k===a?ln.prezzo_da:ln.prezzo_a),r:3.2,fill:col}))}
+    for(const dv of ai.divergenze||[]){const a=X(dv.da),b=X(dv.a);if(a==null||b==null)continue;const up=dv.tipo==="rialzista",pa=up?c.l[a]:c.h[a],pb=up?c.l[b]:c.h[b];
+      plot.append(svg("line",{x1:x(a),y1:y(pa),x2:x(b),y2:y(pb),stroke:"#ffb020","stroke-width":1.6,"stroke-dasharray":"2 3"}));plot.append(lab(x(b)+4,y(pb)+(up?14:-6),"div. "+dv.tipo,"#ffb020"))}
+    for(const cd of ai.candele||[]){const k=X(cd.barra);if(k==null)continue;plot.append(svg("circle",{cx:x(k),cy:y(c.h[k])-10,r:5,fill:"none",stroke:AI,"stroke-width":1.6}));plot.append(lab(x(k),y(c.h[k])-18,cd.nome,AI,"end"))}
+    for(const w of ai.da_guardare||[]){if(w.livello<lo||w.livello>hi)continue;plot.append(svg("line",{x1:L,x2:W-R,y1:y(w.livello),y2:y(w.livello),stroke:AI,"stroke-width":1,"stroke-dasharray":"1 4"}));plot.append(lab(L+4,y(w.livello)-3,"◆ "+fmt(w.livello,dg),AI))}}
   const cross=svg("line",{y1:T,y2:H-B,stroke:"var(--axis)",visibility:"hidden"});g.append(cross);const hit=svg("rect",{x:L,y:T,width:W-L-R,height:H-T-B,fill:"transparent"});
   hit.addEventListener("pointermove",ev=>{const r=g.getBoundingClientRect(),i=Math.max(0,Math.min(n-1,Math.floor(((ev.clientX-r.left)/r.width*W-L)/(W-L-R)*n)));cross.setAttribute("x1",x(i));cross.setAttribute("x2",x(i));cross.setAttribute("visibility","visible");showTip(ev,el("span",{class:"muted"},c.t[i]),el("strong",null,price(c.c[i])),el("div",{class:"muted"},"apertura "+price(c.o[i])+" · massimo "+price(c.h[i])+" · minimo "+price(c.l[i])),...LINES.filter(([k])=>c[k][i]!=null).map(([k,n,col])=>el("div",null,el("em",{style:`background:${col}`}),price(c[k][i])+" "+n)))});
   hit.addEventListener("pointerleave",()=>{cross.setAttribute("visibility","hidden");hideTip()});g.append(hit);box.append(g);
@@ -1446,11 +1467,88 @@ function candles(c,f){const W=900,H=520,R=146,T=12,B=22,n=c.t.length,box=el("div
 function taSentence(f){const r=f.rsi,t={rialzo:"in rialzo",ribasso:"in ribasso",laterale:"laterale","n.d.":"senza una direzione chiara"}[f.trend];let s="Il trend è "+t;if(f.slow_trend&&f.slow_trend!==f.trend&&f.trend!=="n.d.")s+=", mentre quello di fondo è al "+f.slow_trend;s+=". ";if(f.reset==="ipervenduto")s+="L'RSI è in ipervenduto mentre il trend di fondo sale: è un reset.";else if(f.reset==="ipercomprato")s+="L'RSI è in ipercomprato mentre il trend di fondo scende: è un reset.";else s+=r>=70?"L'RSI è in ipercomprato.":r<=30?"L'RSI è in ipervenduto.":"L'RSI è in zona normale.";return s}
 function taCards(f){const lv=(n,ls)=>el("div",null,el("div",{class:"small"},n),ls.length?ls.map(l=>el("div",{class:"tiny",style:"color:var(--ink2)"},price(l.price)+" · "+sgn((l.price/f.price-1)*100,1)+"% · "+l.touches+(l.touches===1?" tocco":" tocchi")+", ultimo "+short(l.last)+(l.frame?" · dal "+FRAME_WORD[l.frame]:""))):el("div",{class:"tiny"},"Nessun livello ripetuto."));
   return el("details",{style:"display:block;margin-top:10px"},el("summary",null,"Livelli nel dettaglio"),el("div",{class:"grid g2",style:"margin-top:6px"},lv("Resistenze",[...f.resistances].reverse()),lv("Supporti",f.supports)))}
-let TA={market:null,tf:"1d",data:null,matrix:"1d"};
+let TA={market:null,tf:"1d",data:null,matrix:"1d",group:"base"};
+/* Every indicator: [key, group, name, digits, suffix, what it is, reading]. The reading puts the value in words; none is a signal. */
+const band=(v,lo,hi,a,b,c)=>v<=lo?a:v>=hi?c:b;
+const IND=[
+  ["dist20","trend","Distanza da EMA 20",1,"%","Quanto il prezzo è sopra o sotto la media esponenziale di 20 barre.",v=>v>0?"sopra la media":"sotto la media"],
+  ["dist50","trend","Distanza da SMA 50",1,"%","Quanto il prezzo è sopra o sotto la media semplice di 50 barre.",v=>v>0?"sopra la media":"sotto la media"],
+  ["dist200","trend","Distanza da SMA 200",1,"%","Quanto il prezzo è sopra o sotto la media di 200 barre, quella che si guarda per il trend lungo.",v=>v>0?"sopra la media lunga":"sotto la media lunga"],
+  ["cross50_200","trend","SMA 50 contro SMA 200",1,"%","Distanza della media a 50 da quella a 200. Sopra zero è la «golden cross», sotto la «death cross».",v=>v>0?"golden cross: la 50 sopra la 200":"death cross: la 50 sotto la 200"],
+  ["adx","trend","ADX 14",0,"","Forza del trend, senza direzione (Wilder). Sotto 20 il mercato non ha un trend, sopra 40 il trend è forte.",v=>band(v,20,40,"senza trend","trend presente","trend forte")],
+  ["di","trend","+DI − −DI",1,"","Differenza tra la spinta in su e quella in giù del sistema di Wilder: sopra zero prevale la spinta in su.",v=>v>0?"prevale la spinta in su":"prevale la spinta in giù"],
+  ["aroon","trend","Aroon 25",0,"","Quanto è recente il massimo delle ultime 25 barre rispetto al minimo: +100 massimo appena fatto, −100 minimo appena fatto.",v=>band(v,-50,50,"minimi recenti","misto","massimi recenti")],
+  ["ichimoku","trend","Ichimoku: nuvola",1,"%","Distanza dalla nuvola di Ichimoku: positiva sopra, negativa sotto, zero dentro.",v=>v>0?"sopra la nuvola":v<0?"sotto la nuvola":"dentro la nuvola"],
+  ["psar","trend","Parabolic SAR",1,"%","Distanza del prezzo dal SAR parabolico: positiva quando il SAR sta sotto (fase di rialzo).",v=>v>0?"SAR sotto il prezzo: fase di rialzo":"SAR sopra il prezzo: fase di ribasso"],
+  ["supertrend","trend","Supertrend 10, 3",1,"%","Distanza dalla linea del Supertrend; il segno è la sua direzione.",v=>v>0?"in rialzo":"in ribasso"],
+  ["hull","trend","Hull MA 20: pendenza",2,"%","Di quanto è salita o scesa la media di Hull nell'ultima barra: una media veloce con poco ritardo.",v=>v>0?"sale":"scende"],
+  ["regslope","trend","Retta sulle 20 barre",2,"%","Pendenza della retta che passa meglio per le ultime 20 chiusure, in % a barra.",v=>v>0?"inclinata in su":"inclinata in giù"],
+  ["r2","trend","R² della retta",2,"","Quanto le ultime 20 chiusure stanno sulla retta: vicino a 1 il movimento è regolare, vicino a 0 è confuso.",v=>band(v,.3,.7,"movimento confuso","in parte regolare","movimento regolare")],
+  ["donchian","trend","Canale di Donchian 20",0,"","Dove sta il prezzo tra il minimo (0) e il massimo (100) delle ultime 20 barre.",v=>band(v,20,80,"vicino ai minimi","a metà canale","vicino ai massimi")],
+  ["from_high","trend","Dal massimo dell'anno",1,"%","Distanza dal massimo dell'ultimo anno.",v=>v>-3?"sui massimi":v>-20?"poco sotto i massimi":"lontano dai massimi"],
+  ["from_low","trend","Dal minimo dell'anno",1,"%","Distanza dal minimo dell'ultimo anno.",v=>v<3?"sui minimi":v<20?"poco sopra i minimi":"lontano dai minimi"],
+  ["rsi","momentum","RSI 14",0,"","Relative Strength Index di Wilder. Sotto 30 ipervenduto, sopra 70 ipercomprato.",v=>band(v,30,70,"ipervenduto","nella norma","ipercomprato")],
+  ["stoch","momentum","Stocastico 14, 3",0,"","Dove chiude il prezzo nel range delle ultime 14 barre, media di 3. Sotto 20 ipervenduto, sopra 80 ipercomprato.",v=>band(v,20,80,"ipervenduto","nella norma","ipercomprato")],
+  ["stochrsi","momentum","Stocastico dell'RSI",0,"","Lo stocastico applicato all'RSI: più nervoso dell'RSI. Sotto 20 e sopra 80 gli estremi.",v=>band(v,20,80,"ipervenduto","nella norma","ipercomprato")],
+  ["williams","momentum","Williams %R 14",0,"","Come lo stocastico, da −100 a 0. Sotto −80 ipervenduto, sopra −20 ipercomprato.",v=>band(v,-80,-20,"ipervenduto","nella norma","ipercomprato")],
+  ["cci","momentum","CCI 20",0,"","Commodity Channel Index: distanza dalla media in unità di deviazione. Oltre ±100 movimento esteso.",v=>band(v,-100,100,"esteso verso il basso","nella norma","esteso verso l'alto")],
+  ["macd","momentum","MACD: istogramma",2,"","MACD meno la sua linea di segnale, in % del prezzo: sopra zero lo slancio è positivo.",v=>v>0?"slancio positivo":"slancio negativo"],
+  ["ppo","momentum","PPO 12, 26",2,"%","Distanza tra la media esponenziale a 12 e quella a 26, in %: il MACD in percentuale.",v=>v>0?"media veloce sopra la lenta":"media veloce sotto la lenta"],
+  ["roc10","momentum","Variazione 10 barre",1,"%","Rate of change: quanto è cambiato il prezzo nelle ultime 10 barre.",v=>v>0?"in salita":"in discesa"],
+  ["roc60","momentum","Variazione 60 barre",1,"%","Quanto è cambiato il prezzo nelle ultime 60 barre.",v=>v>0?"in salita":"in discesa"],
+  ["ao","momentum","Awesome Oscillator",2,"%","Media a 5 meno media a 34 dei prezzi medi (Bill Williams), in % del prezzo.",v=>v>0?"positivo":"negativo"],
+  ["uo","momentum","Ultimate Oscillator",0,"","Media pesata di tre finestre (7, 14, 28). Sotto 30 ipervenduto, sopra 70 ipercomprato.",v=>band(v,30,70,"ipervenduto","nella norma","ipercomprato")],
+  ["trix","momentum","TRIX 15",3,"%","Variazione di una media esponenziale tripla: filtra il rumore.",v=>v>0?"sale":"scende"],
+  ["tsi","momentum","TSI 25, 13",0,"","True Strength Index: slancio doppiamente lisciato, da −100 a +100.",v=>band(v,-25,25,"slancio negativo forte","debole","slancio positivo forte")],
+  ["atr","volatilita","ATR 14",1,"%","Movimento medio di una barra, in % del prezzo.",null],
+  ["hvol","volatilita","Volatilità storica",0,"%","Deviazione standard dei rendimenti delle ultime 20 barre, portata all'anno.",null],
+  ["bollinger","volatilita","Bollinger: posizione",2,"","Dove sta il prezzo nelle bande di Bollinger (20, 2): ±1 sono i bordi.",v=>band(v,-1,1,"sotto la banda inferiore","dentro le bande","sopra la banda superiore")],
+  ["bbwidth","volatilita","Bollinger: larghezza",1,"%","Distanza tra le bande, in % della media.",null],
+  ["bbwidth_pct","volatilita","Larghezza nell'anno",0,"°","Percentile della larghezza delle bande nell'ultimo anno: basso vuol dire mercato compresso.",v=>band(v,10,90,"bande strette: compressione","nella norma","bande larghe")],
+  ["keltner","volatilita","Keltner: posizione",2,"","Dove sta il prezzo nel canale di Keltner (EMA 20, 2 ATR): ±1 sono i bordi.",v=>band(v,-1,1,"sotto il canale","dentro il canale","sopra il canale")],
+  ["squeeze","volatilita","Squeeze",0,"","1 quando le bande di Bollinger stanno dentro il canale di Keltner: volatilità molto compressa.",v=>v>=1?"compressione in corso":"nessuna compressione"],
+  ["obv","volumi","OBV: 20 barre",1,"","Variazione dell'On-Balance Volume nelle ultime 20 barre, in volumi medi: sopra zero il volume sta coi rialzi.",v=>v>0?"volume coi rialzi":"volume coi ribassi"],
+  ["mfi","volumi","Money Flow Index 14",0,"","Un RSI pesato col volume. Sotto 20 ipervenduto, sopra 80 ipercomprato.",v=>band(v,20,80,"ipervenduto","nella norma","ipercomprato")],
+  ["cmf","volumi","Chaikin Money Flow 20",2,"","Quanto il volume arriva con chiusure alte (positivo) o basse (negativo) nel range.",v=>band(v,-.05,.05,"pressione in vendita","neutro","pressione in acquisto")],
+  ["relvol","volumi","Volume relativo",2,"x","Volume dell'ultima barra diviso la media di 20 barre.",v=>band(v,.6,1.5,"volume basso","normale","volume alto")],
+];
+const IND_GROUPS=[["base","Principali"],["trend","Trend"],["momentum","Momentum"],["volatilita","Volatilità"],["volumi","Volumi"]];
+const INDK=Object.fromEntries(IND.map(i=>[i[0],i]));
+function indBlock(f){const m=f.metrics||{};
+  return el("details",{class:"indblock",open:true},el("summary",null,el("b",null,"Tutti gli indicatori")," ",el("span",{class:"tiny muted"},"· "+IND.filter(i=>m[i[0]]!=null).length+" su questo timeframe, con la lettura classica. Nessuno è testato come segnale.")),
+    el("div",{class:"indgrid"},...IND_GROUPS.slice(1).map(([g,gt])=>{const rows=IND.filter(i=>i[1]===g&&m[i[0]]!=null);return rows.length?el("div",null,el("h4",null,gt),
+      ...rows.map(([k,,name,dg,suf,what,read])=>el("div",{class:"indrow",title:what},el("span",null,name),el("b",null,fmt(m[k],dg)+suf),el("span",{class:"tiny muted"},read?read(m[k]):""))))
+      :el("div",null,el("h4",null,gt),el("p",{class:"tiny muted"},g==="volumi"?"Nessun volume vero per questo mercato.":"–"))})))}
 async function openTA(m){TA.market=m;TA.data=null;drawTA();const r=await fetch("/api/technical?market="+encodeURIComponent(m));if(TA.market!==m)return;TA.data=r.ok?await r.json():{error:true};if(TA.data.frames&&!TA.data.frames[TA.tf])TA.tf="1d";drawTA()}
 function drawTA(){const box=$("#ta");if(!box)return;document.querySelectorAll(".rows").forEach(r=>r.classList.toggle("on",r.dataset.m===TA.market));const d=TA.data;if(!d){box.replaceChildren(el("p",{class:"muted"},"Carico il grafico…"));return}if(d.error||!d.frames[TA.tf]){box.replaceChildren(el("p",{class:"notice bad"},"Dati non disponibili per questo mercato."));return}
   const f=d.frames[TA.tf];box.replaceChildren(el("div",{style:"display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"},el("div",{style:"display:flex;gap:10px;align-items:center"},el("div",{class:"mid"},d.label+" · "+price(f.price)),d.plan_key?el("button",{class:"ghost",onclick:()=>openPlan({key:d.plan_key,why:d.label+", analisi tecnica"})},"🧮 Apri nel Piano"):null),el("div",{class:"seg"},Object.keys(TF).map(k=>el("button",{"aria-pressed":String(k===TA.tf),style:d.frames[k]?null:"opacity:.35;cursor:default",title:d.frames[k]?null:"Nessuno storico a 4 ore per questo mercato",onclick:()=>{if(d.frames[k]){TA.tf=k;drawTA()}}},TF[k])))),
-    d.searched?searchedInfo(d):"",el("p",{class:"small",style:"margin:3px 0 6px"},taSentence(f)),candles(f.chart,f),el("h3",{style:"margin-top:8px"},"RSI 14"),lineChart([{name:"RSI",values:f.chart.rsi,dates:f.chart.t.map(x=>x.slice(0,10)),color:"var(--s1)"}],{height:150,digits:0,W:900,domain:[0,100],refs:[30,50,70]}),taCards(f))}
+    d.searched?searchedInfo(d):"",el("p",{class:"small",style:"margin:3px 0 6px"},taSentence(f)),Object.assign(candles(f.chart,f),{className:"aichart"}),el("div",{class:"aislot"}),el("h3",{style:"margin-top:8px"},"RSI 14"),lineChart([{name:"RSI",values:f.chart.rsi,dates:f.chart.t.map(x=>x.slice(0,10)),color:"var(--s1)"}],{height:150,digits:0,W:900,domain:[0,100],refs:[30,50,70]}),taCards(f),indBlock(f))
+  if(!d.searched)aiPanel(box.querySelector(".aislot"),TA.market,f)}
+/* The AI chart analyst: its saved reading is free to show; a new one is a paid call, only on the button */
+const AIA={};
+async function aiPanel(slot,m,f){const key=m+"|"+f.tf;
+  const draw=()=>{const s=AIA[key]||{},r=s.reading,fresh=r&&r.bar===f.bar,on=s.show!==false&&r;
+    const ch=document.querySelector("#ta .aichart");if(ch&&r)ch.replaceWith(Object.assign(candles(f.chart,f,on?r:null),{className:"aichart"}));
+    const head=el("div",{class:"aihead"},el("b",null,"🧑‍🏫 Analista tecnico AI"),
+      r?el("label",{class:"tiny"},el("input",{type:"checkbox",checked:on?"":null,onchange:e=>{s.show=e.target.checked;AIA[key]=s;draw()}})," disegni sul grafico"):null,
+      el("button",{class:fresh?"ghost":"",disabled:s.busy||fresh?"":null,onclick:async()=>{s.busy=true;s.err=null;AIA[key]=s;draw();try{const q=await fetch("/api/analista",{method:"POST",headers:{"Content-Type":"application/json","X-BZD":"1"},body:JSON.stringify({market:m,tf:f.tf})}),j=await q.json();Object.assign(s,j,{err:j.error,busy:false})}catch(e){s.err="l'app non risponde";s.busy=false}AIA[key]=s;draw()}},
+        s.busy?"Sto leggendo il grafico…":fresh?"Lettura aggiornata a questa barra":r?"Rileggi l'ultima barra (≈0,2 cent)":"Chiedi all'analista (≈0,2 cent)"));
+    const body=[];
+    if(s.err)body.push(el("p",{class:"notice bad"},s.err));
+    if(r){const t=r.tendenza||{};body.push(el("p",{class:"small",style:"margin:4px 0"},el("b",null,"Tendenza primaria: "+t.primaria+", secondaria: "+t.secondaria+". "),t.fase||""),
+      el("p",{style:"margin:4px 0"},r.commento),
+      (r.figure||[]).length?el("p",{class:"small",style:"margin:2px 0"},el("b",null,"Figure: "),r.figure.map(x=>x.nome+" ("+x.stato+", livello "+fmt(x.livello,f.price>=1000?0:2)+"): "+x.nota).join(" · ")):null,
+      (r.linee||[]).length?el("p",{class:"small",style:"margin:2px 0"},el("b",null,"Linee: "),r.linee.map(x=>x.tipo+" ×"+x.tocchi+(x.attraversata?" (attraversata "+x.attraversata+" volte)":"")).join(" · ")):null,
+      (r.da_guardare||[]).length?el("ul",{class:"plain small",style:"margin:4px 0"},r.da_guardare.map(w=>el("li",null,el("b",{style:"color:#c77dff"},"◆ "+price(w.livello)+" "),w.perche))):null,
+      (r.candele||[]).length||(r.divergenze||[]).length?el("p",{class:"small",style:"margin:2px 0"},[...(r.candele||[]).map(x=>"Candela: "+x.nome+" — "+x.nota),...(r.divergenze||[]).map(x=>"Divergenza "+x.tipo+": "+x.nota)].join(" · ")):null,
+      el("p",{class:"tiny muted",style:"margin:6px 0 0"},(fresh?"Letta sull'ultima barra":"Letta sulla barra del "+String(r.bar).slice(0,10)+": è arrivata una barra nuova")+" · "+r.model+" · "+fmt((r.cost_usd||0)*100,2)+" cent"+(r.scartati?" · "+r.scartati+" disegni scartati dal controllo del codice (fuori dai dati o senza tocchi)":"")),
+      el("p",{class:"tiny",style:"margin:4px 0 0"},el("b",null,"Cautela: "),r.cautela))}
+    else if(!s.busy)body.push(el("p",{class:"small muted",style:"margin:4px 0"},"Un modello AI (Haiku) legge le ultime 140 barre come un analista tecnico classico (Edwards e Magee, Murphy, Bulkowski) e disegna trendline, canali, supporti, resistenze e figure, con un commento. Il codice ricontrolla ogni linea sui prezzi veri."));
+    body.push(el("details",{class:"tiny",style:"margin-top:4px"},el("summary",null,"Cosa dicono gli studi sull'analisi tecnica"),el("ul",{class:"plain"},(s.studies||[]).map(x=>el("li",null,x))),
+      el("p",{class:"muted"},"Spesa del mese per l'analista: "+fmt((s.month_spent||0)*100,1)+" cent su un tetto di "+fmt((s.month_cap||1)*100,0)+". Descrive, non è un segnale: niente di questo è testato.")));
+    slot.replaceChildren(el("section",{class:"aipanel"},head,...body))};
+  if(!AIA[key]){AIA[key]={busy:false};draw();try{const q=await fetch("/api/analista?market="+encodeURIComponent(m)+"&tf="+f.tf);if(q.ok)Object.assign(AIA[key],await q.json())}catch(e){}}
+  draw()}
 function planView(p){const long=p.side==="long",lo=long?p.stop:p.target,hi=long?p.target:p.stop,pos=v=>(v-lo)/(hi-lo)*100,e=pos(p.entry),lossW=long?e:100-e;
   const rail=long?[el("i",{style:`width:${lossW}%;background:var(--crit);border-radius:5px 0 0 5px`}),el("i",{style:`width:${100-lossW}%;background:var(--good);border-radius:0 5px 5px 0`})]:[el("i",{style:`width:${100-lossW}%;background:var(--good);border-radius:5px 0 0 5px`}),el("i",{style:`width:${lossW}%;background:var(--crit);border-radius:0 5px 5px 0`})];
   const clamp=x=>Math.max(9,Math.min(91,x)),stopAt=clamp(pos(p.stop)),targetAt=clamp(pos(p.target)),entryAt=e;

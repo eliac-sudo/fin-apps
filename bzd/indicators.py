@@ -142,3 +142,164 @@ def latest_options(name, root=None):
         return None
     m = option_metrics(rows, spot, now, mult)
     return {**m, "snapshot": now.isoformat(), "file": str(files[-1].relative_to(base.parent.parent))} if m else None
+
+
+# --- The wider set of classic indicators for the Analisi tecnica tab (added 15 Dec 2026). Each is the last bar's value, described in
+# the app; none is tested as a signal. Standard parameters, as charting sites use them.
+
+def _wilder(s, n):
+    return s.ewm(alpha=1 / n, adjust=False, min_periods=n).mean()
+
+
+def _true_range(d):
+    prev = d.close.shift()
+    return pd.concat([d.high - d.low, (d.high - prev).abs(), (d.low - prev).abs()], axis=1).max(axis=1)
+
+
+def adx(d, n=14):
+    """(ADX, +DI, -DI), Wilder."""
+    up, down = d.high.diff(), -d.low.diff()
+    plus = pd.Series(np.where((up > down) & (up > 0), up, 0.0), index=d.index)
+    minus = pd.Series(np.where((down > up) & (down > 0), down, 0.0), index=d.index)
+    tr = _wilder(_true_range(d), n)
+    pdi, mdi = 100 * _wilder(plus, n) / tr, 100 * _wilder(minus, n) / tr
+    dx = 100 * (pdi - mdi).abs() / (pdi + mdi).replace(0, np.nan)
+    return _wilder(dx, n), pdi, mdi
+
+
+def supertrend(d, n=10, mult=3.0):
+    """+1 while the close holds above the lower band, -1 below the upper one; and the band now in force."""
+    a = _wilder(_true_range(d), n).values
+    mid = ((d.high + d.low) / 2).values
+    c = d.close.values
+    up_b, lo_b = mid + mult * a, mid - mult * a
+    direction, line = np.full(len(c), np.nan), np.full(len(c), np.nan)
+    fu, fl, dirn = np.nan, np.nan, 1
+    for i in range(len(c)):
+        if np.isnan(a[i]):
+            continue
+        fu = up_b[i] if np.isnan(fu) or up_b[i] < fu or c[i - 1] > fu else fu
+        fl = lo_b[i] if np.isnan(fl) or lo_b[i] > fl or c[i - 1] < fl else fl
+        dirn = 1 if c[i] > fu else -1 if c[i] < fl else dirn
+        direction[i], line[i] = dirn, fl if dirn == 1 else fu
+    return pd.Series(direction, index=d.index), pd.Series(line, index=d.index)
+
+
+def psar(d, step=.02, top=.2):
+    """Parabolic SAR."""
+    h, l = d.high.values, d.low.values
+    out = np.full(len(h), np.nan)
+    if len(h) < 3:
+        return pd.Series(out, index=d.index)
+    rising, sar, ep, af = h[1] > h[0], l[0], h[0], step
+    if not rising:
+        sar, ep = h[0], l[0]
+    for i in range(1, len(h)):
+        sar = sar + af * (ep - sar)
+        if rising:
+            sar = min(sar, l[i - 1], l[i - 2] if i > 1 else l[i - 1])
+            if l[i] < sar:
+                rising, sar, ep, af = False, ep, l[i], step
+            elif h[i] > ep:
+                ep, af = h[i], min(af + step, top)
+        else:
+            sar = max(sar, h[i - 1], h[i - 2] if i > 1 else h[i - 1])
+            if h[i] > sar:
+                rising, sar, ep, af = True, ep, h[i], step
+            elif l[i] < ep:
+                ep, af = l[i], min(af + step, top)
+        out[i] = sar
+    return pd.Series(out, index=d.index)
+
+
+def wma(s, k):
+    w = np.arange(1, k + 1, dtype=float)
+    v = np.convolve(s.values.astype(float), w[::-1] / w.sum(), mode="full")[:len(s)]
+    v[:k - 1] = np.nan
+    return pd.Series(v, index=s.index)
+
+
+def hull(c, n=20):
+    return wma(2 * wma(c, n // 2) - wma(c, n), int(np.sqrt(n)))
+
+
+def extended(d, bars_per_year):
+    """{key: last value} of about 30 indicators on these bars. Volume ones only when the bars carry a real volume."""
+    d = d.tail(max(500, bars_per_year + 30))  # enough history for every average to settle; the last value is all we keep
+    c, h, l = d.close, d.high, d.low
+    last = lambda s: None if s is None or not len(s) or pd.isna(s.iloc[-1]) else float(s.iloc[-1])
+    pct = lambda a, b: 100 * (a / b - 1)
+    out = {}
+    # Trend
+    sma50, sma200 = c.rolling(50).mean(), c.rolling(200).mean()
+    out["cross50_200"] = last(pct(sma50, sma200))
+    ax, pdi, mdi = adx(d)
+    out["adx"], out["di"] = last(ax), last(pdi - mdi)
+    if len(d) >= 26:  # Aroon: bars since the 25-bar high against bars since the low
+        hw, lw = h.values[-26:], l.values[-26:]
+        hi_age, lo_age = int(np.argmax(hw[::-1])), int(np.argmin(lw[::-1]))  # the latest bar of a tie counts
+        out["aroon"] = 100 * ((25 - hi_age) - (25 - lo_age)) / 25
+    tenkan = (h.rolling(9).max() + l.rolling(9).min()) / 2
+    kijun = (h.rolling(26).max() + l.rolling(26).min()) / 2
+    span_a, span_b = ((tenkan + kijun) / 2).shift(26), ((h.rolling(52).max() + l.rolling(52).min()) / 2).shift(26)
+    top, bot = pd.concat([span_a, span_b], axis=1).max(axis=1), pd.concat([span_a, span_b], axis=1).min(axis=1)
+    cloud = pd.Series(np.where(c > top, pct(c, top), np.where(c < bot, pct(c, bot), 0.0)), index=d.index).where(top.notna())
+    out["ichimoku"] = last(cloud)
+    out["psar"] = last(pct(c, psar(d)))
+    sd, sl = supertrend(d)
+    out["supertrend"] = last(sd * pct(c, sl).abs())
+    hm = hull(c, 20)
+    out["hull"] = last(100 * (hm / hm.shift(1) - 1))
+    if len(d) >= 20:  # straight line through the last 20 closes: slope in % a bar, and how well it fits
+        x, y = np.arange(20), c.values[-20:]
+        out["regslope"] = float(np.polyfit(x, y, 1)[0] / y.mean() * 100) if y.mean() else None
+        out["r2"] = float(np.corrcoef(x, y)[0, 1] ** 2) if y.std() else None
+    out["donchian"] = last(100 * (c - l.rolling(20).min()) / (h.rolling(20).max() - l.rolling(20).min()).replace(0, np.nan))
+    yr = min(len(d), bars_per_year)
+    out["from_high"], out["from_low"] = last(pct(c, h.rolling(yr, min_periods=yr // 2).max())), last(pct(c, l.rolling(yr, min_periods=yr // 2).min()))
+    # Momentum
+    ll, hh = l.rolling(14).min(), h.rolling(14).max()
+    k = 100 * (c - ll) / (hh - ll).replace(0, np.nan)
+    out["stoch"] = last(k.rolling(3).mean())
+    out["williams"] = last(-100 * (hh - c) / (hh - ll).replace(0, np.nan))
+    r = rsi(c)
+    out["stochrsi"] = last(100 * ((r - r.rolling(14).min()) / (r.rolling(14).max() - r.rolling(14).min()).replace(0, np.nan)).rolling(3).mean())
+    tp = (h + l + c) / 3
+    if len(d) >= 20:
+        w = tp.values[-20:]
+        mad = np.mean(np.abs(w - w.mean()))
+        out["cci"] = float((w[-1] - w.mean()) / (.015 * mad)) if mad else None
+    out["roc10"], out["roc60"] = last(pct(c, c.shift(10))), last(pct(c, c.shift(60)))
+    e12, e26 = c.ewm(span=12, adjust=False).mean(), c.ewm(span=26, adjust=False).mean()
+    out["ppo"] = last(pct(e12, e26))
+    med = (h + l) / 2
+    out["ao"] = last(100 * (med.rolling(5).mean() - med.rolling(34).mean()) / c)
+    bp, tr = c - pd.concat([l, c.shift()], axis=1).min(axis=1), _true_range(d)
+    avg = lambda n: bp.rolling(n).sum() / tr.rolling(n).sum().replace(0, np.nan)
+    out["uo"] = last(100 * (4 * avg(7) + 2 * avg(14) + avg(28)) / 7)
+    e1 = c.ewm(span=15, adjust=False).mean(); e2 = e1.ewm(span=15, adjust=False).mean(); e3 = e2.ewm(span=15, adjust=False).mean()
+    out["trix"] = last(100 * (e3 / e3.shift(1) - 1))
+    m = c.diff()
+    tsi = 100 * m.ewm(span=25, adjust=False).mean().ewm(span=13, adjust=False).mean() / m.abs().ewm(span=25, adjust=False).mean().ewm(span=13, adjust=False).mean().replace(0, np.nan)
+    out["tsi"] = last(tsi)
+    # Volatility
+    mid, sd20 = c.rolling(20).mean(), c.rolling(20).std()
+    out["bbwidth"] = last(100 * 4 * sd20 / mid)
+    out["bbwidth_pct"] = last((4 * sd20 / mid).rolling(min(len(d), 250), min_periods=60).rank(pct=True) * 100)
+    katr = _wilder(tr, 20)
+    kmid = c.ewm(span=20, adjust=False).mean()
+    out["keltner"] = last((c - kmid) / (2 * katr).replace(0, np.nan))
+    out["squeeze"] = last(((mid + 2 * sd20 < kmid + 1.5 * katr) & (mid - 2 * sd20 > kmid - 1.5 * katr)).astype(float).where(katr.notna()))
+    out["hvol"] = last(np.log(c).diff().rolling(20).std() * np.sqrt(bars_per_year) * 100)
+    # Volume, when it is real
+    if "volume" in d and (d.volume.fillna(0).tail(30) > 0).mean() > .8:
+        v = d.volume.fillna(0)
+        obv = (np.sign(c.diff()).fillna(0) * v).cumsum()
+        out["obv"] = last((obv - obv.shift(20)) / v.rolling(20).mean().replace(0, np.nan))
+        mf = tp * v
+        pos, neg = mf.where(tp > tp.shift(), 0).rolling(14).sum(), mf.where(tp < tp.shift(), 0).rolling(14).sum()
+        out["mfi"] = last(100 - 100 / (1 + pos / neg.replace(0, np.nan)))
+        mfm = ((c - l) - (h - c)) / (h - l).replace(0, np.nan)
+        out["cmf"] = last((mfm * v).rolling(20).sum() / v.rolling(20).sum().replace(0, np.nan))
+        out["relvol"] = last(v / v.rolling(20).mean().replace(0, np.nan))
+    return {k: (round(v, 4) if v is not None and np.isfinite(v) else None) for k, v in out.items()}
