@@ -1,0 +1,1221 @@
+{
+ "about": "Statistical literature for the BZD reviewer. Metadata from OpenAlex/Crossref/arXiv (checked 2026-12-16); quotes are checked verbatim against the texts in data/literature/revisore/txt by `python -m bzd.revisore_lit check`.",
+ "works": [
+  {
+   "key": "white2000",
+   "theme": "Test multipli e data snooping",
+   "title": "A Reality Check for Data Snooping",
+   "authors": [
+    "Halbert White"
+   ],
+   "year": 2000,
+   "venue": "Econometrica",
+   "doi": "https://doi.org/10.1111/1468-0262.00152",
+   "openalex": "https://openalex.org/W2135606128",
+   "arxiv": null,
+   "cited_by": 2217,
+   "read": "abstract",
+   "source": null,
+   "quotes": []
+  },
+  {
+   "key": "hansen2005",
+   "theme": "Test multipli e data snooping",
+   "title": "A Test for Superior Predictive Ability",
+   "authors": [
+    "Peter Reinhard Hansen"
+   ],
+   "year": 2005,
+   "venue": "Journal of Business and Economic Statistics",
+   "doi": "https://doi.org/10.1198/073500105000000063",
+   "openalex": "https://openalex.org/W2050902901",
+   "arxiv": null,
+   "cited_by": 1479,
+   "read": "abstract",
+   "source": null,
+   "quotes": []
+  },
+  {
+   "key": "romanowolf2005",
+   "theme": "Test multipli e data snooping",
+   "title": "Stepwise Multiple Testing as Formalized Data Snooping",
+   "authors": [
+    "Joseph P. Romano",
+    "Michael Wolf"
+   ],
+   "year": 2005,
+   "venue": "Econometrica",
+   "doi": "https://doi.org/10.1111/j.1468-0262.2005.00615.x",
+   "openalex": "https://openalex.org/W3123939061",
+   "arxiv": null,
+   "cited_by": 1347,
+   "read": "abstract",
+   "source": null,
+   "quotes": []
+  },
+  {
+   "key": "hln2011",
+   "theme": "Test multipli e data snooping",
+   "title": "The Model Confidence Set",
+   "authors": [
+    "Peter Reinhard Hansen",
+    "Asger Lunde",
+    "James M. Nason"
+   ],
+   "year": 2011,
+   "venue": "Econometrica",
+   "doi": "https://doi.org/10.3982/ecta5771",
+   "openalex": "https://openalex.org/W2125536334",
+   "arxiv": null,
+   "cited_by": 2771,
+   "read": "testo completo",
+   "source": "https://pure.au.dk/ws/files/34269366/rp10_76.pdf",
+   "quotes": [
+    {
+     "text": "A MCS is a set of models that is constructed such that it will contain the best model with a given level of confidence.",
+     "use": "Insieme dei modelli migliori, per scegliere tra varianti senza illudersi."
+    }
+   ]
+  },
+  {
+   "key": "stw1999",
+   "theme": "Test multipli e data snooping",
+   "title": "Data‐Snooping, Technical Trading Rule Performance, and the Bootstrap",
+   "authors": [
+    "Ryan Sullivan",
+    "Allan Timmermann",
+    "Halbert White"
+   ],
+   "year": 1999,
+   "venue": "The Journal of Finance",
+   "doi": "https://doi.org/10.1111/0022-1082.00163",
+   "openalex": "https://openalex.org/W2143152597",
+   "arxiv": null,
+   "cited_by": 1238,
+   "read": "abstract",
+   "source": null,
+   "quotes": []
+  },
+  {
+   "key": "lomackinlay1990",
+   "theme": "Test multipli e data snooping",
+   "title": "Data-Snooping Biases in Tests of Financial Asset Pricing Models",
+   "authors": [
+    "Andrew W. Lo",
+    "A. Craig MacKinlay"
+   ],
+   "year": 1990,
+   "venue": "Review of Financial Studies",
+   "doi": "https://doi.org/10.1093/rfs/3.3.431",
+   "openalex": "https://openalex.org/W3122118888",
+   "arxiv": null,
+   "cited_by": 1335,
+   "read": "abstract",
+   "source": null,
+   "quotes": []
+  },
+  {
+   "key": "hlz2016",
+   "theme": "Test multipli e data snooping",
+   "title": "… and the Cross-Section of Expected Returns",
+   "authors": [
+    "Campbell R. Harvey",
+    "Yan Liu",
+    "Caroline Zhu"
+   ],
+   "year": 2015,
+   "venue": "Review of Financial Studies",
+   "doi": "https://doi.org/10.1093/rfs/hhv059",
+   "openalex": "https://openalex.org/W4211170237",
+   "arxiv": null,
+   "cited_by": 2836,
+   "read": "testo completo",
+   "source": "https://people.duke.edu/~charvey/Research/Published_Papers/P118_and_the_cross.PDF",
+   "quotes": [
+    {
+     "text": "A new factor needs to clear a much higher hurdle, with a t-statistic greater than 3.0.",
+     "use": "Soglia t > 3 per ogni risultato che dichiariamo «regge»."
+    },
+    {
+     "text": "We choose to set αw at 5% (Holm, FWER) and αd at 1% (BHY, FDR) for our main results.",
+     "use": "Correzione su tutto il programma: Holm al 5% e Benjamini-Hochberg-Yekutieli all'1%, riportate tutte e due."
+    }
+   ]
+  },
+  {
+   "key": "harveyliu2014eval",
+   "theme": "Test multipli e data snooping",
+   "title": "Evaluating Trading Strategies",
+   "authors": [
+    "Campbell R. Harvey",
+    "Yan Liu"
+   ],
+   "year": 2014,
+   "venue": "The Journal of Portfolio Management",
+   "doi": "https://doi.org/10.3905/jpm.2014.40.5.108",
+   "openalex": null,
+   "arxiv": null,
+   "cited_by": null,
+   "read": "testo completo",
+   "source": "https://people.duke.edu/~charvey/Research/Published_Papers/P116_Evaluating_trading_strategies.pdf",
+   "quotes": []
+  },
+  {
+   "key": "harveyliu2015",
+   "theme": "Test multipli e data snooping",
+   "title": "Backtesting",
+   "authors": [
+    "Campbell R. Harvey",
+    "Yan Liu"
+   ],
+   "year": 2015,
+   "venue": "The Journal of Portfolio Management",
+   "doi": "https://doi.org/10.3905/jpm.2015.42.1.013",
+   "openalex": "https://openalex.org/W4236659663",
+   "arxiv": null,
+   "cited_by": 158,
+   "read": "testo completo",
+   "source": "https://people.duke.edu/~charvey/Research/Published_Papers/P120_Backtesting.PDF",
+   "quotes": [
+    {
+     "text": "The 50% haircut is only a rule of thumb. Our article’s goal is to develop an analytical way to determine the haircut’s magnitude.",
+     "use": "Lo «sconto» sullo Sharpe va calcolato dal numero di prove, non fissato a occhio."
+    }
+   ]
+  },
+  {
+   "key": "harvey2017",
+   "theme": "Test multipli e data snooping",
+   "title": "Presidential Address: The Scientific Outlook in Financial Economics",
+   "authors": [
+    "Campbell R. Harvey"
+   ],
+   "year": 2017,
+   "venue": "The Journal of Finance",
+   "doi": "https://doi.org/10.1111/jofi.12530",
+   "openalex": "https://openalex.org/W2964125295",
+   "arxiv": null,
+   "cited_by": 516,
+   "read": "testo completo",
+   "source": "https://people.duke.edu/~charvey/Research/Published_Papers/P131_The_scientific_outlook.pdf",
+   "quotes": [
+    {
+     "text": "If a test is based on a normal approximation and the z-score is given by Z, then the MBF is simply exp(–Z2/2)",
+     "use": "Fattore di Bayes minimo, da riportare accanto al p-value."
+    },
+    {
+     "text": "SD-MBF = –exp(1) × p-value × ln(p-value)",
+     "use": "Seconda versione del fattore di Bayes minimo, dal solo p-value."
+    },
+    {
+     "text": "The threshold depends on the economic plausibility of the hypothesis.",
+     "use": "Le probabilità a priori vanno scritte prima, per ogni ipotesi: più l'idea è strana, più alta la soglia."
+    }
+   ]
+  },
+  {
+   "key": "harveyliu2020",
+   "theme": "Test multipli e data snooping",
+   "title": "False (and Missed) Discoveries in Financial Economics",
+   "authors": [
+    "Campbell R. Harvey",
+    "YAN LIU"
+   ],
+   "year": 2020,
+   "venue": "The Journal of Finance",
+   "doi": "https://doi.org/10.1111/jofi.12951",
+   "openalex": "https://openalex.org/W3121153477",
+   "arxiv": null,
+   "cited_by": 150,
+   "read": "testo completo",
+   "source": "https://arxiv.org/pdf/2006.04269",
+   "quotes": []
+  },
+  {
+   "key": "harveyliu2021",
+   "theme": "Test multipli e data snooping",
+   "title": "Lucky factors",
+   "authors": [
+    "Campbell R. Harvey",
+    "Yan Liu"
+   ],
+   "year": 2021,
+   "venue": "Journal of Financial Economics",
+   "doi": "https://doi.org/10.1016/j.jfineco.2021.04.014",
+   "openalex": "https://openalex.org/W4214633816",
+   "arxiv": null,
+   "cited_by": 185,
+   "read": "solo scheda",
+   "source": null,
+   "quotes": []
+  },
+  {
+   "key": "holm1979",
+   "theme": "Test multipli e data snooping",
+   "title": "A Simple Sequentially Rejective Multiple Test Procedure",
+   "authors": [
+    "Sture Holm"
+   ],
+   "year": 1979,
+   "venue": "Scandinavian Journal of Statistics",
+   "doi": null,
+   "openalex": "https://openalex.org/W2121044470",
+   "arxiv": null,
+   "cited_by": 34278,
+   "read": "abstract",
+   "source": null,
+   "quotes": []
+  },
+  {
+   "key": "bh1995",
+   "theme": "Test multipli e data snooping",
+   "title": "Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing",
+   "authors": [
+    "Yoav Benjamini",
+    "Yosef Hochberg"
+   ],
+   "year": 1995,
+   "venue": "Journal of the Royal Statistical Society Series B (Statistical Methodology)",
+   "doi": "https://doi.org/10.1111/j.2517-6161.1995.tb02031.x",
+   "openalex": "https://openalex.org/W2110065044",
+   "arxiv": null,
+   "cited_by": 125535,
+   "read": "abstract",
+   "source": null,
+   "quotes": []
+  },
+  {
+   "key": "by2001",
+   "theme": "Test multipli e data snooping",
+   "title": "The control of the false discovery rate in multiple testing under dependency",
+   "authors": [
+    "Yoav Benjamini",
+    "Daniel Yekutieli"
+   ],
+   "year": 2001,
+   "venue": "The Annals of Statistics",
+   "doi": "https://doi.org/10.1214/aos/1013699998",
+   "openalex": "https://openalex.org/W1596515083",
+   "arxiv": null,
+   "cited_by": 11954,
+   "read": "abstract",
+   "source": null,
+   "quotes": []
+  },
+  {
+   "key": "novymarx2016",
+   "theme": "Test multipli e data snooping",
+   "title": "Backtesting Strategies Based on Multiple Signals",
+   "authors": [
+    "Robert Novy‐Marx"
+   ],
+   "year": 2015,
+   "venue": "National Bureau of Economic Research",
+   "doi": "https://doi.org/10.3386/w21329",
+   "openalex": "https://openalex.org/W1507685798",
+   "arxiv": null,
+   "cited_by": 45,
+   "read": "abstract",
+   "source": null,
+   "quotes": []
+  },
+  {
+   "key": "bl2012psr",
+   "theme": "Sharpe e overfitting dei backtest",
+   "title": "The Sharpe ratio efficient frontier",
+   "authors": [
+    "David H. Bailey",
+    "Marcos López de Prado"
+   ],
+   "year": 2012,
+   "venue": "The Journal of Risk",
+   "doi": "https://doi.org/10.21314/jor.2012.255",
+   "openalex": "https://openalex.org/W3126052377",
+   "arxiv": null,
+   "cited_by": 266,
+   "read": "testo completo",
+   "source": "https://www.davidhbailey.com/dhbpapers/sharpe-frontier.pdf",
+   "quotes": [
+    {
+     "text": "self.PSR=norm.cdf((sr-self.sr_ref)*(self.obs-1)**0.5/",
+     "use": "Sharpe probabilistico, dal codice degli autori; rifatto il loro esempio (PSR 0,95, MinTRL 59,895 mesi)."
+    },
+    {
+     "text": "or approx. 4.99 years",
+     "use": "Valore di controllo del track record minimo."
+    }
+   ]
+  },
+  {
+   "key": "bl2014dsr",
+   "theme": "Sharpe e overfitting dei backtest",
+   "title": "The Deflated Sharpe Ratio: Correcting for Selection Bias, Backtest Overfitting, and Non-Normality",
+   "authors": [
+    "David H. Bailey",
+    "Marcos López de Prado"
+   ],
+   "year": 2014,
+   "venue": "The Journal of Portfolio Management",
+   "doi": "https://doi.org/10.3905/jpm.2014.40.5.094",
+   "openalex": "https://openalex.org/W3124863268",
+   "arxiv": null,
+   "cited_by": 403,
+   "read": "testo completo",
+   "source": "https://www.davidhbailey.com/dhbpapers/deflated-sharpe.pdf",
+   "quotes": [
+    {
+     "text": "Essentially, DSR is a PSR where the rejection threshold is adjusted to reflect the multiplicity of trials.",
+     "use": "Sharpe deflazionato: la soglia sale con il numero di prove del programma."
+    },
+    {
+     "text": "maxZ=(1-emc)*ss.norm.ppf(1-1./numTrials)+emc*ss.norm.ppf(1-1./(numTrials*np.e))",
+     "use": "Formula del massimo atteso, dal codice degli autori; il nostro calcolo rifà il loro esempio (0,9004 con 100 prove, 0,95 con 46)."
+    },
+    {
+     "text": "The investor has recognized that there is only a 90% chance that the true SR associated with this strategy is greater than zero.",
+     "use": "Valore di controllo per i test automatici."
+    }
+   ]
+  },
+  {
+   "key": "bbldpz2014",
+   "theme": "Sharpe e overfitting dei backtest",
+   "title": "Pseudo-Mathematics and Financial Charlatanism: The Effects of Backtest Overfitting on Out-of-Sample Performance",
+   "authors": [
+    "David H. Bailey",
+    "Jonathan Michael Borwein",
+    "Marcos López de Prado",
+    "Qiji Jim Zhu"
+   ],
+   "year": 2014,
+   "venue": "Notices of the American Mathematical Society",
+   "doi": "https://doi.org/10.1090/noti1105",
+   "openalex": "https://openalex.org/W3125595766",
+   "arxiv": null,
+   "cited_by": 375,
+   "read": "abstract",
+   "source": null,
+   "quotes": []
+  },
+  {
+   "key": "bbldpz2017pbo",
+   "theme": "Sharpe e overfitting dei backtest",
+   "title": "The probability of backtest overfitting",
+   "authors": [
+    "David H. Bailey",
+    "Jonathan Michael Borwein",
+    "Marcos López de Prado",
+    "Qiji Jim Zhu"
+   ],
+   "year": 2016,
+   "venue": "The Journal of Computational Finance",
+   "doi": "https://doi.org/10.21314/jcf.2016.322",
+   "openalex": "https://openalex.org/W2732395805",
+   "arxiv": null,
+   "cited_by": 337,
+   "read": "testo completo",
+   "source": "https://www.davidhbailey.com/dhbpapers/backtest-prob.pdf",
+   "quotes": [
+    {
+     "text": "First, we form a matrix M by collecting the performance series from the N trials.",
+     "use": "Probabilità di overfitting (CSCV): serve la serie di ogni variante provata, non solo della migliore."
+    },
+    {
+     "text": "For instance, if S = 16, we will form 12, 780 combinations.",
+     "use": "Attenzione: C(16,8) fa 12.870, non 12.780; un refuso nell'articolo, trovato rifacendo il conto. Il codice usa il calcolo, non il numero stampato."
+    }
+   ]
+  },
+  {
+   "key": "lo2002",
+   "theme": "Sharpe e overfitting dei backtest",
+   "title": "The Statistics of Sharpe Ratios",
+   "authors": [
+    "Andrew W. Lo"
+   ],
+   "year": 2002,
+   "venue": "Financial Analysts Journal",
+   "doi": "https://doi.org/10.2469/faj.v58.n4.2453",
+   "openalex": "https://openalex.org/W1995808291",
+   "arxiv": null,
+   "cited_by": 1083,
+   "read": "abstract",
+   "source": null,
+   "quotes": []
+  },
+  {
+   "key": "ledoitwolf2008",
+   "theme": "Sharpe e overfitting dei backtest",
+   "title": "Robust performance hypothesis testing with the Sharpe ratio",
+   "authors": [
+    "Olivier Ledoit",
+    "Michael Wolf"
+   ],
+   "year": 2008,
+   "venue": "Journal of Empirical Finance",
+   "doi": "https://doi.org/10.1016/j.jempfin.2008.03.002",
+   "openalex": "https://openalex.org/W3121764760",
+   "arxiv": null,
+   "cited_by": 1190,
+   "read": "testo completo",
+   "source": "https://www.econ.uzh.ch/apps/workingpapers/wp/iewwp320.pdf",
+   "quotes": [
+    {
+     "text": "we suggest to construct a studentized time series bootstrap confidence interval for the difference of the Sharpe ratios",
+     "use": "Per confrontare due Sharpe: bootstrap a blocchi studentizzato, non il test classico."
+    }
+   ]
+  },
+  {
+   "key": "ahm2019",
+   "theme": "Sharpe e overfitting dei backtest",
+   "title": "A Backtesting Protocol in the Era of Machine Learning",
+   "authors": [
+    "Robert D. Arnott",
+    "Campbell R. Harvey",
+    "Harry M. Markowitz"
+   ],
+   "year": 2019,
+   "venue": "The Journal of Financial Data Science",
+   "doi": "https://doi.org/10.3905/jfds.2019.1.064",
+   "openalex": "https://openalex.org/W2907723841",
+   "arxiv": null,
+   "cited_by": 155,
+   "read": "testo completo",
+   "source": "https://people.duke.edu/~charvey/Research/Published_Papers/P138_A_backtesting_protocol.pdf",
+   "quotes": [
+    {
+     "text": "Given 20 randomly selected strategies, one strategy will likely exceed the two-sigma threshold (t-statistic of 2.0 or above) purely by chance.",
+     "use": "Contare tutte le prove fatte, anche quelle scartate."
+    },
+    {
+     "text": "Any suspicion that the hypothesis was developed after looking at the data is an obvious red flag.",
+     "use": "Controllo: la pre-registrazione dice cosa era già stato visto?"
+    },
+    {
+     "text": "The sample should never change after the research begins.",
+     "use": "Controllo: periodo e mercati sono quelli scritti prima?"
+    },
+    {
+     "text": "the only true out of sample is the live trading experience",
+     "use": "Il verdetto vero resta la prova sui dati futuri."
+    },
+    {
+     "text": "Recognize That Iterated Out of Sample Is Not Out of Sample",
+     "use": "Una regola ritoccata dopo un fallimento è un test nuovo, non una conferma."
+    }
+   ]
+  },
+  {
+   "key": "ldp2018tenreasons",
+   "theme": "Sharpe e overfitting dei backtest",
+   "title": "The 10 Reasons Most Machine Learning Funds Fail",
+   "authors": [
+    "Marcos López de Prado"
+   ],
+   "year": 2018,
+   "venue": "The Journal of Portfolio Management",
+   "doi": "https://doi.org/10.3905/jpm.2018.44.6.120",
+   "openalex": "https://openalex.org/W3123133461",
+   "arxiv": null,
+   "cited_by": 79,
+   "read": "abstract",
+   "source": null,
+   "quotes": []
+  },
+  {
+   "key": "efron1979",
+   "theme": "Dipendenza, bootstrap, finestre sovrapposte",
+   "title": "Bootstrap Methods: Another Look at the Jackknife",
+   "authors": [
+    "Bradley Efron"
+   ],
+   "year": 1979,
+   "venue": "The Annals of Statistics",
+   "doi": "https://doi.org/10.1214/aos/1176344552",
+   "openalex": "https://openalex.org/W2117897510",
+   "arxiv": null,
+   "cited_by": 22765,
+   "read": "abstract",
+   "source": null,
+   "quotes": []
+  },
+  {
+   "key": "kunsch1989",
+   "theme": "Dipendenza, bootstrap, finestre sovrapposte",
+   "title": "The Jackknife and the Bootstrap for General Stationary Observations",
+   "authors": [
+    "Hans Rudolf Künsch"
+   ],
+   "year": 1989,
+   "venue": "The Annals of Statistics",
+   "doi": "https://doi.org/10.1214/aos/1176347265",
+   "openalex": "https://openalex.org/W2047694274",
+   "arxiv": null,
+   "cited_by": 3677,
+   "read": "abstract",
+   "source": null,
+   "quotes": []
+  },
+  {
+   "key": "politisromano1994",
+   "theme": "Dipendenza, bootstrap, finestre sovrapposte",
+   "title": "The Stationary Bootstrap",
+   "authors": [
+    "Dimitris N. Politis",
+    "Joseph P. Romano"
+   ],
+   "year": 1994,
+   "venue": "Journal of the American Statistical Association",
+   "doi": "https://doi.org/10.1080/01621459.1994.10476870",
+   "openalex": "https://openalex.org/W2076396344",
+   "arxiv": null,
+   "cited_by": 3295,
+   "read": "abstract",
+   "source": null,
+   "quotes": []
+  },
+  {
+   "key": "politiswhite2004",
+   "theme": "Dipendenza, bootstrap, finestre sovrapposte",
+   "title": "Automatic Block-Length Selection for the Dependent Bootstrap",
+   "authors": [
+    "Dimitris N. Politis",
+    "Halbert White"
+   ],
+   "year": 2004,
+   "venue": "Econometric Reviews",
+   "doi": "https://doi.org/10.1081/etc-120028836",
+   "openalex": "https://openalex.org/W2137387582",
+   "arxiv": null,
+   "cited_by": 1032,
+   "read": "abstract",
+   "source": null,
+   "quotes": []
+  },
+  {
+   "key": "neweywest1987",
+   "theme": "Dipendenza, bootstrap, finestre sovrapposte",
+   "title": "A Simple, Positive Semi-Definite, Heteroskedasticity and Autocorrelation Consistent Covariance Matrix",
+   "authors": [
+    "Whitney K. Newey",
+    "Kenneth D. West"
+   ],
+   "year": 1987,
+   "venue": "Econometrica",
+   "doi": "https://doi.org/10.2307/1913610",
+   "openalex": "https://openalex.org/W2117178635",
+   "arxiv": null,
+   "cited_by": 21971,
+   "read": "abstract",
+   "source": null,
+   "quotes": []
+  },
+  {
+   "key": "hodrick1992",
+   "theme": "Dipendenza, bootstrap, finestre sovrapposte",
+   "title": "Dividend Yields and Expected Stock Returns: Alternative Procedures for Inference and Measurement",
+   "authors": [
+    "Robert J. Hodrick"
+   ],
+   "year": 1992,
+   "venue": "Review of Financial Studies",
+   "doi": "https://doi.org/10.1093/rfs/5.3.351",
+   "openalex": "https://openalex.org/W3124485385",
+   "arxiv": null,
+   "cited_by": 1549,
+   "read": "abstract",
+   "source": null,
+   "quotes": []
+  },
+  {
+   "key": "valkanov2003",
+   "theme": "Dipendenza, bootstrap, finestre sovrapposte",
+   "title": "Long-horizon regressions: theoretical results and applications",
+   "authors": [
+    "Rossen I. Valkanov"
+   ],
+   "year": 2003,
+   "venue": "Journal of Financial Economics",
+   "doi": "https://doi.org/10.1016/s0304-405x(03)00065-5",
+   "openalex": "https://openalex.org/W2026416204",
+   "arxiv": null,
+   "cited_by": 526,
+   "read": "solo scheda",
+   "source": null,
+   "quotes": []
+  },
+  {
+   "key": "brownwarner1985",
+   "theme": "Studi di evento",
+   "title": "Using daily stock returns",
+   "authors": [
+    "Stephen J. Brown",
+    "Jerold B. Warner"
+   ],
+   "year": 1985,
+   "venue": "Journal of Financial Economics",
+   "doi": "https://doi.org/10.1016/0304-405x(85)90042-x",
+   "openalex": "https://openalex.org/W2128778916",
+   "arxiv": null,
+   "cited_by": 8204,
+   "read": "solo scheda",
+   "source": null,
+   "quotes": []
+  },
+  {
+   "key": "mackinlay1997",
+   "theme": "Studi di evento",
+   "title": "Event Studies in Economics and Finance",
+   "authors": [
+    "A. Craig MacKinlay"
+   ],
+   "year": 1997,
+   "venue": "Journal of Economic Literature",
+   "doi": null,
+   "openalex": "https://openalex.org/W2130162792",
+   "arxiv": null,
+   "cited_by": 8622,
+   "read": "abstract",
+   "source": null,
+   "quotes": []
+  },
+  {
+   "key": "kolaripynnonen2010",
+   "theme": "Studi di evento",
+   "title": "Event Study Testing with Cross-sectional Correlation of Abnormal Returns",
+   "authors": [
+    "James W. Kolari",
+    "Seppo Pynnönen"
+   ],
+   "year": 2010,
+   "venue": "Review of Financial Studies",
+   "doi": "https://doi.org/10.1093/rfs/hhq072",
+   "openalex": "https://openalex.org/W2006536795",
+   "arxiv": null,
+   "cited_by": 915,
+   "read": "abstract",
+   "source": null,
+   "quotes": []
+  },
+  {
+   "key": "mcleanpontiff2016",
+   "theme": "Repliche e calo dopo la pubblicazione",
+   "title": "Does Academic Research Destroy Stock Return Predictability?",
+   "authors": [
+    "R. David McLean",
+    "Jeffrey Pontiff"
+   ],
+   "year": 2016,
+   "venue": "The Journal of Finance",
+   "doi": "https://doi.org/10.1111/jofi.12365",
+   "openalex": "https://openalex.org/W2182051792",
+   "arxiv": null,
+   "cited_by": 1851,
+   "read": "abstract",
+   "source": null,
+   "quotes": []
+  },
+  {
+   "key": "hxz2020",
+   "theme": "Repliche e calo dopo la pubblicazione",
+   "title": "Replicating Anomalies",
+   "authors": [
+    "Kewei Hou",
+    "Xue Chen",
+    "Lu Zhang"
+   ],
+   "year": 2018,
+   "venue": "Review of Financial Studies",
+   "doi": "https://doi.org/10.1093/rfs/hhy131",
+   "openalex": "https://openalex.org/W4211134865",
+   "arxiv": null,
+   "cited_by": 1461,
+   "read": "abstract",
+   "source": null,
+   "quotes": []
+  },
+  {
+   "key": "chenzimmermann2022",
+   "theme": "Repliche e calo dopo la pubblicazione",
+   "title": "Open Source Cross-Sectional Asset Pricing",
+   "authors": [
+    "Andrew Y. Chen",
+    "Tom Zimmermann"
+   ],
+   "year": 2021,
+   "venue": "Critical Finance Review",
+   "doi": "https://doi.org/10.1561/104.00000112",
+   "openalex": "https://openalex.org/W3036121366",
+   "arxiv": null,
+   "cited_by": 564,
+   "read": "abstract",
+   "source": null,
+   "quotes": []
+  },
+  {
+   "key": "jkp2023",
+   "theme": "Repliche e calo dopo la pubblicazione",
+   "title": "Is There a Replication Crisis in Finance?",
+   "authors": [
+    "Theis Ingerslev Jensen",
+    "Bryan Kelly",
+    "Lasse Heje Pedersen"
+   ],
+   "year": 2023,
+   "venue": "The Journal of Finance",
+   "doi": "https://doi.org/10.1111/jofi.13249",
+   "openalex": "https://openalex.org/W3128785084",
+   "arxiv": null,
+   "cited_by": 796,
+   "read": "abstract",
+   "source": null,
+   "quotes": []
+  },
+  {
+   "key": "ioannidis2005",
+   "theme": "p-value, pre-registrazione, falsi positivi",
+   "title": "Why Most Published Research Findings Are False",
+   "authors": [
+    "John P. A. Ioannidis"
+   ],
+   "year": 2005,
+   "venue": "PLoS Medicine",
+   "doi": "https://doi.org/10.1371/journal.pmed.0020124",
+   "openalex": "https://openalex.org/W2144981148",
+   "arxiv": null,
+   "cited_by": 12770,
+   "read": "testo completo",
+   "source": "https://journals.plos.org/plosmedicine/article/file?id=10.1371/journal.pmed.0020124&type=printable",
+   "quotes": [
+    {
+     "text": "Corollary 4: The greater the flexibility in designs, definitions, outcomes, and analytical modes in a scientific field, the less likely the research findings are to be true.",
+     "use": "Più scelte libere, meno credibile il risultato: per questo congeliamo le regole."
+    }
+   ]
+  },
+  {
+   "key": "sns2011",
+   "theme": "p-value, pre-registrazione, falsi positivi",
+   "title": "False-Positive Psychology: Undisclosed Flexibility in Data Collection and Analysis Allows Presenting Anything as Significant",
+   "authors": [
+    "Joseph P. Simmons",
+    "Leif D. Nelson",
+    "Uri Simonsohn"
+   ],
+   "year": 2011,
+   "venue": "Psychological Science",
+   "doi": "https://doi.org/10.1177/0956797611417632",
+   "openalex": "https://openalex.org/W2161498332",
+   "arxiv": null,
+   "cited_by": 7761,
+   "read": "abstract",
+   "source": null,
+   "quotes": []
+  },
+  {
+   "key": "gelmanloken2014",
+   "theme": "p-value, pre-registrazione, falsi positivi",
+   "title": "The Statistical Crisis in Science",
+   "authors": [
+    "Andrew Gelman",
+    "Eric Loken"
+   ],
+   "year": 2014,
+   "venue": "American Scientist",
+   "doi": "https://doi.org/10.1511/2014.111.460",
+   "openalex": "https://openalex.org/W2322006099",
+   "arxiv": null,
+   "cited_by": 1152,
+   "read": "solo scheda",
+   "source": null,
+   "quotes": []
+  },
+  {
+   "key": "asa2016",
+   "theme": "p-value, pre-registrazione, falsi positivi",
+   "title": "The ASA Statement on p -Values: Context, Process, and Purpose",
+   "authors": [
+    "Ron Wasserstein",
+    "Nicole A. Lazar"
+   ],
+   "year": 2016,
+   "venue": "The American Statistician",
+   "doi": "https://doi.org/10.1080/00031305.2016.1154108",
+   "openalex": "https://openalex.org/W2293040502",
+   "arxiv": null,
+   "cited_by": 7937,
+   "read": "testo completo",
+   "source": "https://www.amstat.org/asa/files/pdfs/p-valuestatement.pdf",
+   "quotes": [
+    {
+     "text": "P-values do not measure the probability that the studied hypothesis is true, or the probability that the data were produced by random chance alone.",
+     "use": "Nell'app non scrivere mai «probabilità che sia vero» accanto a un p-value."
+    }
+   ]
+  },
+  {
+   "key": "benjamin2018",
+   "theme": "p-value, pre-registrazione, falsi positivi",
+   "title": "Redefine statistical significance",
+   "authors": [
+    "Daniel Jacob Benjamin",
+    "James O. Berger",
+    "Magnus Johannesson",
+    "Brian A. Nosek",
+    "Eric‐Jan Wagenmakers",
+    "Richard A. Berk"
+   ],
+   "year": 2017,
+   "venue": "Nature Human Behaviour",
+   "doi": "https://doi.org/10.1038/s41562-017-0189-z",
+   "openalex": "https://openalex.org/W2736848882",
+   "arxiv": null,
+   "cited_by": 3167,
+   "read": "solo scheda",
+   "source": null,
+   "quotes": []
+  },
+  {
+   "key": "nosek2018",
+   "theme": "p-value, pre-registrazione, falsi positivi",
+   "title": "The preregistration revolution",
+   "authors": [
+    "Brian A. Nosek",
+    "Charles R. Ebersole",
+    "Alexander Carl DeHaven",
+    "David Thomas Mellor"
+   ],
+   "year": 2018,
+   "venue": "Proceedings of the National Academy of Sciences",
+   "doi": "https://doi.org/10.1073/pnas.1708274114",
+   "openalex": "https://openalex.org/W2779812635",
+   "arxiv": null,
+   "cited_by": 2820,
+   "read": "testo completo",
+   "source": "https://osf.io/2dxu5/download",
+   "quotes": [
+    {
+     "text": "Mistaking generation of postdictions with testing of predictions reduces the credibility of research findings.",
+     "use": "Separare sempre storico esplorativo e prova sui dati futuri."
+    }
+   ]
+  },
+  {
+   "key": "obrienfleming1979",
+   "theme": "Test sequenziali e confronto di previsioni",
+   "title": "A Multiple Testing Procedure for Clinical Trials",
+   "authors": [
+    "Peter C. O’Brien",
+    "Thomas R. Fleming"
+   ],
+   "year": 1979,
+   "venue": "Biometrics",
+   "doi": "https://doi.org/10.2307/2530245",
+   "openalex": "https://openalex.org/W2059707463",
+   "arxiv": null,
+   "cited_by": 3424,
+   "read": "abstract",
+   "source": null,
+   "quotes": []
+  },
+  {
+   "key": "landemets1983",
+   "theme": "Test sequenziali e confronto di previsioni",
+   "title": "Discrete Sequential Boundaries for Clinical Trials",
+   "authors": [
+    "K. K. Gordon Lan",
+    "David L. DeMets"
+   ],
+   "year": 1983,
+   "venue": "Biometrika",
+   "doi": "https://doi.org/10.1093/biomet/70.3.659",
+   "openalex": "https://openalex.org/W1990639292",
+   "arxiv": null,
+   "cited_by": 2443,
+   "read": "abstract",
+   "source": null,
+   "quotes": []
+  },
+  {
+   "key": "dieboldmariano1995",
+   "theme": "Test sequenziali e confronto di previsioni",
+   "title": "Comparing Predictive Accuracy",
+   "authors": [
+    "Francis X. Diebold",
+    "Roberto S. Mariano"
+   ],
+   "year": 1995,
+   "venue": "Journal of Business and Economic Statistics",
+   "doi": "https://doi.org/10.1080/07350015.1995.10524599",
+   "openalex": "https://openalex.org/W2040503026",
+   "arxiv": null,
+   "cited_by": 10037,
+   "read": "abstract",
+   "source": null,
+   "quotes": []
+  },
+  {
+   "key": "nuijten2016",
+   "theme": "Controlli automatici e revisori con modelli linguistici",
+   "title": "The prevalence of statistical reporting errors in psychology (1985–2013)",
+   "authors": [
+    "Michèle B. Nuijten",
+    "Chris Hubertus Joseph Hartgerink",
+    "Marcel A. L. M. van Assen",
+    "Sacha Epskamp",
+    "Jelte M. Wicherts"
+   ],
+   "year": 2015,
+   "venue": "Behavior Research Methods",
+   "doi": "https://doi.org/10.3758/s13428-015-0664-2",
+   "openalex": "https://openalex.org/W1910875068",
+   "arxiv": null,
+   "cited_by": 579,
+   "read": "testo completo",
+   "source": "https://link.springer.com/content/pdf/10.3758/s13428-015-0664-2.pdf",
+   "quotes": [
+    {
+     "text": "half of all published psychology papers that use NHST contained at least one p-value that was inconsistent with its test statistic and degrees of freedom",
+     "use": "Ricalcolare ogni p-value dai suoi numeri (come statcheck)."
+    }
+   ]
+  },
+  {
+   "key": "grim2017",
+   "theme": "Controlli automatici e revisori con modelli linguistici",
+   "title": "The GRIM Test: A Simple Technique Detects Numerous Anomalies in the Reporting of Results in Psychology",
+   "authors": [
+    "Nicholas J. L. Brown",
+    "James A. J. Heathers"
+   ],
+   "year": 2016,
+   "venue": "Social Psychological and Personality Science",
+   "doi": "https://doi.org/10.1177/1948550616673876",
+   "openalex": "https://openalex.org/W2403850581",
+   "arxiv": null,
+   "cited_by": 185,
+   "read": "abstract",
+   "source": null,
+   "quotes": []
+  },
+  {
+   "key": "liushah2023",
+   "theme": "Controlli automatici e revisori con modelli linguistici",
+   "title": "ReviewerGPT? An Exploratory Study on Using Large Language Models for Paper Reviewing",
+   "authors": [
+    "Ryan Liu",
+    "Nihar B. Shah"
+   ],
+   "year": 2023,
+   "venue": "arXiv",
+   "doi": "https://doi.org/10.48550/arxiv.2306.00622",
+   "openalex": "https://openalex.org/W4379258778",
+   "arxiv": null,
+   "cited_by": 220,
+   "read": "testo completo",
+   "source": "https://arxiv.org/pdf/2306.00622",
+   "quotes": [
+    {
+     "text": "prompting with a specific question (e.g., to identify errors) outper- forms prompting to simply write a review",
+     "use": "L'agente risponde a domande precise, non scrive una recensione libera."
+    },
+    {
+     "text": "across 119 {checklist question, paper} pairs, the LLM had an 86.6% accuracy",
+     "use": "Le liste di controllo chiuse funzionano discretamente."
+    },
+    {
+     "text": "committing errors in its evaluations for 6 out of the 10 pairs",
+     "use": "I giudizi d'insieme no: il verdetto lo decide il codice."
+    }
+   ]
+  },
+  {
+   "key": "liang2024",
+   "theme": "Controlli automatici e revisori con modelli linguistici",
+   "title": "Can Large Language Models Provide Useful Feedback on Research Papers? A Large-Scale Empirical Analysis",
+   "authors": [
+    "Weixin Liang",
+    "Yuhui Zhang",
+    "Hancheng Cao",
+    "Binglu Wang",
+    "Daisy Yi Ding",
+    "Xinyu Yang"
+   ],
+   "year": 2024,
+   "venue": "NEJM AI",
+   "doi": "https://doi.org/10.1056/aioa2400196",
+   "openalex": "https://openalex.org/W4400734098",
+   "arxiv": null,
+   "cited_by": 691,
+   "read": "testo completo",
+   "source": "https://arxiv.org/pdf/2310.01783",
+   "quotes": [
+    {
+     "text": "average overlap 30.85% for Nature journals, 39.23% for ICLR",
+     "use": "Un modello coglie circa un terzo dei punti di un revisore umano: utile, non sostitutivo."
+    }
+   ]
+  },
+  {
+   "key": "marg2024",
+   "theme": "Controlli automatici e revisori con modelli linguistici",
+   "title": "MARG: Multi-Agent Review Generation for Scientific Papers",
+   "authors": [
+    "Mike D’Arcy",
+    "Tom Hope",
+    "Larry Birnbaum",
+    "Doug Downey"
+   ],
+   "year": 2024,
+   "venue": "arXiv",
+   "doi": "https://doi.org/10.48550/arxiv.2401.04259",
+   "openalex": "https://openalex.org/W4390784029",
+   "arxiv": null,
+   "cited_by": 223,
+   "read": "testo completo",
+   "source": "https://arxiv.org/pdf/2401.04259",
+   "quotes": [
+    {
+     "text": "reducing the rate of generic comments from 60% to 29%",
+     "use": "Senza domande mirate i commenti sono spesso generici."
+    }
+   ]
+  },
+  {
+   "key": "aiscientist2024",
+   "theme": "Controlli automatici e revisori con modelli linguistici",
+   "title": "The AI Scientist: Towards Fully Automated Open-Ended Scientific Discovery",
+   "authors": [
+    "Chris J. J. Lu",
+    "Cong Lu",
+    "Robert Tjarko Lange",
+    "Jakob Foerster",
+    "Jeff Clune",
+    "David Ha"
+   ],
+   "year": 2024,
+   "venue": "arXiv",
+   "doi": "https://doi.org/10.48550/arxiv.2408.06292",
+   "openalex": "https://openalex.org/W4402952666",
+   "arxiv": null,
+   "cited_by": 2157,
+   "read": "testo completo",
+   "source": "https://arxiv.org/pdf/2408.06292",
+   "quotes": [
+    {
+     "text": "achieves 70% accuracy when combining 5 rounds of self-reflection, 5 ensembled reviews, and a 1-shot review example",
+     "use": "Ripetere e far rileggere aiuta poco e costa: lo usiamo solo per verificare le obiezioni."
+    }
+   ]
+  },
+  {
+   "key": "walters2023",
+   "theme": "Controlli automatici e revisori con modelli linguistici",
+   "title": "Fabrication and errors in the bibliographic citations generated by ChatGPT",
+   "authors": [
+    "William H. Walters",
+    "Esther Isabelle Wilder"
+   ],
+   "year": 2023,
+   "venue": "Scientific Reports",
+   "doi": "https://doi.org/10.1038/s41598-023-41032-5",
+   "openalex": "https://openalex.org/W4386510404",
+   "arxiv": null,
+   "cited_by": 1083,
+   "read": "testo completo",
+   "source": "https://www.nature.com/articles/s41598-023-41032-5.pdf",
+   "quotes": [
+    {
+     "text": "55% of the GPT-3.5 citations but just 18% of the GPT-4 citations are fabricated",
+     "use": "Le citazioni a memoria sono inaffidabili: l'agente cita solo testi che gli diamo."
+    }
+   ]
+  },
+  {
+   "key": "cove2023",
+   "theme": "Controlli automatici e revisori con modelli linguistici",
+   "title": "Chain-of-Verification Reduces Hallucination in Large Language Models",
+   "authors": [
+    "Shehzaad Dhuliawala",
+    "Mojtaba Komeili",
+    "Jing Xu",
+    "Roberta Răileanu",
+    "Xian Li",
+    "Aslı Çelikyılmaz"
+   ],
+   "year": 2024,
+   "venue": "Findings of the Association for Computational Linguistics: ACL (Findings of ACL)",
+   "doi": "https://doi.org/10.18653/v1/2024.findings-acl.212",
+   "openalex": "https://openalex.org/W4402670429",
+   "arxiv": null,
+   "cited_by": 1432,
+   "read": "testo completo",
+   "source": "https://aclanthology.org/2024.findings-acl.212.pdf",
+   "quotes": [
+    {
+     "text": "(iii) answers those questions independently so the answers are not biased by other responses",
+     "use": "Ogni obiezione si riverifica con una domanda separata, senza la bozza."
+    }
+   ]
+  },
+  {
+   "key": "finverify2026",
+   "theme": "Controlli automatici e revisori con modelli linguistici",
+   "title": "FinVerify: A Verification Framework for Financial Agents",
+   "authors": [
+    "Mao Guan",
+    "Qian Chen",
+    "Ge Meng",
+    "Xiao-Yang Liu"
+   ],
+   "year": 2026,
+   "venue": "arXiv (preprint, 2026-11-16)",
+   "doi": null,
+   "openalex": null,
+   "arxiv": "2611.20423",
+   "cited_by": null,
+   "read": "testo completo",
+   "source": "https://arxiv.org/abs/2611.20423",
+   "quotes": [
+    {
+     "text": "an evidence-bound LLM structures the inputs, and determin- istic validators check the applicable requirements",
+     "use": "Il modello propone, il codice certifica."
+    },
+    {
+     "text": "FinVerify returns Reject when a violation is established and Ab- stain when required evidence is insufficient",
+     "use": "Tre esiti per ogni controllo: ok, problema, non verificabile."
+    },
+    {
+     "text": "increases accepted-claim precision from the LLM judge’s 56.4% to 76.7%, with 81.2% coverage",
+     "use": "Il controllo nel codice alza la precisione."
+    }
+   ]
+  },
+  {
+   "key": "memos2026",
+   "theme": "Controlli automatici e revisori con modelli linguistici",
+   "title": "LLM-Generated Investment Research Memos Need Validation",
+   "authors": [
+    "Xukang Gong",
+    "Chenri Luo",
+    "Binyan Yu",
+    "Xiao-Yang Liu"
+   ],
+   "year": 2026,
+   "venue": "arXiv (preprint, 2026-11-03)",
+   "doi": null,
+   "openalex": null,
+   "arxiv": "2611.04375",
+   "cited_by": null,
+   "read": "testo completo",
+   "source": "https://arxiv.org/abs/2611.04375",
+   "quotes": [
+    {
+     "text": "only 1.17–1.77% of claims are refuted, yet 36.94–41.11% of memos contain at least one refuted claim",
+     "use": "Un errore raro per frase diventa frequente per documento: si controlla ogni numero."
+    }
+   ]
+  }
+ ]
+}
