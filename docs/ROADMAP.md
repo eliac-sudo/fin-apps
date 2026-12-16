@@ -52,6 +52,16 @@ Si scrivono prima, si conta, si lancia una volta. Le idee nate guardando i risul
 - **Previsioni:** colonna «cosa è successo davvero» quando il dato esce.
 - **Test:** la scheda già mostra tutto; aggiungere una riga di sintesi in alto con «quante ipotesi reggono su quante».
 
+## 6. Idee da discutere (16 dicembre 2026)
+
+Salvate su richiesta dell'utente, da decidere più avanti.
+
+- **Revisore statistico, parte 1 (gratis, nel codice):** uno script rilegge tutti i risultati congelati (v1–v26) e calcola la correzione per test multipli su tutto il programma, non solo dentro ogni test; la soglia t > 3 (Harvey, Liu e Zhu 2016); bootstrap e permutazioni sugli stessi numeri, perché i rendimenti hanno code grasse e il t-test le ignora (in v26 il confronto con giorni a caso ha ribaltato il verdetto); lo Sharpe deflazionato e la probabilità di overfitting (Bailey e López de Prado 2014, Bailey e altri 2017); finestre sovrapposte e numero minimo di casi. Esce una tabella «regge ancora / non più».
+- **Revisore statistico, parte 2 (a pagamento):** un agente legge ogni pre-registrazione con i suoi risultati e scrive una recensione con una checklist fissa presa dalla letteratura (Harvey-Liu-Zhu, White 2000, Hansen 2005, Bailey-López de Prado, McLean-Pontiff 2016); il codice scarta numeri e citazioni che non trova nei file. Prima la stima del costo.
+- **Agente quant con ricerca:** strumenti per letteratura (OpenAlex, arXiv, già nel codice), software su GitHub e ricerca web. Ha senso come critico e bibliotecario di metodi, non come fabbrica di idee: ogni idea in più è un test in più e alza il rischio di trovare qualcosa per caso. Va costruito dopo il revisore, con un tetto di spesa, e le sue idee contano solo dopo una pre-registrazione e una prova sui dati futuri.
+- **Infrastruttura per tre app sul server (BZD, Candela, Ambra):** prima 2 GB di swap e un tetto di memoria per servizio; Candela legge prezzi e storici dai file di BZD invece di chiederli di nuovo a Yahoo. Ambra solo se l'utente approva l'installazione con pip.
+- **Bot di arbitraggio:** solo dopo qualche settimana di registro (`python -m bzd.arbmulti riepilogo`), prima sulla carta, soldi veri solo con una decisione dell'utente sull'importo.
+
 ## Cosa non faremo
 
 - Fonti a pagamento o l'API di X.
