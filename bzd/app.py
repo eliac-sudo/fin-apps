@@ -301,6 +301,13 @@ class Handler(BaseHTTPRequestHandler):
                 self.send(200, json.dumps(S.clean(CLF.view())).encode())
             elif url.path == "/api/forecasts":
                 self.send(200, json.dumps(S.clean(forecasts_view())).encode())
+            elif url.path == "/api/arbitraggi":
+                from . import arbmulti as AM, arbitraggio as AR
+                try:
+                    kr = json.loads((AR.root() / "ultimo.json").read_text())
+                except (OSError, ValueError):
+                    kr = None
+                self.send(200, json.dumps(S.clean({**AM.view(), "kraken": kr})).encode())
             elif url.path == "/api/wiki":
                 self.send(200, json.dumps(WK.pages()).encode())
             elif url.path in ("/api/source", "/api/data"):
