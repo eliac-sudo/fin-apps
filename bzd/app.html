@@ -313,6 +313,7 @@ html[data-theme=militech] .b3hud b{color:var(--y)}html[data-theme=militech] .b3l
 html[data-theme=kangtao] .brain3d{background:radial-gradient(ellipse at 50% 40%,#0f2b27 0%,#071614 60%,#051110 100%);border-color:rgba(82,220,199,.35)}
 html[data-theme=kangtao] .b3lab{border-radius:9px;border-left:0;border:1px solid color-mix(in srgb,var(--kc) 60%,transparent);text-transform:none;letter-spacing:.02em;font-family:var(--body)}
 @media (max-width:700px){.brain3d{height:420px}.b3hud.bl,.b3hud.br{display:none}}
+.pill{display:inline-block;font-size:10.5px;font-weight:650;letter-spacing:.05em;padding:1px 6px;border-radius:4px;border:1px solid var(--s1);color:var(--s1)}.pill.muted{border-color:var(--border);color:var(--muted)}
 /* ---- the other layouts: the same HUD ideas, lighter, in their own colours ---- */
 html:not([data-theme]),html[data-theme=bzd],html[data-theme=militech],html[data-theme=kangtao]{--mono:"Share Tech Mono",ui-monospace,"Cascadia Mono","Consolas",monospace}
 html:not([data-theme]) main,html[data-theme=bzd] main,html[data-theme=militech] main{counter-reset:hud-sec}
@@ -698,9 +699,9 @@ function drawLabels(){const box=$("#lbBox");if(!box||!LB)return;if(LB.error){box
     el("div",{class:"chips"},LB.labels.map(l=>el("button",{class:"chip",onclick:()=>sendLabel(t.id,l)},names[l]||l))),LB.failed?el("p",{class:"notice bad"},"Non salvata, riprova."):"")}
 /* everyday tabs first; the lab (tests, model proposals, plan, bots, engine) after a divider, smaller */
 const TABS=[["oggi","Oggi"],["tecnica","Analisi tecnica"],["opzioni","Opzioni"],["sentiment","Sentiment"],["chi","Chi compra"],["previsioni","Previsioni"],["alert","Alert"],
-  ["test","Test"],["strategie","Strategie"],["mappa","MAP"],["aisetups","AIsetups"],["classifiche","Classifiche"],["piano","Piano"],["bots","Bots"],["motore","Motore"]];
+  ["test","Test"],["strategie","Strategie"],["mappa","MAP"],["arbitraggi","Arbitraggi"],["aisetups","AIsetups"],["classifiche","Classifiche"],["piano","Piano"],["bots","Bots"],["motore","Motore"]];
 let NAVMORE=false;addEventListener("click",()=>{if(NAVMORE){NAVMORE=false;render()}});
-const LAB_TABS=new Set(["test","strategie","mappa","aisetups","classifiche","piano","bots","motore"]);
+const LAB_TABS=new Set(["test","strategie","mappa","arbitraggi","aisetups","classifiche","piano","bots","motore"]);
 const PARTS={slancio:"Slancio",rsi:"RSI",estensione:"Distanza dalla media",funding:"Funding",oi:"Leva (OI)",posizionamento:"Speculatori",calma:"Calma (volatilità bassa)"};
 const BANDS=[
   {word:"ipervenduto",short:"ipervenduto",range:"0–19",brief:"Venduto forte e in fretta: quasi tutto è ai minimi della sua storia.",long:"Quasi tutti i fattori sono ai minimi rispetto alla storia di questo mercato: è stato venduto forte e in fretta, e chi usava la leva è già in buona parte uscito. Lo spazio per nuove vendite forzate si riduce, ma un mercato così può continuare a scendere: non è un segnale d'acquisto."},
@@ -1040,6 +1041,53 @@ motore(){
       el("details",{style:"margin-top:8px"},el("summary",null,"Chi importa chi, letto dal codice ("+W.modules.length+" collegamenti)"),el("p",{class:"tiny muted"},"Calcolato a ogni apertura dagli import dei file in bzd/, quindi non può restare indietro rispetto al codice."),
         el("div",{class:"wmods"},[...new Set(W.modules.map(m=>m[0]))].map(a=>el("div",{class:"small"},el("button",{class:"linkish",onclick:()=>showSource("bzd/"+a+".py",1)},a)," → ",W.modules.filter(m=>m[0]===a).map(m=>m[1]).join(", ")))))),
     el("p",{class:"tiny"},"Il wiki sta in docs/wiki/: una pagina per parte del motore. python -m bzd.wiki lint controlla che citazioni e link portino a qualcosa di vero.")]},
+arbitraggi(){
+  if(!AB.data){if(!AB.loading)loadAB();return el("p",{class:"muted"},"Leggo i prezzi degli exchange…")}
+  if(Date.now()-AB.at>60000&&!AB.loading)setTimeout(loadAB,0);
+  if(AB.data.error)return el("p",{class:"notice bad"},"I dati degli arbitraggi non si leggono.");
+  const A=AB.data,L=A.last,N=A.names||{},nm=k=>N[k]||k,pp=(v,d=2)=>v==null?el("span",{class:"muted"},"–"):el("span",{class:v>0?"pos":v<0?"neg":"muted"},sgn(v*100,d)+"%");
+  const ago=t=>{if(!t)return"–";const m=Math.round((Date.now()-new Date(t))/60000);return m<1?"ora":m<60?m+" min":Math.floor(m/60)+" h "+(m%60)+" min"};
+  if(!L)return [el("p",{class:"hero"},"Arbitraggi"),el("p",{class:"notice"},"Il servizio non ha ancora fatto una lettura: riprova tra un minuto.")];
+  const ok=Object.keys(L.venues||{}).length,all=Object.keys(N).length,errs=Object.entries(L.errors||{}).filter(([k])=>!k.includes(" "));
+  const G=(L.gaps||[]).filter(g=>AB.kind==="tutti"||g.kind===AB.kind),hot=(L.gaps||[]).filter(g=>g.net>=(A.alert||{})[g.kind]);
+  const kind=k=>k==="dex"?el("span",{class:"pill"},"DEX"):el("span",{class:"pill muted"},"CEX");
+  const gapCols=[{k:"asset",label:"Asset",cell:r=>el("b",null,r.asset.replace("·x","x").replace("·on","on"))},{k:"buy",label:"Compri su",cell:r=>nm(r.buy)},{k:"sell",label:"Vendi su",cell:r=>nm(r.sell)},
+    {k:"net",label:"Netto",num:true,val:r=>r.net,cell:r=>pp(r.net),title:"Dopo le commissioni taker dei due exchange; le DEX includono pool e gas"},{k:"venues",label:"Exchange",num:true},{k:"kind",label:"Tipo",cell:r=>kind(r.kind)},{k:"since",label:"Da",cell:r=>r.since?ago(r.since):"–"}];
+  const rec=A.recurrence||[];
+  const recCols=[{k:"asset",label:"Asset"},{k:"buy",label:"Compri su",cell:r=>nm(r.buy)},{k:"sell",label:"Vendi su",cell:r=>nm(r.sell)},{k:"episodes",label:"Volte",num:true,title:"Episodi separati con almeno l'1% netto"},
+    {k:"minutes",label:"Minuti",num:true},{k:"longest_min",label:"Il più lungo",num:true,cell:r=>r.longest_min>=60?Math.floor(r.longest_min/60)+" h "+(r.longest_min%60)+" min":r.longest_min+" min"},{k:"best",label:"Massimo",num:true,val:r=>r.best,cell:r=>pp(r.best,1)},{k:"last",label:"Ultima volta",cell:r=>ago(r.last)}];
+  const T=L.tokens||[],tokCols=[{k:"asset",label:"Token",cell:r=>el("b",null,r.asset.replace("·x","x").replace("·on","on"))},{k:"kind",label:"Emittente"},{k:"ref",label:"Contro"},{k:"premium",label:"Premio",num:true,val:r=>r.premium,cell:r=>pp(r.premium)},
+    {k:"open",label:"Mercato",cell:r=>r.open?el("span",{class:"pos"},"aperto"):el("span",{class:"muted"},"chiuso")},{k:"venues",label:"Piazze",num:true,val:r=>r.venues.length,cell:r=>el("span",{title:r.venues.map(nm).join(", ")},r.venues.length===1?nm(r.venues[0]):r.venues.length+" piazze")}];
+  const K=L.korea||[],kr=K.filter(r=>["BTC","ETH","XRP","SOL","DOGE"].includes(r.asset)),krMed=K.length?K.map(r=>r.premium).sort((a,b)=>a-b)[Math.floor(K.length/2)]:null;
+  const KR=A.kraken,krRows=KR&&KR.top?KR.top.filter(r=>r.pair.includes("/")):[];
+  return [el("p",{class:"hero"},"Arbitraggi: divari di prezzo tra exchange"),
+    el("p",{class:"sub"},"Ogni minuto leggo i prezzi pubblici di "+all+" piazze: gli exchange più grandi, i due coreani e due DEX (Jupiter su Solana, ParaSwap su Ethereum, con prezzi eseguibili per 5.000 $ e il gas). Per ogni asset trovo dove costa meno comprare e dove si vende meglio, dopo le commissioni. Guardo anche azioni e oro tokenizzati contro l'originale. Registro tutto per vedere se le occasioni si ripetono. È informazione: non compra e non vende."),
+    el("div",{class:"kv",style:"margin:6px 0 12px"},
+      el("div",null,el("b",null,ok+" / "+all),el("span",null,"piazze lette")),
+      el("div",null,el("b",{class:hot.length?"pos":null},String(hot.length)),el("span",null,"divari sopra la soglia d'alert")),
+      el("div",null,el("b",null,G.length?sgn(G[0].net*100,2)+"%":"–"),el("span",null,"il migliore adesso")),
+      el("div",null,el("b",null,String(rec.length)),el("span",null,"coppie sopra l'1% negli ultimi 7 giorni")),
+      el("div",null,el("b",null,krMed==null?"–":sgn(krMed*100,1)+"%"),el("span",null,"premio coreano (mediana)"))),
+    el("section",{class:"card"},el("div",{class:"selectline"},el("h2",null,"Adesso"),el("div",{class:"seg"},[["tutti","Tutti"],["cex","Solo exchange"],["dex","Con una DEX"]].map(([k,t])=>el("button",{"aria-pressed":String(AB.kind===k),onclick:()=>{AB.kind=k;render()}},t)))),
+      el("p",{class:"small",style:"margin:2px 0 8px"},"Lettura del "+new Date(L.at).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"})+". Il netto è già dopo le commissioni: sotto zero non c'è guadagno. Alert su Telegram da +"+fmt((A.alert||{}).cex*100,1)+"% tra exchange e +"+fmt((A.alert||{}).dex*100,1)+"% con una DEX, se il divario regge due letture."),
+      Table(gapCols,G.slice(0,25),{maxH:520}),
+      el("p",{class:"tiny",style:"margin:6px 0 0"},"Per incassare servono soldi già su entrambe le piazze, oppure spostare le monete, e ci vogliono minuti o ore. Un divario che dura ore è quasi sempre un portafoglio chiuso per depositi o prelievi: nessuno può chiuderlo. Prelievi e rete non sono contati.")),
+    el("section",{class:"card"},el("h2",null,"Si ripetono? Ultimi 7 giorni"),
+      rec.length?Table(recCols,rec,{maxH:420}):el("p",{class:"small muted"},"Nessun divario sopra l'1% netto finora. Il registro è partito il 16 dicembre 2026: le prime statistiche arrivano nei prossimi giorni."),
+      el("p",{class:"tiny",style:"margin:6px 0 0"},"Un episodio sono minuti di fila sopra l'1% netto. Se le stesse coppie tornano spesso e per abbastanza tempo, vale la pena pensare a un bot: prima un test sulla carta, poi soldi veri solo con una tua decisione sull'importo.")),
+    el("div",{class:"grid g2"},
+      el("section",{class:"card"},el("h2",null,"Azioni e oro tokenizzati"),T.length?Table(tokCols,T,{maxH:420}):el("p",{class:"small muted"},"Nessun token letto."),
+        el("p",{class:"tiny",style:"margin:6px 0 0"},"Il prezzo mediano del token (xStocks finisce in x, Ondo in on) contro l'azione vera su Yahoo. A mercato chiuso il confronto è con l'ultima chiusura, quindi non è un'occasione. L'oro tokenizzato (PAXG, XAUT, un'oncia) è confrontato con il future, che di solito sta 0,5–1% sopra l'oro fisico.")),
+      el("section",{class:"card"},el("h2",null,"Premio coreano"),K.length?Table([{k:"asset",label:"Asset"},{k:"premium",label:"Premio",num:true,val:r=>r.premium,cell:r=>pp(r.premium)},{k:"venues",label:"Dove",cell:r=>r.venues.map(nm).join(", ")}],K.slice(0,15),{maxH:420}):el("p",{class:"small muted"},"Nessun dato."),
+        el("p",{class:"tiny",style:"margin:6px 0 0"},"Upbit e Bithumb in won, al cambio vero, contro la mediana degli altri. In Corea i controlli sui capitali tengono aperto il divario per settimane: si guarda, non si arbitra. Un premio alto di solito vuol dire tanta voglia di comprare dei piccoli coreani."))),
+    el("section",{class:"card"},el("h2",null,"Kraken in valuta locale"),krRows.length?Table([{k:"pair",label:"Coppia"},{k:"edge",label:"Distanza dal giusto",num:true,val:r=>r.edge,cell:r=>pp(r.edge)}],krRows,{}):el("p",{class:"small muted"},"Nessun dato."),
+      el("p",{class:"tiny",style:"margin:6px 0 0"},"I book di Kraken in CAD, EUR, GBP, AUD, CHF, JPY e stablecoin contro il prezzo giusto, dopo la commissione (il monitor nato dal crollo del dollaro canadese di novembre). Il test v25 sugli ordini fermi a −5% gira sulla carta fino a dicembre 2027.")),
+    el("section",{class:"card"},el("h2",null,"Fonti"),
+      el("div",{class:"chips",style:"display:flex;flex-wrap:wrap;gap:6px"},Object.keys(N).map(k=>{const n=(L.venues||{})[k],e=(L.errors||{})[k];return el("span",{class:"chip",style:e?"border-color:var(--crit);color:var(--crit)":null,title:e?"Errore: "+e:n+" mercati letti"},nm(k)+" "+(e?"✕":n||0))})),
+      el("details",{style:"margin-top:8px"},el("summary",null,"Book scartati perché troppo larghi ("+(L.wide||[]).length+") o con un prezzo lontano dagli altri ("+(L.odd||[]).length+")"),
+        el("p",{class:"tiny"},(L.wide||[]).map(w=>w.asset.replace("·","")+" su "+nm(w.venue)+" "+sgn(w.spread*100,1)+"%").join(" · ")||"nessuno"),
+        el("p",{class:"tiny"},(L.odd||[]).map(w=>w.asset.replace("·","")+" su "+nm(w.venue)+" "+sgn(w.off*100,0)+"%: probabilmente un altro token con lo stesso nome").join(" · ")||"")),
+      el("p",{class:"tiny",style:"margin:6px 0 0"},"Prezzi pubblici, senza chiavi. Si scartano i book con meno di 1.000 $ in cima e meno di 250.000 $ scambiati al giorno, quelli con una forbice sopra il 2% e i prezzi a più del 25% dalla mediana degli altri."))]},
 alert(){
   const a=D.alerts,items=[...a.moves.map(m=>({kind:"movimenti",time:m.at,ic:m.down?"🔻":"🔺",name:m.label,title:m.label+" "+sgn(m.pct,1)+"% in "+m.window,line:m.position?"Prezzo "+m.position:"Soglia "+sgn(m.limit_pct,1)+"%",plan:m.plan_key?{key:m.plan_key,why:m.label+", forte movimento"}:null})),
     ...a.resets.map(r=>({kind:"reset",time:r.bar,ic:"🔄",name:r.label,title:r.label+", reset "+r.frame,line:"RSI "+fmt(r.rsi)+", "+r.kind,plan:r.plan_key?{key:r.plan_key,why:r.label+", reset "+r.frame,short:r.trend==="ribasso"}:null})),
@@ -1827,6 +1875,8 @@ async function loadFc(){try{const r=await fetch("/api/forecasts");FC.data=r.ok?a
 /* AIsetups: the model's proposals and how they went, read-only */
 const AIS={data:null};
 const CL={data:null,sec:"azioni"};
+const AB={data:null,at:0,kind:"tutti"};
+async function loadAB(){AB.loading=true;try{const r=await fetch("/api/arbitraggi");AB.data=r.ok?await r.json():{error:true}}catch(e){AB.data={error:true}}AB.loading=false;AB.at=Date.now();if(tab==="arbitraggi")render()}
 /* MAP: sea trade on a world map, read-only */
 const MP={data:null,world:null,kind:"tutto",layers:{rotte:true,stretti:true,eventi:true,notizie:true},sel:null,nt:"",np:"",nl:2,ng:""};
 async function loadMap(){if(MP.loading)return;MP.loading=true;try{const [a,b]=await Promise.all([fetch("/api/mappa"),MP.world?null:fetch("/api/mappa/mondo")]);MP.data=a.ok?await a.json():{error:true};if(b)MP.world=b.ok?await b.json():[]}catch(e){MP.data={error:true};MP.world=MP.world||[]}MP.loading=false;

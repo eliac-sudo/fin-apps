@@ -242,7 +242,21 @@ def send_alert(alerts):
         send_text(text(alerts))
 
 
+def run_multi():
+    """The multi-exchange watch (bzd/arbmulti.py), once a minute in its own thread so a slow DEX read never delays Kraken."""
+    from . import arbmulti
+    while True:
+        t = time.time()
+        try:
+            arbmulti.step()
+        except Exception as e:  # noqa: BLE001
+            print(f"{datetime.now(timezone.utc):%Y-%m-%d %H:%M} multi errore: {type(e).__name__}: {e}", flush=True)
+        time.sleep(max(5, 60 - (time.time() - t)))
+
+
 def run():
+    import threading
+    threading.Thread(target=run_multi, daemon=True, name="arbmulti").start()
     while True:
         t = time.time()
         try:
