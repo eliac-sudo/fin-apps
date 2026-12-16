@@ -90,7 +90,8 @@ def collect(config=CONFIG):
                 p, p_source = float((stats.t(n - 1) if n and n > 2 else stats.norm()).sf(x["t"])), "ricalcolato da t"
             rows.append({"id": hid, "version": ver, "family": family(hid), "kind": "descrittiva" if desc else "confermativa",
                          "p": p, "p_source": p_source, "t": x.get("t"), "n": n, "n_unit": n_key,
-                         "outcome": outcome, "held": outcome in HELD, "name": x.get("name")})
+                         "outcome": outcome, "held": outcome in HELD, "name": x.get("name"),
+                         "mean_net": x.get("mean_net") if isinstance(x.get("mean_net"), (int, float)) else None})
         if not found and verdict:  # a test judged by rules with no p-value (v25: profit and capital): still a try, still counted
             for k, v in verdict.items():
                 if isinstance(v, bool) and k.startswith("H"):
@@ -202,9 +203,12 @@ def judge(r):
         reasons.append(f"t {r['z']:.2f} sotto la soglia 3" if r["z"] is not None else "t non disponibile")
     if r["statcheck"] == "non torna":
         reasons.append("il p-value non torna con t e numero di casi")
+    if r.get("mean_net") is not None and r["mean_net"] <= 0:
+        reasons.append(f"netto dei costi negativo ({100 * r['mean_net']:+.2f}% medio): regge la statistica, non il guadagno")
     if r["null_prob"] and r["null_prob"]["4:1"] > 0.05:
         reasons.append(f"con probabilità a priori 4:1 contro, la probabilità che non ci sia effetto resta {100 * r['null_prob']['4:1']:.0f}%")
-    if holm_ok and t_ok and r["statcheck"] != "non torna":
+    net_ok = r.get("mean_net") is None or r["mean_net"] > 0
+    if holm_ok and t_ok and r["statcheck"] != "non torna" and net_ok:
         return ("regge" if not reasons else "regge, con note"), reasons
     if holm_ok or bhy_ok:
         return "con riserva", reasons
@@ -255,12 +259,12 @@ def markdown(rows, s, now):
     out += ["", "«P(nessun effetto)» è il p-value «bayesiano» di Harvey (2017): con il fattore di Bayes minimo exp(−Z²/2), la probabilità "
             "che l'effetto non ci sia, partendo da pari probabilità (1:1) o da 4 a 1 contro. È un limite favorevole all'idea: il valore vero è più alto. "
             "«≈ z» vuol dire che il file non ha un t e lo z viene dal p (v9 usa correlazioni e mediane, non un t-test).", "",
-            "Questo livello guarda solo la statistica: non sa se il guadagno copre i costi (v4 regge qui, ma il suo test diceva che il margine "
-            "non copre i costi) né se i casi sono davvero indipendenti (v9 conta 4.434 trader su periodi che si sovrappongono).",
-            "", "## Cosa manca (passo due)", "",
-            "Lo Sharpe deflazionato, il bootstrap a blocchi e le correzioni per le posizioni che si accavallano servono le serie operazione per "
-            "operazione, che i file congelati non tengono. Si rifanno i calcoli dei test che reggono con le stesse regole, salvando le serie, "
-            "senza toccare il verdetto ufficiale.", "",
+            "Dove il file del test ha il guadagno netto dei costi, il revisore lo guarda: un risultato che perde dopo i costi non «regge» "
+            "(v4 e O2 reggono come statistica, non come guadagno). Questo livello non sa se i casi sono davvero indipendenti "
+            "(v9 conta 4.434 trader su periodi che si sovrappongono).", "",
+            "## Passo due", "",
+            "Sharpe deflazionato, bootstrap a blocchi e Newey-West servono le serie, che i file congelati non tengono: le ricostruisce "
+            "`bzd/revisione_serie.py` con il codice dei test, senza toccare i verdetti. Risultati in `docs/REVISIONE_SERIE.md`.", "",
             "## Tutte le ipotesi confermative", "",
             "| Ipotesi | t | p | n | Esito nel test | Controllo p |", "|---|---|---|---|---|---|"]
     for r in rows:
