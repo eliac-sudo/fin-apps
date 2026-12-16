@@ -2,6 +2,7 @@
 
 Le modifiche al motore, dalla più recente. Il dettaglio è nella storia di git; com'è il programma adesso sta in `docs/STATO.md`.
 
+- **2026-12-16** · [[revisore]] statistico, livello 1: 179 ipotesi registrate, correzione su tutto il programma (Holm 5%, BHY 1%), soglia t > 3, fattore di Bayes minimo, p ricalcolati. Dei 19 risultati che reggevano, 11 reggono ancora, 6 non più (fra cui v3 O2 e v19), 2 non controllabili.
 - **2026-12-16** · [[letteratura]] per il revisore statistico: 57 lavori controllati su OpenAlex, Crossref e arXiv, 23 letti per intero, 36 citazioni verificate parola per parola sul testo; formule (Sharpe deflazionato, Sharpe probabilistico, fattore di Bayes minimo) rifatte sugli esempi degli articoli; progetto del revisore in due livelli.
 - **2026-12-16** · [[arbitraggio]]: il monitor guarda 17 piazze (exchange, Corea, DEX Jupiter e ParaSwap), cripto, azioni tokenizzate e oro tokenizzato; alert sui divari netti che reggono due letture; registro della ricorrenza; nuova scheda «Arbitraggi».
 - **2026-12-16** · App: nell'Analisi tecnica l'elenco dei mercati è più largo, diviso per gruppo, con la variazione di oggi e il trend su tutti e cinque i timeframe (prima si vedeva solo il 4h). La mappa del Motore è un grafo 3D (3d-force-graph): fonti → uscite, etichette solo dove servono, ricerca, filtro per tipo, colori di ogni layout.

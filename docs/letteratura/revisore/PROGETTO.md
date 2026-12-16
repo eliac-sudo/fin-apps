@@ -88,9 +88,9 @@ Per ogni domanda la risposta è *ok*, *problema* o *non verificabile*, sempre co
 - Non cambia verdetti e non propone strategie.
 - Non cerca letteratura nuova. Quella si aggiunge solo passando da OpenAlex, Crossref o arXiv e dal controllo delle citazioni; l'eventuale agente quant futuro userà la stessa porta.
 
-**Modello.** Opus 5.5, quello predefinito del progetto, a sforzo alto, con gli estratti della letteratura in cache. Le revisioni non sono urgenti, quindi possono andare in batch a metà prezzo.
+**Modello: Haiku 5.5 ovunque per ora** (decisione dell'utente, 16 dicembre 2026: «usiamo solo Haiku ovunque per ora», dopo aver visto che Opus su 26 test costava circa 10 $). Si passa a un modello più grande solo se le revisioni di Haiku risultano generiche o sbagliate, e solo con un nuovo via. Gli estratti della letteratura vanno in cache.
 
-**Costo stimato**, da misurare con il conteggio dei token prima di partire:
+**Costo stimato**, da misurare con il conteggio dei token prima di partire. Con Haiku 5.5 (0,10 $ per milione in entrata, 0,50 $ in uscita) i 26 test costano circa 0,25 $ in tutto. La tabella sotto è la stima fatta all'inizio con Opus:
 
 | Voce | Stima |
 |---|---|
