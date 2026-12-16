@@ -7,7 +7,7 @@ Calcolata il 16/12/2026 da `python -m bzd.revisore` (livello 1, nel codice, grat
 - Ipotesi registrate: **179** (101 confermative, 78 descrittive). Sono le prove fatte dal programma: ogni prova in più alza la soglia per tutte.
 - Confermative con un p-value: 99. Corrette insieme con Holm al 5% e Benjamini-Hochberg-Yekutieli all'1% (Harvey, Liu e Zhu 2016).
 - Reggevano nei test: **19**, in 9 famiglie di idee diverse.
-- Secondo parere: regge 11, con riserva 0, non più 6, non controllabile 2.
+- Secondo parere: regge 9, con riserva 2, non più 6, non controllabile 2.
 - p-value che non tornano con t e numero di casi: nessuno.
 
 ## I risultati che reggevano
@@ -17,8 +17,8 @@ Calcolata il 16/12/2026 da `python -m bzd.revisore` (livello 1, nel codice, grat
 | v9/results/P1 | copia dei trader Hyperliquid | ≈ 30.3 | 1.8e-201 | sì | sì | 0.0% / 0.0% | **regge** | stessa famiglia di altre 2 conferme (copia dei trader Hyperliquid): contano come una |
 | v9/results/P2 | copia dei trader Hyperliquid | ≈ 8.3 | 4.6e-17 | sì | sì | 0.0% / 0.0% | **regge** | stessa famiglia di altre 2 conferme (copia dei trader Hyperliquid): contano come una |
 | v9/results/P3 | copia dei trader Hyperliquid | ≈ 3.4 | 3.2e-04 | sì | no | 0.3% / 1.1% | **regge, con note** | non passa BHY all'1% su tutto il programma; stessa famiglia di altre 2 conferme (copia dei trader Hyperliquid): contano come una |
-| v4/results/N1 | momentum BYZ/SZT | 3.65 | 1.4e-04 | sì | sì | 0.1% / 0.5% | **regge** | stessa famiglia di altre 2 conferme (momentum BYZ/SZT): contano come una |
-| v4/results/N2 | momentum BYZ/SZT | 3.74 | 1.0e-04 | sì | sì | 0.1% / 0.4% | **regge** | stessa famiglia di altre 2 conferme (momentum BYZ/SZT): contano come una |
+| v4/results/N1 | momentum BYZ/SZT | 3.65 | 1.4e-04 | sì | sì | 0.1% / 0.5% | **con riserva** | netto dei costi negativo (-0.77% medio): regge la statistica, non il guadagno; stessa famiglia di altre 2 conferme (momentum BYZ/SZT): contano come una |
+| v4/results/N2 | momentum BYZ/SZT | 3.74 | 1.0e-04 | sì | sì | 0.1% / 0.4% | **con riserva** | netto dei costi negativo (-0.04% medio): regge la statistica, non il guadagno; stessa famiglia di altre 2 conferme (momentum BYZ/SZT): contano come una |
 | v4/results/N4 | momentum BYZ/SZT | 2.49 | 0.0066 | no | no | 4.3% / 15.3% | **non più** | non passa Holm al 5% su tutto il programma; non passa BHY all'1% su tutto il programma; t 2.49 sotto la soglia 3; con probabilità a priori 4:1 contro, la probabilità che non ci sia effetto resta 15%; stessa famiglia di altre 2 conferme (momentum BYZ/SZT): contano come una |
 | v19/main | short sulle nuove quotazioni | 3.12 | 0.002 | no | no | 0.8% / 3.0% | **non più** | non passa Holm al 5% su tutto il programma; non passa BHY all'1% su tutto il programma; stessa famiglia di altre 5 conferme (short sulle nuove quotazioni): contano come una |
 | v22/H1 | short sulle nuove quotazioni | 5.17 | 1.2e-06 | sì | sì | 0.0% / 0.0% | **regge** | stessa famiglia di altre 5 conferme (short sulle nuove quotazioni): contano come una |
@@ -32,15 +32,15 @@ Calcolata il 16/12/2026 da `python -m bzd.revisore` (livello 1, nel codice, grat
 | v16/H2 | v16 | 4.20 | 1.1e-04 | sì | sì | 0.0% / 0.1% | **regge** | – |
 | v25/H1 | v25 | – | – | – | – | – | **non controllabile** | nessun p-value nel file: verdetto da regole (es. utile e capitale), non da un test; stessa famiglia di un'altra conferma (v25): contano come una |
 | v25/H2 | v25 | – | – | – | – | – | **non controllabile** | nessun p-value nel file: verdetto da regole (es. utile e capitale), non da un test; stessa famiglia di un'altra conferma (v25): contano come una |
-| v3/results/O2 | v3 | 2.89 | 0.0023 | no | no | 1.5% / 5.8% | **non più** | non passa Holm al 5% su tutto il programma; non passa BHY all'1% su tutto il programma; t 2.89 sotto la soglia 3; con probabilità a priori 4:1 contro, la probabilità che non ci sia effetto resta 6% |
+| v3/results/O2 | v3 | 2.89 | 0.0023 | no | no | 1.5% / 5.8% | **non più** | non passa Holm al 5% su tutto il programma; non passa BHY all'1% su tutto il programma; t 2.89 sotto la soglia 3; netto dei costi negativo (-0.95% medio): regge la statistica, non il guadagno; con probabilità a priori 4:1 contro, la probabilità che non ci sia effetto resta 6% |
 
 «P(nessun effetto)» è il p-value «bayesiano» di Harvey (2017): con il fattore di Bayes minimo exp(−Z²/2), la probabilità che l'effetto non ci sia, partendo da pari probabilità (1:1) o da 4 a 1 contro. È un limite favorevole all'idea: il valore vero è più alto. «≈ z» vuol dire che il file non ha un t e lo z viene dal p (v9 usa correlazioni e mediane, non un t-test).
 
-Questo livello guarda solo la statistica: non sa se il guadagno copre i costi (v4 regge qui, ma il suo test diceva che il margine non copre i costi) né se i casi sono davvero indipendenti (v9 conta 4.434 trader su periodi che si sovrappongono).
+Dove il file del test ha il guadagno netto dei costi, il revisore lo guarda: un risultato che perde dopo i costi non «regge» (v4 e O2 reggono come statistica, non come guadagno). Questo livello non sa se i casi sono davvero indipendenti (v9 conta 4.434 trader su periodi che si sovrappongono).
 
-## Cosa manca (passo due)
+## Passo due
 
-Lo Sharpe deflazionato, il bootstrap a blocchi e le correzioni per le posizioni che si accavallano servono le serie operazione per operazione, che i file congelati non tengono. Si rifanno i calcoli dei test che reggono con le stesse regole, salvando le serie, senza toccare il verdetto ufficiale.
+Sharpe deflazionato, bootstrap a blocchi e Newey-West servono le serie, che i file congelati non tengono: le ricostruisce `bzd/revisione_serie.py` con il codice dei test, senza toccare i verdetti. Risultati in `docs/REVISIONE_SERIE.md`.
 
 ## Tutte le ipotesi confermative
 
