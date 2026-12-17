@@ -534,7 +534,11 @@ function wikiBrain(){const W=WK.data,P=W.pages,K=W.kinds.map(([k])=>k),pages=Obj
   const nodes=[];K.forEach((k,ki)=>{const ps=pages.filter(p=>p.kind===k).sort((a,b)=>a.title.localeCompare(b.title)),x=-1+2*ki/Math.max(1,K.length-1);
     ps.forEach((p,i)=>{const a=i/ps.length*Math.PI*2+ki*.7,rr=(.25+.4*((i%3)/2))*Math.sqrt(1-Math.min(.85,x*x*.5));nodes.push({p,x:x*.95+(rnd()-.5)*.12,y:Math.sin(a)*rr*.75,z:Math.cos(a)*rr})})});
   const byslug=Object.fromEntries(nodes.map(n=>[n.p.slug,n])),edges=[];for(const n of nodes)for(const t of n.p.feeds)if(byslug[t])edges.push({a:n,b:byslug[t],ph:rnd()});
-  const wrap=el("div",{class:"brain"}),cv=el("canvas",{"aria-label":"Mappa neurale del motore: trascina per ruotare, clic su un nodo per aprirne la pagina"}),tipb=el("div",{class:"btip"});
+  // lighter and clearer (16 Dec 2026): glow drawn once per colour, 30 frames a second, labels only on hubs/hover/selection, never overlapping
+  const deg={};for(const e of edges){deg[e.a.p.slug]=(deg[e.a.p.slug]||0)+1;deg[e.b.p.slug]=(deg[e.b.p.slug]||0)+1}
+  const hubs=new Set(Object.entries(deg).sort((a,b)=>b[1]-a[1]).slice(0,14).map(x=>x[0]));
+  const SPR={},sprite=c=>SPR[c]||(SPR[c]=(()=>{const s=document.createElement("canvas");s.width=s.height=64;const g=s.getContext("2d"),gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,c);gr.addColorStop(.3,c+"77");gr.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=gr;g.fillRect(0,0,64,64);return s})());
+  const wrap=el("div",{class:"brain",style:"background-image:radial-gradient(ellipse at center,rgba(120,0,20,.18),transparent 62%)"}),cv=el("canvas",{"aria-label":"Mappa neurale del motore: trascina per ruotare, clic su un nodo per aprirne la pagina"}),tipb=el("div",{class:"btip"});
   const hard=W.lint.filter(x=>x.kind!=="fermo").length;
   wrap.append(cv,el("div",{class:"bhud tl"},el("b",null,"BZD // MAPPA NEURALE"),el("div",null,"NODI "+nodes.length+" · SINAPSI "+edges.length+" · MODULI "+W.modules.length),el("div",{style:hard?"color:var(--crit)":""},hard?"INTEGRITÀ ▲ "+hard+" ERRORI":"INTEGRITÀ 100% · LINT OK")),
     el("div",{class:"bhud tr"},W.kinds.map(([k,n])=>el("div",null,el("i",{style:`background:${KC[k]};box-shadow:0 0 8px ${KC[k]}`}),n.toUpperCase()))),
@@ -544,23 +548,28 @@ function wikiBrain(){const W=WK.data,P=W.pages,K=W.kinds.map(([k])=>k),pages=Obj
   const P3=(q)=>{const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);let x=q.x*cy-q.z*sy,z=q.x*sy+q.z*cy,y=q.y;const y2=y*cp-z*sp,z2=y*sp+z*cp,f=Math.min(Wd,Ht*1.6)*.3*zoom,s=3.4/(3.4-z2);return{x:Wd/2+x*f*s,y:Ht/2-y2*f*s,z:z2,s}};
   const lit=n=>!hover||n===hover||edges.some(e=>(e.a===hover&&e.b===n)||(e.b===hover&&e.a===n));
   const curve=(A,B)=>{const mx=(A.x+B.x)/2,my=(A.y+B.y)/2,dx=B.x-A.x,dy=B.y-A.y,l=Math.hypot(dx,dy)||1;return[mx-dy/l*l*.12,my+dx/l*l*.12]};
-  function frame(now){if(!wrap.isConnected)return;if(document.hidden||!visible){requestAnimationFrame(frame);return}const t=(now-t0)/1000;if(auto&&!drag)yaw+=.0025;Object.assign(cam,{yaw,pitch,zoom,auto});
+  let lastDraw=0;const mono=css.getPropertyValue("--mono")||"monospace";
+  function frame(now){if(!wrap.isConnected)return;requestAnimationFrame(frame);if(document.hidden||!visible||now-lastDraw<(drag||hover?25:50))return;const step=Math.min(4,(now-lastDraw)/33);lastDraw=now;
+    const t=(now-t0)/1000;if(auto&&!drag)yaw+=.004*step;Object.assign(cam,{yaw,pitch,zoom,auto});
     if(cv.width!==Math.round((wrap.clientWidth||900)*dpr))size();
-    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,Wd,Ht);const g=ctx.createRadialGradient(Wd/2,Ht/2,10,Wd/2,Ht/2,Wd*.6);g.addColorStop(0,"rgba(120,0,20,.22)");g.addColorStop(1,"rgba(0,0,0,0)");ctx.fillStyle=g;ctx.fillRect(0,0,Wd,Ht);
-    const sp=shell.map(P3),BANDS=5,band=z=>Math.max(0,Math.min(BANDS-1,Math.floor((z+1.3)/2.6*BANDS)));ctx.lineWidth=.6;
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,Wd,Ht);
+    const sp=shell.map(P3),BANDS=4,band=z=>Math.max(0,Math.min(BANDS-1,Math.floor((z+1.3)/2.6*BANDS)));ctx.lineWidth=.5;
     const lp=Array.from({length:BANDS},()=>new Path2D());for(const[i,j]of links){const a=sp[i],b=sp[j],k=band((a.z+b.z)/2);lp[k].moveTo(a.x,a.y);lp[k].lineTo(b.x,b.y)}
-    lp.forEach((path,k)=>{ctx.strokeStyle=`rgba(255,40,70,${.07+.28*(k+.5)/BANDS})`;ctx.stroke(path)});
-    const fl=.78+.22*Math.sin(t*2);for(let k=0;k<BANDS;k++){ctx.fillStyle=`rgba(255,80,100,${(.2+.7*(k+.5)/BANDS)*fl})`;for(const q of sp)if(band(q.z)===k)ctx.fillRect(q.x-1.1,q.y-1.1,2.2*q.s,2.2*q.s)}
+    lp.forEach((path,k)=>{ctx.strokeStyle=`rgba(255,40,70,${.04+.14*(k+.5)/BANDS})`;ctx.stroke(path)});
+    for(let k=0;k<BANDS;k++){ctx.fillStyle=`rgba(255,80,100,${.1+.4*(k+.5)/BANDS})`;for(const q of sp)if(band(q.z)===k)ctx.fillRect(q.x-1,q.y-1,2*q.s,2*q.s)}
     proj=nodes.map(n=>({n,...P3(n)}));const pp=new Map(proj.map(q=>[q.n,q]));
     for(const e of edges){const A=pp.get(e.a),B=pp.get(e.b),on=hover&&(e.a===hover||e.b===hover),[cx,cy]=curve(A,B),c=KC[e.a.p.kind];
-      ctx.strokeStyle=on?c:"rgba(255,60,80,.28)";ctx.globalAlpha=hover&&!on?.25:1;ctx.lineWidth=on?1.8:.9;ctx.shadowColor=c;ctx.shadowBlur=on?12:0;ctx.beginPath();ctx.moveTo(A.x,A.y);ctx.quadraticCurveTo(cx,cy,B.x,B.y);ctx.stroke();
-      for(let k=0;k<(on?3:1);k++){const u=(t*(on?.55:.3)+e.ph+k/3)%1,x=(1-u)**2*A.x+2*(1-u)*u*cx+u*u*B.x,y=(1-u)**2*A.y+2*(1-u)*u*cy+u*u*B.y;ctx.fillStyle="#fff";ctx.shadowColor=c;ctx.shadowBlur=10;ctx.beginPath();ctx.arc(x,y,on?2.4:1.5,0,7);ctx.fill()}
-      ctx.shadowBlur=0;ctx.globalAlpha=1}
-    for(const q of [...proj].sort((a,b)=>a.z-b.z)){const c=KC[q.n.p.kind],on=q.n===hover,sel=q.n.p.slug===WK.page,dim=!lit(q.n),r=(on?7:sel?6:4.2)*q.s,pulse=1+.18*Math.sin(t*3+q.x*.05);
-      ctx.globalAlpha=dim?.25:1;const gl=ctx.createRadialGradient(q.x,q.y,0,q.x,q.y,r*4*pulse);gl.addColorStop(0,c);gl.addColorStop(.25,c+"88");gl.addColorStop(1,"rgba(0,0,0,0)");ctx.fillStyle=gl;ctx.beginPath();ctx.arc(q.x,q.y,r*4*pulse,0,7);ctx.fill();
-      ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(q.x,q.y,r*.45,0,7);ctx.fill();if(sel){ctx.strokeStyle=c;ctx.lineWidth=1;ctx.beginPath();ctx.arc(q.x,q.y,r*2.2+2*Math.sin(t*4),0,7);ctx.stroke()}
-      if(!dim&&(on||sel||q.z>-.15||hover)){ctx.font=`${on?"700 13px":"11px"} ${css.getPropertyValue("--mono")||"monospace"}`;ctx.fillStyle=on?"#fff":`rgba(255,225,230,${.45+.5*(q.z+1)/2})`;ctx.fillText(q.n.p.title.toUpperCase(),q.x+r+5,q.y+4)}ctx.globalAlpha=1}
-    requestAnimationFrame(frame)}
+      if(hover&&!on)continue;ctx.strokeStyle=on?c:"rgba(255,90,110,.22)";ctx.lineWidth=on?2:.8;ctx.beginPath();ctx.moveTo(A.x,A.y);ctx.quadraticCurveTo(cx,cy,B.x,B.y);ctx.stroke();
+      ctx.fillStyle=on?"#fff":c;for(let k=0;k<(on?3:1);k++){const u=(t*(on?.5:.25)+e.ph+k/3)%1,x=(1-u)**2*A.x+2*(1-u)*u*cx+u*u*B.x,y=(1-u)**2*A.y+2*(1-u)*u*cy+u*u*B.y;ctx.fillRect(x-1.2,y-1.2,on?3:2,on?3:2)}}
+    const order=[...proj].sort((a,b)=>a.z-b.z),boxes=[];
+    for(const q of order){const c=KC[q.n.p.kind],on=q.n===hover,sel=q.n.p.slug===WK.page,dim=!lit(q.n),r=(on?7.5:sel?6.5:3.6+Math.min(3,(deg[q.n.p.slug]||0)*.35))*q.s,R=r*3.2*(1+.06*Math.sin(t*2.4+q.x*.05));
+      ctx.globalAlpha=dim?.18:.55+.45*(q.z+1)/2;ctx.drawImage(sprite(c),q.x-R,q.y-R,2*R,2*R);ctx.globalAlpha=dim?.3:1;
+      ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(q.x,q.y,r*.5,0,7);ctx.fill();if(sel){ctx.strokeStyle=c;ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(q.x,q.y,r*2+1.5*Math.sin(t*3),0,7);ctx.stroke()}ctx.globalAlpha=1}
+    // labels last, front to back, skipping any that would overlap one already drawn
+    const want=q=>q.n===hover||q.n.p.slug===WK.page||(hover?lit(q.n):hubs.has(q.n.p.slug)&&q.z>-.35);
+    for(const q of [...order].reverse()){if(!want(q))continue;const on=q.n===hover||q.n.p.slug===WK.page,txt=q.n.p.title;ctx.font=`${on?"700 13px":"12px"} ${mono}`;
+      const w=ctx.measureText(txt).width+10,x=q.x+9,y=q.y-9;if(!on&&boxes.some(b=>x<b[0]+b[2]&&b[0]<x+w&&y<b[1]+18&&b[1]<y+18))continue;boxes.push([x,y,w]);
+      ctx.fillStyle="rgba(8,4,8,.72)";ctx.fillRect(x,y,w,18);ctx.fillStyle=KC[q.n.p.kind];ctx.fillRect(x,y,2,18);ctx.fillStyle=on?"#fff":"rgba(255,232,236,.92)";ctx.fillText(txt,x+6,y+13)}}
   const pick=ev=>{const r=cv.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top;let best=null,bd=18*18;for(const q of proj){const d=(q.x-x)**2+(q.y-y)**2;if(d<bd){bd=d;best=q}}return best};
   cv.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,yaw,pitch,moved:false};cv.setPointerCapture(e.pointerId)});
   cv.addEventListener("pointermove",e=>{if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;yaw=drag.yaw+dx*.008;pitch=Math.max(-1.2,Math.min(1.2,drag.pitch+dy*.008));return}
@@ -605,7 +614,7 @@ function wikiBrain3D(){const W=WK.data,P=W.pages,K=W.kinds.map(([k])=>k);
     const linkOn=l=>{const f=focus(),a=l.source.id||l.source,b=l.target.id||l.target;return f&&(a===f||b===f)};
     fg.nodeColor(n=>lit(n)?WK.fgCol.kind[n.kind]:hexA(WK.fgCol.kind[n.kind],.18)).nodeVal("val").nodeRelSize(4.2).nodeOpacity(.95).nodeResolution(20)
       .nodeLabel(()=>"").linkColor(l=>linkOn(l)?WK.fgCol.kind[(l.source.kind||"fonte")]:hover?hexA(WK.fgCol.muted,.15):hexA(WK.fgCol.kind[(l.source.kind||"fonte")],.45)).linkWidth(l=>linkOn(l)?1.8:.6).linkOpacity(.7)
-      .linkDirectionalParticles(l=>linkOn(l)?4:1).linkDirectionalParticleWidth(l=>linkOn(l)?2.2:1.1).linkDirectionalParticleSpeed(.005).linkDirectionalParticleColor(l=>WK.fgCol.kind[(l.source.kind||"fonte")]||"#fff")
+      .linkDirectionalParticles(l=>linkOn(l)?3:0).linkDirectionalParticleWidth(l=>linkOn(l)?2.2:1.1).linkDirectionalParticleSpeed(.005).linkDirectionalParticleColor(l=>WK.fgCol.kind[(l.source.kind||"fonte")]||"#fff")
       .linkCurvature(.18).onNodeHover(n=>{hover=n?n.id:null;stage.style.cursor=n?"pointer":"grab";if(n){tip.replaceChildren(el("b",null,n.p.title),el("div",null,n.p.brief),el("div",{class:"tiny"},kinds[n.kind]+(n.p.status?" · "+n.p.status:"")));tip.style.display="block"}else tip.style.display="none";fg.refresh&&restyle()})
       .onNodeClick(n=>{WK.page=n.id;const d=60,r=1+d/Math.hypot(n.x||1,n.y||1,n.z||1);fg.cameraPosition({x:n.x*r,y:n.y*r,z:n.z*r},n,900);render();setTimeout(()=>{const pg=$("#wpage");if(pg)pg.scrollIntoView({behavior:"smooth",block:"start"})},950)})
       .onBackgroundClick(()=>{S.spin=!S.spin;fg.controls().autoRotate=S.spin});
@@ -616,7 +625,7 @@ function wikiBrain3D(){const W=WK.data,P=W.pages,K=W.kinds.map(([k])=>k);
     const fx=alpha=>{for(const n of nodes){const tx=(order[n.kind]-(K.length-1)/2)*span;n.vx+=(tx-n.x)*.2*alpha;n.vy+=-n.y*.06*alpha;n.vz+=-(n.z||0)*.06*alpha}};fx.initialize=()=>{};fg.d3Force("kind",fx);
     fg.graphData({nodes,links});WK.fgNodes=nodes;
     // labels: hubs always, the focus and its neighbours, search hits
-    const loop=()=>{if(!wrap.isConnected){WK.fgLoop=null;return}WK.fgLoop=requestAnimationFrame(loop);if(document.hidden)return;
+    const loop=()=>{if(!wrap.isConnected){WK.fgLoop=null;fg.pauseAnimation();return}WK.fgLoop=requestAnimationFrame(loop);if(document.hidden)return;
       const f=focus(),qq=WK.b3.q.trim().toLowerCase(),show=[];
       for(const n of nodes){if(n.x==null)continue;const want=qq?(n.p.title+" "+n.p.brief).toLowerCase().includes(qq):(n.id===f||(f&&nb[f]&&nb[f].has(n.id))||(!f&&hubs.has(n.id))||n.id===WK.page||(!f&&WK.page&&nb[WK.page]&&nb[WK.page].has(n.id)&&deg[n.id]>=4));if(want)show.push(n)}
       const w=stage.clientWidth,h=stage.clientHeight,boxes=[],pr=n=>(n.id===f?1e6:0)+(n.id===WK.page?5e5:0)+deg[n.id];let i=0;
@@ -632,7 +641,7 @@ function wikiBrain3D(){const W=WK.data,P=W.pages,K=W.kinds.map(([k])=>k);
       new ResizeObserver(()=>{const w=stage.clientWidth,h=stage.clientHeight;if(w&&h)fg.width(w).height(h)}).observe(stage);
       new IntersectionObserver(es=>{es[0].isIntersecting?fg.resumeAnimation():fg.pauseAnimation()}).observe(stage)}
     const key=[...S.hidden].sort().join()+"|"+document.documentElement.dataset.theme+"|"+Object.keys(P).length;
-    if(WK.fgData!==key){WK.fgData=key;build()}else{WK.fgCol=brainColors();WK.fgFocus&&WK.fgFocus();if(!WK.fgLoop&&WK.fgLoopFn)WK.fgLoop=requestAnimationFrame(WK.fgLoopFn)}};
+    WK.fg.resumeAnimation();if(WK.fgData!==key){WK.fgData=key;build()}else{WK.fgCol=brainColors();WK.fgFocus&&WK.fgFocus();if(!WK.fgLoop&&WK.fgLoopFn)WK.fgLoop=requestAnimationFrame(WK.fgLoopFn)}};
   loadFG().then(()=>requestAnimationFrame(start)).catch(()=>{WK.no3d=true;render()});
   return el("div",null,ctl,wrap)}
 function wikiGraph(){const W=WK.data,K=W.kinds,P=W.pages,cols=K.map(([k])=>Object.values(P).filter(p=>p.kind===k).sort((a,b)=>a.title.localeCompare(b.title)));
@@ -729,13 +738,15 @@ function tb(id){const v=id&&(D&&D.verdicts||{})[id];if(!v)return null;const cls=
 function testLink(t){return el("a",{href:"#test",onclick:e=>{e.preventDefault();tab="test";location.hash="test";render();scrollTo(0,0)}},t||"cosa dicono i test →")}
 function el(tag,attrs,...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(attrs||{})){if(v==null)continue;if(k==="class")e.className=v;else if(k==="style")e.style.cssText=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else e.setAttribute(k,v)}for(const c of kids.flat()){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(c))}return e}
 function svg(tag,attrs,...kids){const e=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const[k,v]of Object.entries(attrs||{}))e.setAttribute(k,v);e.append(...kids);return e}
-const fmt=(x,d=0)=>x==null?"–":x.toLocaleString("it-IT",{minimumFractionDigits:d,maximumFractionDigits:d});
+const NFC={},nf=(key,o)=>NFC[key]||(NFC[key]=new Intl.NumberFormat("it-IT",o));
+const fmt=(x,d=0)=>x==null?"–":typeof x==="number"&&d>=0&&d<=20?nf("f"+d,{minimumFractionDigits:d,maximumFractionDigits:d}).format(x):x.toLocaleString("it-IT",{minimumFractionDigits:d,maximumFractionDigits:d});
 const sgn=(x,d=0)=>x==null?"–":(x>0?"+":x<0?"−":"")+fmt(Math.abs(x),d);
 const price=x=>x==null?"–":fmt(x,x>=100?2:x>=1?4:6);
 const optPrice=x=>x==null?"–":fmt(x,x>=1?2:3);
 const money=x=>x==null?"–":(Math.abs(x)>=100?fmt(x):fmt(x,2))+" $";
 const bin=h=>h>=80?4:h>=60?3:h>=40?2:h>=20?1:0;
-const when=s=>{const d=new Date(s);return isNaN(d)?"":d.toLocaleString("it-IT",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Rome"})};
+const WHEN_F=new Intl.DateTimeFormat("it-IT",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Rome"});
+const when=s=>{const d=new Date(s);return isNaN(d)?"":WHEN_F.format(d)};
 /* a fixed UTC time of day, as Italian time today (07:30 in winter, 08:30 in summer for 06:30 UTC) */
 const tidyNums=s=>String(s).replace(/\d+\.\d{5,}/g,x=>String(+(+x).toPrecision(6)));
 const romeHM=(h,m=0)=>{const d=new Date();d.setUTCHours(h,m,0,0);return d.toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Rome"})};
@@ -815,7 +826,7 @@ function zoneTable(){const pass=m=>zoneFilter==="tutti"||(zoneFilter==="BYZ"?!!(
     el("div",{style:"margin-top:6px"},rows.length?Table(cols,rows,{sort:"score",dir:1,onRow:detail,maxH:400}):el("p",{class:"small"},zoneFilter==="BYZ"?"BZD non scatta su nessun asset adesso.":"Nessun asset in questo stato "+ZON[zoneTf]+".")),
     el("p",{class:"tiny",style:"margin:6px 2px 0"},"4 ore solo per le cripto. «da 3 gg»: sale forte da almeno 3 sedute. BZD: vedi il riquadro della capitolazione in Oggi. Quanto hanno retto queste letture è nella scheda ",testLink("Test"),"."))}
 function liqCard(){const L=D.liquidity;if(!L||!L.macro)return null;const M=L.macro,LM=L.markets||{};
-  const num=(v,k)=>v==null?"–":(+v).toLocaleString("it-IT",{maximumFractionDigits:k});
+  const num=(v,k)=>v==null?"–":nf("m"+k,{maximumFractionDigits:k}).format(+v);
   const usdM=v=>v==null?"–":v>=1e6?num(v/1e6,1)+" mln $":num(v/1e3,0)+" mila $";
   const tone=t=>t?el("span",{class:"chipv",style:`background:${t==="più"?"var(--h3)":"var(--h1)"};color:${t==="più"?"var(--i3)":"var(--i1)"}`},t+" liquidità"):null;
   const weeks=d=>d>=80?Math.round(d/7)+" settimane":d+" giorni";
@@ -1034,7 +1045,7 @@ motore(){
     K.map(([k,n])=>{const ps=Object.values(P).filter(p=>p.kind===k&&match(p)).sort((a,b)=>a.title.localeCompare(b.title));return ps.length?el("div",null,el("div",{class:"wlabel",style:`color:${KIND_COL[k]}`},n),ps.map(p=>el("button",{class:"wi"+(p.slug===WK.page?" on":""),onclick:()=>{WK.page=p.slug;render()}},p.title))):null}));
   return [el("p",{class:"hero"},"Il motore: come funziona tutto, con le fonti"),
     el("div",{class:"sub"},wikiBody(W.intro||"",{})),el("p",{class:"small"},"Passa su un riquadro della mappa per vedere i collegamenti, cliccalo per la sua pagina. Ogni citazione apre il codice alla riga giusta o la cartella dati con l'ultimo aggiornamento."),
-    el("section",{class:"card"},el("div",{class:"selectline"},el("h2",null,"Mappa"),el("span",{class:"small "+(hard.length?"":"muted")},hard.length?"▲ "+hard.length+" citazioni o link da correggere":"✓ "+Object.keys(P).length+" pagine, ogni citazione porta a un file vero"+(stale.length?" · ▲ "+stale.length+" cartelle dati ferme":""))),WK.flat?wikiGraph():(!WK.no3d&&webglOK()?wikiBrain3D():wikiBrain()),el("div",{style:"margin-top:6px"},el("button",{class:"ghost",onclick:()=>{WK.flat=!WK.flat;render()}},WK.flat?"◉ Vista 3D":"▤ Vista piatta")),
+    el("section",{class:"card"},el("div",{class:"selectline"},el("h2",null,"Mappa"),el("span",{class:"small "+(hard.length?"":"muted")},hard.length?"▲ "+hard.length+" citazioni o link da correggere":"✓ "+Object.keys(P).length+" pagine, ogni citazione porta a un file vero"+(stale.length?" · ▲ "+stale.length+" cartelle dati ferme":""))),WK.view==="piatta"?wikiGraph():(WK.view==="3d"&&!WK.no3d&&webglOK()?wikiBrain3D():wikiBrain()),el("div",{style:"margin-top:6px;display:flex;gap:6px;flex-wrap:wrap"},...[["cervello","◉ Cervello"],["3d","◈ Vista 3D (più pesante)"],["piatta","▤ Vista piatta"]].map(([v,lab])=>el("button",{class:"ghost","aria-pressed":String((WK.view||"cervello")===v),onclick:()=>{WK.view=v;render()}},lab))),
       stale.length||hard.length?el("ul",{class:"plain small"},[...hard,...stale].map(x=>el("li",null,(x.page?P[x.page].title+": ":"")+x.text))):null),
     el("div",{class:"wlayout"},idx,wikiPage(P[WK.page])),
     el("section",{class:"card"},el("details",null,el("summary",null,"Registro delle modifiche"),el("div",{style:"margin-top:6px"},wikiBody(W.log.replace(/^# .*\n/,""),{}))),
@@ -1287,7 +1298,7 @@ aisetups(){
   if(!AIS.data){loadAis();return el("p",{class:"muted"},"Leggo le proposte…")}
   if(AIS.data.error)return el("p",{class:"notice bad"},"Non riesco a leggere le proposte.");
   const d=AIS.data,L=d.latest,S=d.summary||{},HZ={breve:"Breve · 1–10 giorni",medio:"Medio · 2–8 settimane",lungo:"Lungo · 3–12 mesi"};
-  const num=v=>v==null?"–":(Math.abs(v)>=1000?Math.round(v).toLocaleString("it-IT"):(+v).toLocaleString("it-IT",{maximumSignificantDigits:5}));
+  const num=v=>v==null?"–":(Math.abs(v)>=1000?Math.round(v).toLocaleString("it-IT"):nf("s5",{maximumSignificantDigits:5}).format(+v));
   const pctOf=(a,b)=>b?sgn((a/b-1)*100,1)+"%":"";
   const card=p=>el("section",{class:"card",style:"padding:12px 14px"},
     el("div",{class:"selectline"},el("h2",{style:"margin:0"},(p.nuova?"🆕 ":"")+(p.direzione==="long"?"▲ Long ":"▼ Short ")+p.mercato),el("span",{class:"tiny muted"},HZ[p.orizzonte]||p.orizzonte)),
@@ -1319,7 +1330,7 @@ aisetups(){
 previsioni(){
   if(!FC.data){loadFc();return el("p",{class:"muted"},"Leggo le previsioni…")}
   if(FC.data.error)return el("p",{class:"notice bad"},"Non riesco a leggere le previsioni.");
-  const d=FC.data,n=(v,k=1)=>v==null?"–":(+v).toLocaleString("it-IT",{minimumFractionDigits:k,maximumFractionDigits:k});
+  const d=FC.data,n=(v,k=1)=>v==null?"–":nf("f"+k,{minimumFractionDigits:k,maximumFractionDigits:k}).format(+v);
   const mdate=s=>{if(!s)return"–";if(/^\d{4}Q\d$/.test(s))return s.slice(5)+"° trim. "+s.slice(0,4);const t=new Date(s.length===10?s+"T12:00:00Z":s);return t.toLocaleDateString("it-IT",{day:"numeric",month:"short",year:"numeric"})};
   const delta=(v,p)=>v==null||p==null||Math.abs(v-p)<0.05?null:el("span",{class:"tiny muted",title:"edizione prima: "+n(p)},(v>p?" ▲":" ▼")+n(Math.abs(v-p)));
   const grid=(rows,cols,head)=>el("div",{class:"tw"},el("table",null,el("thead",null,el("tr",null,el("th",null,""),cols.map(c=>el("th",{class:"num"},head?head(c):c)))),
