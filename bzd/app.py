@@ -29,8 +29,7 @@ PAGE = Path(__file__).with_name("app.html")
 FONT_DIR = Path(__file__).resolve().parent / "fonts"
 FONTS = {"Orbitron.ttf", "Rajdhani-Medium.ttf", "Rajdhani-SemiBold.ttf", "ShareTechMono.ttf"}  # free fonts (OFL), served from here because the page only loads its own files
 VENDOR_DIR = Path(__file__).resolve().parent / "vendor"
-VENDOR = {"maplibre-gl-csp.js": "text/javascript", "maplibre-gl-csp-worker.js": "text/javascript", "maplibre-gl.css": "text/css",  # MapLibre GL 5.24.1 (BSD), for MAP
-          "3d-force-graph.min.js": "text/javascript"}  # 3d-force-graph 1.80.3 (MIT, with three.js), for the wiki brain
+VENDOR = {"maplibre-gl-csp.js": "text/javascript", "maplibre-gl-csp-worker.js": "text/javascript", "maplibre-gl.css": "text/css"}  # MapLibre GL 5.24.1 (BSD), for MAP
 _cache, _lock, _live = {"at": 0, "data": None}, threading.Lock(), {}
 _fc = {"at": 0, "data": None}
 
