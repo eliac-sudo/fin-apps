@@ -23,7 +23,7 @@ from . import revisore_lit as L
 from .recorder import BASE, load_env
 
 MODEL = "claude-haiku-5-5"
-MONTH_CAP = 0.50  # USD a month for this reviewer; a full pass over 26 tests is estimated at about 0.25
+MONTH_CAP = 1.00  # USD a month for this reviewer; the full pass over 26 tests cost 0.44 (17 Dec 2026), raised from 0.50 at the user's request
 PURPOSE = "revisore"
 OUT = BASE / "data" / "revisore" / "agente"
 DOCS = BASE / "docs" / "revisioni"
