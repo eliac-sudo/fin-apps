@@ -1,10 +1,10 @@
 ---
 title: Revisore statistico
 kind: verifica
-status: livello 1 e passo due (nel codice, gratis) dal 16 dicembre 2026; livello 2 (agente Haiku, a richiesta, tetto 0,50 $ al mese) provato su v19
+status: livello 1 e passo due (nel codice, gratis) dal 16 dicembre 2026; livello 2 (agente Haiku, a richiesta, tetto 0,50 $ al mese) eseguito su tutti i 26 test il 17 dicembre 2026
 brief: Rilegge tutti i risultati congelati dei test storici e dà un secondo parere: correzione per test multipli su tutto il programma, soglia t > 3, fattore di Bayes minimo, p-value ricalcolati. Non cambia i verdetti.
 code: bzd/revisore_agente.py#review, bzd/revisore_agente.py#check, bzd/revisore_agente.py#verify, bzd/revisore_agente.py#documents, bzd/revisione_serie.py#robust, bzd/revisione_serie.py#optimal_block, bzd/revisione_serie.py#bootstrap_p, bzd/revisione_serie.py#newey_west_t, bzd/revisione_serie.py#verdict, bzd/revisore.py#collect, bzd/revisore.py#holm, bzd/revisore.py#bhy, bzd/revisore.py#mbf, bzd/revisore.py#statcheck, bzd/revisore.py#judge, bzd/revisore.py#run
-docs: docs/REVISIONE.md, docs/REVISIONE_SERIE.md, docs/revisioni/v19.md, docs/letteratura/revisore/PROGETTO.md
+docs: docs/REVISIONE.md, docs/REVISIONE_SERIE.md, docs/revisioni/README.md, docs/letteratura/revisore/PROGETTO.md
 data: data/revisore
 feeds: letteratura
 ---
@@ -26,6 +26,8 @@ Al 16 dicembre 2026: reggono tutto v22 H1, v23 H1 e H2 (short sulle monete nuove
 `bzd/revisore_agente.py#review` fa leggere a Haiku 5.5 (scelta dell'utente: «usiamo solo Haiku ovunque per ora») i file di un test, convertiti in testo (`bzd/revisore_agente.py#documents`: pre-registrazione, configurazione, rapporto storico, risultati una riga per valore), il rapporto del revisore e gli estratti verificati della [[letteratura]], con le citazioni dell'API attive e niente web. Risponde a 13 domande fisse (ok, problema, non verificabile). Poi decide il codice (`bzd/revisore_agente.py#check`): senza citazione diventa non verificabile; una citazione che non è nel documento si scarta; un numero che non è in nessun documento fa scartare la risposta; ogni «problema» viene richiesto da solo, senza la prima risposta (`bzd/revisore_agente.py#verify`), e resta solo se torna VERA. Costo: circa 1 centesimo a test, tetto 0,50 $ al mese. Risultati in `data/revisore/agente/` e `docs/revisioni/`. `python -m bzd.revisore_agente v19` (o `tutti`).
 
 Prova su v19 (16 dicembre 2026, 1 centesimo): 9 ok e 4 problemi confermati: nessuna correzione per test multipli nella pre-registrazione (e non passa quella su tutto il programma), posizioni di 30 giorni che si sovrappongono, slippage e costo del prestito non misurati, e numeri del rapporto storico che non sono nel file dei risultati né nel codice («senza le 10 migliori +8,8%», le due metà +13,3% e +17,9%, «il 12% ha perso più della metà»): controllato a mano, è vero.
+
+Giro completo (16–17 dicembre 2026, 0,44 $, più della stima di 0,30 $ per le domande di verifica): i problemi confermati più frequenti sono la correzione per test multipli non dichiarata o non retta su tutto il programma (19 test), nessun meccanismo economico scritto prima (16), costi incompleti, soprattutto lo slippage (15), t sotto 3 (14), casi sovrapposti (10) e risultati non stabili nel tempo (10). 33 problemi non sono stati confermati dalla seconda domanda e il codice li ha scartati. Haiku a volte legge male e cambia un po' le risposte da un giro all'altro: sono obiezioni da leggere, non verdetti. Riepilogo in `docs/revisioni/README.md`.
 
 ## Limiti
 Lo Sharpe deflazionato usa la varianza degli Sharpe sotto l'ipotesi nulla, perché non abbiamo le serie di tutte le prove. Il livello 1 vede i costi solo dove il file del test ha il guadagno netto.
